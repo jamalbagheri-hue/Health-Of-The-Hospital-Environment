@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دستورالعمل ارزیابی عملکرد و پایش دستگاه‌های غیرسوز بی‌خطرساز پسماند</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --navy:#0b2545;
+  --navy2:#13335f;
+  --teal:#0e9594;
+  --teal-soft:#e6f6f5;
+  --gold:#e0a106;
+  --red:#d7263d;
+  --green:#1f9254;
+  --ink:#16222e;
+  --muted:#5b6b7c;
+  --line:#dde5ee;
+  --bg:#f3f7fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow:hidden;
+}
+
+/* ---------- Stage ---------- */
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{
+  position:absolute;inset:0;
+  display:none;
+  padding:56px 70px 96px;
+  overflow-y:auto;
+  background:
+    radial-gradient(1100px 500px at 90% -10%, #e9f3fb 0%, transparent 60%),
+    radial-gradient(900px 420px at -10% 110%, #e7f6f5 0%, transparent 60%),
+    var(--bg);
+}
+.slide.active{display:block;animation:slideIn .55s cubic-bezier(.22,.8,.3,1) both}
+.slide.back.active{animation:slideInBack .55s cubic-bezier(.22,.8,.3,1) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-46px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes slideInBack{from{opacity:0;transform:translateX(46px) scale(.985)}to{opacity:1;transform:none}}
+
+.slide.active .anim{animation:rise .6s cubic-bezier(.22,.8,.3,1) both}
+.slide.active .anim:nth-child(1){animation-delay:.06s}
+.slide.active .anim:nth-child(2){animation-delay:.14s}
+.slide.active .anim:nth-child(3){animation-delay:.22s}
+.slide.active .anim:nth-child(4){animation-delay:.30s}
+.slide.active .anim:nth-child(5){animation-delay:.38s}
+.slide.active .anim:nth-child(6){animation-delay:.46s}
+.slide.active .anim:nth-child(7){animation-delay:.54s}
+.slide.active .anim:nth-child(8){animation-delay:.62s}
+.slide.active .anim:nth-child(9){animation-delay:.70s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- Title slide ---------- */
+.slide.cover{
+  background:
+    radial-gradient(900px 500px at 80% 0%, rgba(14,149,148,.35) 0%, transparent 55%),
+    radial-gradient(900px 600px at 10% 100%, rgba(224,161,6,.28) 0%, transparent 55%),
+    linear-gradient(140deg,#0b2545 0%,#13335f 55%,#0e4d5e 100%);
+  color:#fff;padding:40px;text-align:center;
+}
+.slide.cover.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cover .org{
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);
+  border-radius:16px;
+  padding:16px 30px;margin-bottom:34px;
+  font-size:1.05rem;line-height:2.2;
+}
+.cover .org b{display:block;font-size:1.25rem;font-weight:800}
+.cover h1{
+  font-size:2.7rem;font-weight:900;line-height:1.6;max-width:1000px;
+  text-shadow:0 6px 30px rgba(0,0,0,.35);
+}
+.cover h1 span{color:#8ce0dd}
+.cover .sub{margin-top:22px;font-size:1.15rem;color:#cfe3f5;line-height:2}
+.cover .meta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.cover .meta div{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:9px 20px;font-size:.95rem;
+}
+.cover .prepared{
+  margin-top:30px;direction:ltr;unicode-bidi:isolate;
+  font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+  font-size:1.05rem;letter-spacing:.6px;color:#8ce0dd;
+  border-top:1px solid rgba(255,255,255,.28);padding-top:16px;min-width:260px;
+}
+.cover .prepared b{color:#fff;font-weight:700}
+.pulse-ring{
+  width:74px;height:74px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:2px solid rgba(140,224,221,.7);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:26px;
+  animation:pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(140,224,221,.45)}50%{box-shadow:0 0 0 22px rgba(140,224,221,0)}}
+
+/* ---------- Headings ---------- */
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal-soft);color:#0a6f6e;font-weight:700;font-size:.85rem;
+  padding:6px 14px;border-radius:999px;margin-bottom:12px;
+}
+h2.title{font-size:1.9rem;font-weight:900;color:var(--navy);margin-bottom:6px;line-height:1.6}
+h2.title::after{
+  content:"";display:block;width:78px;height:5px;border-radius:4px;margin-top:12px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+}
+.lead{color:var(--muted);font-size:1rem;line-height:2;margin:14px 0 20px;max-width:1050px}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;gap:18px;margin-bottom:6px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;
+  box-shadow:0 10px 26px rgba(11,37,69,.06);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,37,69,.14);border-color:#bfe3e2}
+.card h3{font-size:1.08rem;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.card p,.card li{font-size:.94rem;line-height:2;color:#33455a}
+.card ul{padding-right:18px}
+.ico{
+  min-width:40px;height:40px;padding:0 6px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:1.05rem;font-weight:800;flex:0 0 auto;
+}
+.ico.t{background:var(--teal-soft);color:#0a6f6e}
+.ico.g{background:#fdf3dc;color:#9a6f05}
+.ico.r{background:#fde8eb;color:#a81226}
+.ico.b{background:#e7eefb;color:#1b4a94}
+.ico.gr{background:#e4f5ec;color:#15673b}
+.card.t{border-top:5px solid var(--teal)}
+.card.g{border-top:5px solid var(--gold)}
+.card.r{border-top:5px solid var(--red)}
+.card.b{border-top:5px solid #2563c9}
+.card.gr{border-top:5px solid var(--green)}
+
+/* ---------- Notes ---------- */
+.note{border-radius:14px;padding:14px 18px;margin:14px 0;font-size:.95rem;line-height:2}
+.note b{font-weight:800}
+.note.key{background:#fff8e6;border-right:6px solid var(--gold);color:#6b4e02}
+.note.warn{background:#fdecef;border-right:6px solid var(--red);color:#7d1023}
+.note.ok{background:#e9f7ef;border-right:6px solid var(--green);color:#0f5c33}
+.note.info{background:#eaf4fd;border-right:6px solid #2563c9;color:#13406f}
+
+/* ---------- Steps ---------- */
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{
+  display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:14px 18px;transition:transform .2s,border-color .2s;
+}
+.step:hover{transform:translateX(-5px);border-color:var(--teal)}
+.step::before{
+  counter-increment:s;content:counter(s);
+  width:32px;height:32px;flex:0 0 auto;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;
+}
+.step div{font-size:.94rem;line-height:2}
+
+/* ---------- Table ---------- */
+.tbl-wrap{overflow:auto;border-radius:16px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:900px}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line);line-height:1.9}
+thead th{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;font-weight:700}
+tbody tr:nth-child(even){background:#f7fbfd}
+tbody tr:hover{background:#e9f6f5}
+td.sys{font-weight:800;color:var(--navy);background:#f1f6fb}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+.tag.d{background:#fdf3dc;color:#8a6303}
+.tag.w{background:#e7eefb;color:#1b4a94}
+.tag.n{background:#eef1f4;color:#64748b}
+
+/* ---------- Chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.88rem;color:#2c4057;transition:.2s}
+.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip b{color:var(--teal)}
+.chip:hover b{color:#8ce0dd}
+
+/* ---------- Params ---------- */
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:6px}
+.param{
+  background:linear-gradient(140deg,#0b2545,#14506b);color:#fff;border-radius:16px;padding:16px 18px;text-align:center;
+  box-shadow:0 10px 24px rgba(11,37,69,.18);
+}
+.param .v{font-size:1.45rem;font-weight:900;color:#8ce0dd;display:block;margin-bottom:4px}
+.param .l{font-size:.85rem;color:#cfe3f5;line-height:1.9}
+
+/* ---------- Accordion ---------- */
+.acc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.acc > button{
+  width:100%;text-align:right;background:none;border:0;cursor:pointer;
+  font-family:inherit;font-size:1rem;font-weight:700;color:var(--navy);
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;
+}
+.acc > button:hover{background:#f3f9fb}
+.acc > button span.ar{transition:transform .3s;color:var(--teal);font-size:1.2rem}
+.acc.open > button span.ar{transform:rotate(180deg)}
+.acc .body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc.open .body{max-height:900px}
+.acc .body .inner{padding:4px 20px 18px;font-size:.94rem;line-height:2.1;color:#33455a}
+.acc .body .inner ul{padding-right:18px}
+
+/* ---------- Flow ---------- */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:8px}
+.flow .f{
+  flex:1 1 160px;background:#fff;border:1px solid var(--line);padding:14px 16px;position:relative;
+  border-radius:14px;margin-left:26px;margin-bottom:14px;text-align:center;font-size:.9rem;line-height:1.9;transition:.25s;
+}
+.flow .f:hover{background:var(--navy);color:#fff;transform:translateY(-4px)}
+.flow .f b{display:block;color:var(--teal);margin-bottom:4px;font-size:.95rem}
+.flow .f:hover b{color:#8ce0dd}
+.flow .f::after{content:"◀";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:.9rem}
+.flow .f:last-child{margin-left:0}
+.flow .f:last-child::after{content:""}
+
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+
+/* ---------- Nav ---------- */
+#bar{position:fixed;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;z-index:60;transition:width .4s ease}
+#nav{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:12px;z-index:60;
+  background:rgba(255,255,255,.93);
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+  box-shadow:0 12px 30px rgba(11,37,69,.18);
+}
+#nav button{
+  width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--navy);color:#fff;font-size:1.1rem;transition:.2s;font-family:inherit;
+}
+#nav button:hover{background:var(--teal);transform:scale(1.08)}
+#nav button:disabled{opacity:.3;cursor:not-allowed;transform:none}
+#counter{font-size:.9rem;font-weight:700;color:var(--navy);min-width:62px;text-align:center}
+#dots{display:flex;gap:5px;max-width:300px;flex-wrap:wrap;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#c9d6e2;cursor:pointer;transition:.2s}
+.dot:hover{background:var(--teal)}
+.dot.on{background:var(--gold);width:22px;border-radius:999px}
+#brandbar{
+  position:fixed;top:14px;left:20px;z-index:55;font-size:.75rem;color:var(--muted);
+  background:rgba(255,255,255,.9);padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+}
+
+@media (max-width:1100px){
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  .slide{padding:56px 26px 96px}
+  .cover h1{font-size:1.9rem}
+}
+@media (max-width:700px){
+  .g2,.g3{grid-template-columns:1fr}
+  h2.title{font-size:1.4rem}
+  #brandbar{display:none !important}
+  #dots{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<div id="brandbar">معاونت درمان دانشگاه علوم پزشکی کردستان | اداره نظارت و اعتباربخشی امور درمان</div>
+
+<div id="stage">
+
+  <!-- 1. COVER -->
+  <section class="slide cover">
+    <div class="pulse-ring anim">♻️</div>
+    <div class="org anim">
+      <b>معاونت درمان دانشگاه علوم پزشکی کردستان</b>
+      اداره نظارت و اعتباربخشی امور درمان
+    </div>
+    <h1 class="anim">دستورالعمل ارزیابی عملکرد و پایش <span>میکروبی، شیمیایی و مکانیکی</span><br>دستگاه‌های غیرسوز بی‌خطرساز (غیرفعال‌ساز میکروبی) پسماند</h1>
+    <div class="sub anim">مرجع: آزمایشگاه مرجع سلامت &nbsp;|&nbsp; ویرایش چهارم &nbsp;|&nbsp; سال ۱۳۹۸</div>
+    <div class="meta anim">
+      <div>۶ سامانه بی‌خطرساز</div>
+      <div>۳ نوع پایش</div>
+      <div>اعتباربخشی + پایش مستمر</div>
+      <div>ویژه کارکنان و مسئولین فنی</div>
+    </div>
+  </section>
+
+  <!-- 2. AGENDA -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧭 نقشه راه</span>
+      <h2 class="title">سرفصل‌های این ارائه</h2>
+      <p class="lead">این بسته آموزشی، دستورالعمل را به زبان کاربردی و گام‌به‌گام برای کاربر دستگاه، مسئول کنترل عفونت و کارشناس نظارت تنظیم کرده است.</p>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card t"><h3><span class="ico t">1</span> مفاهیم پایه</h3><p>اعتباربخشی در برابر پایش مستمر، اصول بسته‌بندی و بارگذاری صحیح پسماند.</p></div>
+      <div class="card g"><h3><span class="ico g">2</span> سه نوع پایش</h3><p>پایش مکانیکی، پایش شیمیایی (بوویدیک، BMS، PMI) و پایش بیولوژیک.</p></div>
+      <div class="card b"><h3><span class="ico b">3</span> اتوکلاو پیش‌خلأ</h3><p>آزمون بوویدیک، سامانه پایش بار و انواع PCD و روش کار اجرایی.</p></div>
+      <div class="card gr"><h3><span class="ico gr">4</span> اتوکلاو گراویتی</h3><p>اندیکاتور داخل بسته‌بندی (PMI)، نوار TST و برنامه بی‌خطرسازی.</p></div>
+      <div class="card t"><h3><span class="ico t">5</span> سایر سامانه‌ها</h3><p>هیدروکلاو، شیمیایی، حرارت خشک، مایکروویو و سامانه تلفیقی.</p></div>
+      <div class="card r"><h3><span class="ico r">6</span> کنترل‌ها و جدول جامع</h3><p>کنترل مثبت و منفی، تفسیر نتایج، اقدام اصلاحی و جدول نهایی پایش.</p></div>
+    </div>
+  </section>
+
+  <!-- 3. WHY -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🎯 چرایی موضوع</span>
+      <h2 class="title">چرا اعتباربخشی و پایش ضروری است؟</h2>
+      <p class="lead">همه مراحل فرایند بی‌خطرسازی باید اعتباربخشی شوند؛ به‌ویژه پس از شروع به کار دستگاه، پس از تعمیر و هنگام استفاده از نسخه (version) جدید تجهیزات.</p>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card t">
+        <h3><span class="ico t">✅</span> اعتباربخشی (Validation)</h3>
+        <ul>
+          <li>بررسی پارامترهای فیزیکی دستگاه</li>
+          <li>استفاده از اندیکاتورها و روش‌های بیولوژیک</li>
+          <li>استفاده از اندیکاتورها و روش‌های شیمیایی</li>
+          <li>زمان انجام: شروع به کار، پس از تعمیر، نسخه جدید تجهیزات</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">🔁</span> پایش مستمر (Monitoring)</h3>
+        <ul>
+          <li>در کنار اعتباربخشی و به‌طور دائم انجام می‌شود</li>
+          <li>هدف: اطمینان از بی‌خطر بودن محصول خروجی در هر سیکل</li>
+          <li>ابزار اصلی: پایش مکانیکی و اندیکاتورهای شیمیایی</li>
+          <li>پاسخ فوری، برخلاف آزمون بیولوژیک</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note key anim"><b>نکته کلیدی:</b> اعتباربخشی جایگزین پایش مستمر نیست و پایش مستمر هم جایگزین اعتباربخشی نمی‌شود؛ این دو مکمل یکدیگرند.</div>
+    <div class="note warn anim"><b>الزام:</b> وجود تأییدیه وزارت بهداشت (کتبی یا از طریق سایت imed) برای اندیکاتورهای شیمیایی و بیولوژیک لازم است.</div>
+  </section>
+
+  <!-- 4. PACKAGING -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">📦 پیش‌نیاز موفقیت</span>
+      <h2 class="title">اصول بسته‌بندی و بارگذاری پسماند</h2>
+      <p class="lead">انتخاب نوع بسته‌بندی به نوع و حجم پسماند، میزان رطوبت، مراحل جابجایی (handling) و تکنیک پایش بستگی دارد.</p>
+    </div>
+    <div class="params anim">
+      <div class="param"><span class="v">۳/۴</span><span class="l">حداکثر میزان پرشدن کیسه یا ظرف پسماند</span></div>
+      <div class="param"><span class="v">۱/۲</span><span class="l">حداکثر میزان پرشدن محفظه دستگاه بی‌خطرساز (توصیه)</span></div>
+      <div class="param"><span class="v">Double</span><span class="l">قرار دادن کیسه در کیسه دیگر هنگام حمل (double bagging)</span></div>
+      <div class="param"><span class="v">Safety Box</span><span class="l">ظرف مقاوم به سوراخ‌شدگی برای اجسام تیز و برنده</span></div>
+    </div>
+    <div class="grid g3 anim" style="margin-top:18px">
+      <div class="card t"><h3><span class="ico t">🧴</span> جامد و نیمه‌جامد</h3><p>معمولاً در کیسه‌های پلاستیکی بسته‌بندی می‌شود. همه ظروف باید ایمن بسته و سپس جابجا شوند تا نشت و ریختن رخ ندهد.</p></div>
+      <div class="card b"><h3><span class="ico b">💧</span> عفونی مایع</h3><p>در بطری یا بالون درپوش‌دار و غیرقابل نشت یا مخازن نگهدارنده قرار گیرد.</p></div>
+      <div class="card r"><h3><span class="ico r">🔪</span> تیز و برنده</h3><p>ظرف مقاوم به سوراخ‌شدگی (معمولاً Safety Box) الزامی است.</p></div>
+    </div>
+    <div class="note warn anim"><b>حفظ تمامیت Safety Box:</b> این ظروف نباید در دستگاه‌های دارای خردکن قرار گیرند، مگر دستگاه‌هایی مانند حرارت خشک که خردکن آنها ظرف و محتویات را کاملاً از نظر تیز و برندگی بی‌خطر می‌کند. در غیر این صورت باید در قسمت پایینی فاقد تیغه دستگاه قرار گیرند.</div>
+    <div class="note info anim"><b>چرا پر نکنیم؟</b> فضای خالی کافی در کیسه و محفظه، امکان جابجایی و نفوذ ماده بی‌خطرساز به عمق بار را فراهم می‌کند. کیسه‌ها باید داخل ظروف محکم یا نیمه‌محکم (سطل، جعبه، کارتن، کیسه کاغذی محکم) حمل شوند تا پاره نشوند.</div>
+  </section>
+
+  <!-- 5. THREE MONITORING -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🔍 ستون‌های پایش</span>
+      <h2 class="title">سه نوع پایش در دستگاه‌های بی‌خطرساز</h2>
+      <p class="lead">هر سه نوع پایش مکمل یکدیگرند؛ هیچ‌کدام به‌تنهایی بی‌خطر بودن کل بار را تضمین نمی‌کند.</p>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card b">
+        <h3><span class="ico b">⚙️</span> پایش مکانیکی</h3>
+        <p>مشاهده و ثبت شاخص‌های فیزیکی فرایند که توسط درجه‌ها (gauges) و ثبّات‌ها نشان داده می‌شود.</p>
+        <div class="chips"><span class="chip">تناوب: <b>هر بار استفاده</b></span><span class="chip">در همه سامانه‌ها</span></div>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">🧪</span> پایش شیمیایی</h3>
+        <p>مزیت اصلی: پاسخ فوری. کارکردها: بررسی صحت عملکرد دستگاه (مانند بوویدیک) و کنترل فرایند بی‌خطرسازی.</p>
+        <div class="chips"><span class="chip">بوویدیک: <b>روزانه</b></span><span class="chip">BMS و PMI: <b>هر بار</b></span></div>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">🦠</span> پایش بیولوژیک</h3>
+        <p>اسپورهای باکتریایی مقاوم‌ترین میکروب‌ها و مبنای فرایند بی‌خطرسازی هستند. حاوی ۱۰<sup>۵</sup> تا ۱۰<sup>۶</sup> اسپور از مقاوم‌ترین باسیلوس‌ها.</p>
+        <div class="chips"><span class="chip">پاسخ: <b>۱ تا ۳ روز</b></span><span class="chip">هفتگی یا روزانه</span></div>
+      </div>
+    </div>
+    <div class="note key anim"><b>قاعده طلایی:</b> آزمون بیولوژیک به‌دلیل پاسخ طولانی (۱ تا ۳ روز) برای پایش مستمر مناسب نیست و کاربرد اعتباربخشی دارد؛ بنابراین هفتگی انجام می‌شود، اما در سامانه‌هایی که پایش شیمیایی مستمر ندارند باید روزانه انجام شود.</div>
+    <div class="note info anim"><b>محل قرارگیری:</b> اندیکاتورهای بیولوژیک باید در بدترین شرایط احتمالی نفوذ ماده بی‌خطرساز به داخل بسته‌ها یا ظروف پسماند قرار گیرند. اشکال موجود: نوار کاغذی، ویال و آمپول.</div>
+  </section>
+
+  <!-- 6. CHEMICAL DETAIL -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧪 تفکیک ابزارها</span>
+      <h2 class="title">سه ابزار پایش شیمیایی را اشتباه نگیریم</h2>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card g">
+        <h3><span class="ico g">B&amp;D</span> آزمون بوویدیک</h3>
+        <p><b>چه زمانی؟</b> روزانه، بعد از شروع کار دستگاه و پیش از بارگذاری.</p>
+        <p><b>کجا؟</b> فقط در اتوکلاو پیش‌خلأ و در اتاقک خالی.</p>
+        <p><b>کنترل می‌کند:</b> نشتی هوا، خروج ناکافی هوا، نفوذ ناکافی بخار و حضور گازهای غیرقابل تقطیر (NCG).</p>
+      </div>
+      <div class="card t">
+        <h3><span class="ico t">BMS</span> پایش نفوذ بخار</h3>
+        <p><b>چه زمانی؟</b> در هر بار استفاده از دستگاه (کنترل بار).</p>
+        <p><b>کارکرد:</b> شبیه‌سازی الزامات نفوذ بخار درون لوله‌ها و وسایل توخالی.</p>
+        <p>رایج‌ترین شکل کنترل بار؛ اطمینان می‌دهد پارامترهای صحیح در اتاقک وجود داشته است.</p>
+      </div>
+      <div class="card b">
+        <h3><span class="ico b">PMI</span> پایش داخل بسته‌بندی</h3>
+        <p><b>چه زمانی؟</b> در هر بار استفاده از دستگاه.</p>
+        <p><b>کجا؟</b> داخل بسته‌ها یا ظروف، فقط هنگام بی‌خطرسازی اشیاء جامد و دارای خلل و فرج.</p>
+        <p>نوار TST کلاس ۵ یا ۶ نشان‌دهنده مناسب بودن Time، Steam و Temperature است.</p>
+      </div>
+    </div>
+    <div class="note warn anim"><b>هشدار مهم:</b> آزمون بوویدیک یک آزمون «نوع عملکرد» است، نه آزمون «بی‌خطر بودن» و جایگزین پایش مستمر نیست. اندیکاتورهای شیمیایی نیز هرگز جایگزین اندیکاتورهای بیولوژیک نمی‌شوند.</div>
+    <div class="note key anim"><b>چرا فقط دما و فشار کافی نیست؟</b> گازهای غیرقابل تقطیر (NCG) دائمی‌ترین علت شکست بی‌خطرسازی هستند و در data logger یا chart printout شناسایی نمی‌شوند. توزیع بخار در اتاقک هم یکنواخت نیست.</div>
+  </section>
+
+  <!-- 7. PCD -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧰 ابزار چالش</span>
+      <h2 class="title">وسیله چالش فرایند (PCD) و انتخاب صحیح آن</h2>
+      <p class="lead">برای پایش نفوذ بخار در بدترین نواحی ممکن (معمولاً میانه داخلی وسایل توخالی) از PCD حاوی اندیکاتور شیمیایی و/یا بیولوژیک استفاده می‌شود.</p>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card t">
+        <h3><span class="ico t">🌀</span> Helix-PCD (شیلنگی)</h3>
+        <ul>
+          <li>در متن آزمون بوویدیک: طول ۴/۵ متر؛ در متن پایش نفوذ بخار (BMS): طول ۱/۵ متر</li>
+          <li>هنگام استفاده باید داخل کیسه کتانی قرار گیرد تا قسمت‌های پلاستیکی ذوب نشود</li>
+        </ul>
+      </div>
+      <div class="card b">
+        <h3><span class="ico b">📦</span> Compact-PCD (فشرده)</h3>
+        <ul>
+          <li>دوام بیشتری نسبت به نوع شیلنگی دارد</li>
+          <li>نیازی به قرار گرفتن داخل بسته، کیسه یا ظرف ندارد</li>
+          <li>مطابق استاندارد اروپا دو نوع دارد</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card g">
+        <h3><span class="ico g">①</span> Compact-PCD نوع ساده</h3>
+        <p>مناسب برای بررسی خروج هوا و نفوذ بخار در مواد جامد، مواد دارای خلل و فرج و وسایل توخالی ساده؛ اما برای وسایل توخالی پیچیده و لوله‌های بلند نامناسب است.</p>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">②</span> Compact-PCD نوع سخت‌گیرانه</h3>
+        <p>مناسب برای وسایل توخالی پیچیده، لوله‌های بلند، مواد جامد و مواد دارای خلل و فرج و سخت‌گیرانه‌تر از نوع قبلی است.</p>
+        <div class="note warn" style="margin-bottom:0"><b>الزام:</b> اگر دستگاه فاقد خردکن است، حتماً باید از این نوع PCD استفاده شود.</div>
+      </div>
+    </div>
+    <div class="note info anim"><b>Bio-C-PCD:</b> اگر وسایل توخالی باید بی‌خطر شوند، SCBI را نمی‌توان داخل آنها گذاشت؛ بنابراین داخل Bio-C-PCD یا Safety Box قرار می‌گیرد تا بی‌خطر شدن وسایل توخالی شبیه‌سازی شود. مناسب‌ترین نوع: «Air Removal Equal to Hollow Load Test». این وسیله فقط در اتوکلاو پیش‌خلأ کاربرد دارد.</div>
+  </section>
+
+  <!-- 8. STEAM INTRO -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">① سامانه بخار</span>
+      <h2 class="title">سیستم بخار (اتوکلاو): پیش‌خلأ و گراویتی</h2>
+      <p class="lead">فرایند بی‌خطرسازی بر اساس چرخش و تماس مستقیم بخار با پسماند است.</p>
+    </div>
+    <div class="two anim">
+      <div>
+        <div class="card r">
+          <h3><span class="ico r">⛔</span> برای این پسماندها نامناسب است</h3>
+          <div class="chips">
+            <span class="chip">پسماند آناتومیکال (تشریحی)</span>
+            <span class="chip">لاشه حیوانات</span>
+            <span class="chip">پسماند شیمیایی یا دارویی</span>
+            <span class="chip">عوامل آنتی‌نئوپلاستیک</span>
+            <span class="chip">مواد شیمیایی سمی</span>
+            <span class="chip">رادیوایزوتوپ‌ها</span>
+          </div>
+        </div>
+        <div class="card t" style="margin-top:16px">
+          <h3><span class="ico t">📋</span> عوامل مؤثر بر موفقیت اتوکلاو</h3>
+          <ul>
+            <li>مقدار پسماند</li>
+            <li>مشخصه‌های فیزیکی بار (اندازه، تراکم، میزان مواد آلی)</li>
+            <li>کاربرد و تعداد کیسه‌های قابل اتوکلاو (self-venting یا جایگزین قابل قبول)</li>
+            <li>نوع ظرف (فلزی یا پلی‌پروپیلن)</li>
+            <li>نفوذ بخار در کل بار و تماس مستقیم با میکروارگانیسم</li>
+            <li>دمای بی‌خطرسازی و زمان ماند در آن</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card g">
+          <h3><span class="ico g">🛍️</span> نکته کلیدی: نوع پلاستیک</h3>
+          <p>کیسه‌های پلی‌اتیلن یا پلی‌پروپیلن با تراکم بالا می‌توانند با تله‌انداختن هوا، از خروج هوا و نفوذ بخار جلوگیری کنند.</p>
+          <div class="note key" style="margin-bottom:8px"><b>راه‌حل در دستگاه فاقد خردکن:</b> یا کیسه‌ها محکم بسته نشوند، یا حتماً مقداری آب داخل کیسه‌ها ریخته شود.</div>
+          <p>پلاستیک‌های عبوردهنده حرارت با تراکم پایین (heat labile / low density) نفوذ بخار و تخلیه هوا را افزایش می‌دهند، اما چون مقاوم به گرما نیستند باید داخل ظروف مقاوم به گرما یا کیسه‌های پلی‌اتیلن با تراکم بالا قرار گیرند.</p>
+          <div class="note ok" style="margin-bottom:0"><b>توصیه:</b> استفاده از کیسه‌های مقاوم به دمای بالا و قابل نفوذ به بخار. تمامیت کیسه باید حداقل تا زمان بی‌خطرسازی حفظ شود.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. BOWIE DICK -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">① اتوکلاو پیش‌خلأ</span>
+      <h2 class="title">روش کار آزمون بوویدیک</h2>
+      <p class="lead">برای اعتباربخشی توسط بیمارستان و پایش دوره‌ای توسط شرکت سازنده یا واردکننده. آزمون BDS مطابق EN 285 جایگزین بسته آزمون کتان بوویدیک اصلی است.</p>
+    </div>
+    <div class="steps anim">
+      <div class="step"><div>نوار اندیکاتور بوویدیک را به روش توصیه‌شده شرکت سازنده در وسیله چالش فرایند بوویدیک قرار دهید و درپیچ را ببندید.</div></div>
+      <div class="step"><div>وسیله چالش فرایند را نزدیک به در و کف اتاقک اتوکلاو، به صورت افقی روی سینی استیل ضدزنگ قرار دهید.</div></div>
+      <div class="step"><div>آن را روی کف اتاقک یا نزدیک دیواره‌ها قرار ندهید تا درپیچ پلاستیکی ذوب نشود. Compact-PCD نیازی به قرار گرفتن داخل بسته ندارد؛ اما Helix-PCD باید داخل کیسه کتانی قرار گیرد.</div></div>
+      <div class="step"><div>اگر دستگاه برنامه ویژه بوویدیک دارد: ۱۳۲ تا ۱۳۴ درجه سانتی‌گراد به مدت ۱ تا ۳/۵ دقیقه، یا ۱۲۱ درجه به مدت ۱۵ دقیقه.</div></div>
+      <div class="step"><div>اگر برنامه بوویدیک ندارد: یک فرایند نرمال در ۱۳۲ تا ۱۳۴ درجه تا سقف ۹ دقیقه، یا ۱۲۱ درجه تا سقف ۳۰ دقیقه، بدون آنکه حساسیت اندیکاتور از بین برود.</div></div>
+      <div class="step"><div>پس از پایان فرایند، خارج کردن PCD و خنک شدن آن، اندیکاتور را خارج کنید و تغییر رنگ توصیه‌شده شرکت سازنده را بررسی و ثبت نمایید.</div></div>
+    </div>
+    <div class="note warn anim"><b>سقف زمانی:</b> زمان نباید از ۹ دقیقه در ۱۳۴ درجه یا ۳۰ دقیقه در ۱۲۱ درجه بیشتر شود.</div>
+    <div class="note key anim"><b>شرط بهره‌برداری روزانه:</b> اتوکلاو را نمی‌توان مورد استفاده روزانه قرار داد، مگر اینکه تغییر رنگ لازم در اندیکاتور بوویدیک ایجاد شده باشد.</div>
+  </section>
+
+  <!-- 10. PREVAC -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">① اتوکلاو پیش‌خلأ</span>
+      <h2 class="title">روش کار پایش مستمر و اعتباربخشی توسط بیمارستان</h2>
+    </div>
+    <div class="params anim">
+      <div class="param"><span class="v">۱۲۱°C</span><span class="l">فشار ۱۵ psi &nbsp;|&nbsp; زمان ۴۵ دقیقه</span></div>
+      <div class="param"><span class="v">۱۳۴°C</span><span class="l">فشار ۳۱ psi &nbsp;|&nbsp; زمان ۳۰ دقیقه</span></div>
+      <div class="param"><span class="v">۵۶±۱°C</span><span class="l">انکوباسیون ویال ۲۴ تا ۴۸ ساعت</span></div>
+      <div class="param"><span class="v">SAL ≤ ۱۰<sup>-۶</sup></span><span class="l">سطح تضمین بی‌خطری مطابق EN 556</span></div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:18px">
+      <div class="card t">
+        <h3><span class="ico t">🧪</span> گام‌های اندیکاتور شیمیایی BMS</h3>
+        <ul>
+          <li>نوار BMS را طبق روش سازنده در وسیله چالش BMS قرار داده و درپیچ را ببندید.</li>
+          <li>PCD را نزدیک در و کف اتاقک، افقی روی سینی استیل کنار کیسه‌های پسماند بگذارید؛ یا عمودی به قسمت پایینی رک بارگذاری نزدیک در آویزان کنید.</li>
+          <li>روی کف اتاقک یا نزدیک دیواره‌ها قرار ندهید (خطر ذوب شدن).</li>
+          <li>اگر دستگاه خردکن دارد، PCD را در محفظه پایینی قرار دهید تا خرد نشود.</li>
+        </ul>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">🦠</span> گام‌های اندیکاتور بیولوژیک</h3>
+        <ul>
+          <li>ته یک ظرف کوچک مقاوم به حرارت و نفوذپذیر به بخار (مانند Safety Box) چند لایه تنزیب بگذارید تا بیشتر فضای داخلی پر شود.</li>
+          <li>ویال بیولوژیک را داخل آن گذاشته و در ظرف را کاملاً ببندید.</li>
+          <li>ظرف را علامت‌گذاری کرده و نزدیک مرکز بار در کیسه پسماند قرار دهید.</li>
+          <li>ارگانیسم آزمون: <b>Geobacillus stearothermophilus ATCC 7953</b></li>
+          <li>تناوب: هفتگی</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note info anim"><b>تبصره خردکن:</b> در اتوکلاوهای پیش‌خلأ دارای خردکن داخلی، زمان ماند در دمای بی‌خطرسازی را می‌توان کاهش داد، مشروط بر اینکه در آن دما پاسخ قابل قبول از اندیکاتور شیمیایی نفوذ بخار و اندیکاتور بیولوژیک دریافت شود.</div>
+    <div class="note key anim"><b>نقطه سرد:</b> SCBI باید در سخت‌ترین نقطه برای نفوذ بخار قرار گیرد؛ معمولاً روی کف قفسه دستگاه، مستقیماً بالای آبگذر (drain) اتاقک.</div>
+  </section>
+
+  <!-- 11. GRAVITY -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">① اتوکلاو گراویتی</span>
+      <h2 class="title">اتوکلاو گراویتی: PMI، نوار TST و آزمون بیولوژیک</h2>
+      <p class="lead">پایش مکانیکی همانند اتوکلاو پیش‌خلأ است. اندیکاتورهای شیمیایی تلفیقی به زمان، دما و وجود بخار پاسخ می‌دهند و معمولاً داخل هر بسته یا کیسه قرار می‌گیرند.</p>
+    </div>
+    <div class="params anim">
+      <div class="param"><span class="v">۱۲۱°C</span><span class="l">فشار ۱۵ psi &nbsp;|&nbsp; زمان ۶۰ دقیقه</span></div>
+      <div class="param"><span class="v">۱۳۴°C</span><span class="l">فشار ۳۱ psi &nbsp;|&nbsp; زمان ۴۵ دقیقه</span></div>
+      <div class="param"><span class="v">هفتگی</span><span class="l">تناوب آزمون بیولوژیک توسط کاربر</span></div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:18px">
+      <div class="card b">
+        <h3><span class="ico b">PMI</span> نسخه‌های اندیکاتور داخل بسته‌بندی</h3>
+        <ul>
+          <li><b>نسخه I:</b> فرایند استاندارد بخار با SV = ۱۳۴ درجه، ۳ دقیقه / SV = ۱۲۱ درجه، ۱۵ دقیقه (کلاس ۵ و ۶ استاندارد ISO 11140-1)</li>
+          <li><b>نسخه II:</b> برنامه‌های آلودگی با پریون با SV = ۱۳۴ درجه، ۱۸ دقیقه و SV = ۱۲۱ درجه، ۳۰ دقیقه</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">⚠️</span> محدودیت‌های PMI</h3>
+        <ul>
+          <li>فقط برای بی‌خطرسازی اشیاء جامد و دارای خلل و فرج کاربرد دارد.</li>
+          <li>اطلاعات بی‌خطری را فقط در همان محل قرارگیری ارائه می‌کند، نه در تمام اتاقک.</li>
+          <li>برای اطمینان، بیش از یک نوار در محل‌های مختلف داخل بسته‌های پسماند لازم است.</li>
+          <li>پایش داخل اشیاء توخالی مانند لوله‌ها با این اندیکاتورها ممکن نیست.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note info anim"><b>روش کار:</b> ته Safety Box چند لایه تنزیب بگذارید، اندیکاتور شیمیایی TST و ویال بیولوژیک را داخل آن قرار دهید، در آن را کاملاً ببندید، علامت‌گذاری کنید و نزدیک مرکز بار در کیسه پسماند بگذارید؛ سپس برنامه بی‌خطرسازی را اجرا کنید.</div>
+    <div class="note warn anim"><b>دو نکته اختصاصی گراویتی:</b> در اتوکلاو گراویتی از Bio-C-PCD استفاده نمی‌شود. در گراویتی دارای خردکن داخلی، کاهش زمان ماند تنها به شرط دریافت پاسخ قابل قبول از TST و اندیکاتور بیولوژیک مجاز است.</div>
+  </section>
+
+  <!-- 12. HYDROCLAVE -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">② هیدروکلاو</span>
+      <h2 class="title">سیستم هیدروکلاو به همراه خردکن</h2>
+      <p class="lead">بی‌خطرسازی بر اساس چرخش و تماس غیرمستقیم بخار با پسماند است. روتاتور و تیغه‌های خردکن قوی، پسماند را مخلوط و ریز می‌کنند و نفوذ بخار را تضمین می‌نمایند.</p>
+    </div>
+    <div class="flow anim">
+      <div class="f"><b>۱. خردکردن</b> مخلوط و خرد شدن پسماند توسط روتاتور و تیغه‌ها</div>
+      <div class="f"><b>۲. گرمادهی</b> پرشدن فضای دوجداره از بخار و انتقال گرما به پسماند مرطوب</div>
+      <div class="f"><b>۳. بی‌خطرسازی</b> ۱۲۱ درجه، ۱۵ psi، به مدت ۱۵ تا ۳۰ دقیقه</div>
+      <div class="f"><b>۴. خشک شدن</b> باز شدن لوله تهویه، خنثی شدن فشار و تبخیر رطوبت</div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:18px">
+      <div class="card gr">
+        <h3><span class="ico gr">✅</span> کاربرد</h3>
+        <p>بی‌خطرسازی پسماندهای مرطوب، فلزات، مایعات و اجسام تیز و برنده.</p>
+        <div class="chips"><span class="chip">پایش مکانیکی</span><span class="chip">پایش بیولوژیک</span></div>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">🦠</span> پایش بیولوژیک</h3>
+        <p>ارگانیسم آزمون: <b>Geobacillus stearothermophilus ATCC 7953</b> با SAL = ۱۰<sup>-۶</sup></p>
+        <p><b>تناوب: روزانه.</b> آمپول یا ویال را در سخت‌ترین مناطقی که باید بی‌خطر شوند قرار دهید.</p>
+      </div>
+    </div>
+    <div class="note key anim"><b>الزام سازنده:</b> شرکت سازنده یا واردکننده باید از قبل مکانی را در دستگاه تعبیه کند تا آمپول یا ویال بیولوژیک به‌راحتی در آن قرار گیرد و توسط خردکن خرد نشود.</div>
+    <div class="note warn anim"><b>نگهداری آمپول‌ها:</b> آمپول‌ها حاوی اسپور در داخل محیط کشت هستند و باید در دمای یخچال نگهداری شوند؛ نیمه‌عمر آنها معمولاً کوتاه‌تر از ویال‌هاست.</div>
+  </section>
+
+  <!-- 13. CHEMICAL SYSTEM -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">③ سامانه شیمیایی</span>
+      <h2 class="title">سیستم بی‌خطرساز شیمیایی (پرسیدین)</h2>
+      <p class="lead">مناسب برای پسماندهای مایع نظیر خون، ادرار، مدفوع یا فاضلاب بیمارستانی. به‌طور عادی اعضاء بدن انسان و لاشه حیوانات نباید با مواد شیمیایی بی‌خطر شوند.</p>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card r">
+        <h3><span class="ico r">⛔</span> سیستم بدون خردکن</h3>
+        <p>پرسیدین به داخل ظروف بسته و غیرقابل نشت (مانند Safety Box یا کیسه خون) نفوذ نمی‌کند؛ بنابراین فقط برای بی‌خطرسازی سطوح خارجی و بسته‌بندی پسماند کاربرد دارد.</p>
+      </div>
+      <div class="card gr">
+        <h3><span class="ico gr">✅</span> سیستم دارای خردکن</h3>
+        <p>ابتدا محتویات کیسه خرد می‌شود، سپس با خلأ ایجادشده میکروارگانیسم‌ها از هم می‌پاشند و پرسیدین در زمان خرد شدن و خلأ اسپری می‌شود. پس از درزگیری کیسه و صفر شدن فشار، محتوای کیسه در کمتر از دو ساعت بی‌خطر می‌گردد.</p>
+      </div>
+    </div>
+    <div class="note key anim"><b>قاعده مهم:</b> با این روش فقط سطوح پسماندهای جامد سالم و آسیب‌ندیده بی‌خطر می‌شوند، مگر آنکه خرد شوند. بنابراین خرد کردن یا آسیاب کردن همزمان با بی‌خطرسازی ضروری است.</div>
+    <div class="card t anim">
+      <h3><span class="ico t">📊</span> عوامل مؤثر بر کارایی مواد شیمیایی</h3>
+      <div class="chips">
+        <span class="chip">نوع و تعداد میکروارگانیسم‌ها</span>
+        <span class="chip">رطوبت</span>
+        <span class="chip">مقدار مواد حاوی پروتئین</span>
+        <span class="chip">نوع ماده بی‌خطرساز</span>
+        <span class="chip">غلظت و مقدار ماده</span>
+        <span class="chip">زمان و دامنه تماس</span>
+        <span class="chip">دما، pH و الزامات مخلوط کردن</span>
+      </div>
+    </div>
+    <div class="note info anim"><b>پایش بیولوژیک (روزانه):</b> <b>Geobacillus stearothermophilus ATCC 7953</b> یا <b>Bacillus atrophaeus ATCC 9372</b>. پاکت نوار را داخل یک پاکت کاغذی بزرگ بگذارید، علامت‌گذاری کنید و نزدیک مرکز بار در کیسه پسماند قرار دهید. در دستگاه دارای خردکن، پاکت را در محفظه پایینی داخل کیسه جدید پسماند خردشده بگذارید.</div>
+    <div class="note warn anim"><b>ایمنی پس از فرایند:</b> کیسه پسماند را خارج کنید و پس از حدود ۲ ساعت، در فضای باز و با وسایل حفاظت فردی مناسب، در کیسه را باز کرده و پاکت علامت‌گذاری‌شده را خارج نمایید.</div>
+  </section>
+
+  <!-- 14. DRY HEAT -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">④ حرارت خشک</span>
+      <h2 class="title">سیستم حرارت خشک به همراه خردکن</h2>
+      <p class="lead">برای پسماندهای عفونی جامد؛ استفاده از گرمای خشک (۱۵۰ درجه سانتی‌گراد) در محیط مرطوب. پسماند در اثر فشردگی و اصطکاک روتاتور پرسرعت با تیغه‌های خردکن گرم می‌شود.</p>
+    </div>
+    <div class="flow anim">
+      <div class="f"><b>۱۰۰ درجه</b> توقف دما تا تبخیر کامل آب موجود در پسماند</div>
+      <div class="f"><b>۱۵۰ درجه</b> حدود ۱۰ دقیقه نگهداری، با تزریق خودکار قطرات آب</div>
+      <div class="f"><b>۹۵ درجه</b> افزایش تزریق آب در انتها و خنک شدن پسماند</div>
+      <div class="f"><b>خروجی</b> دانه‌های گرانوله یکدست قهوه‌ای-خاکستری</div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:18px">
+      <div class="card b">
+        <h3><span class="ico b">🧂</span> نقش هیپوکلریت سدیم</h3>
+        <ul>
+          <li>جذب بخار ناشی از تبخیر مایعات</li>
+          <li>عملکرد به‌عنوان عامل اکسیدکننده و حذف مواد بدبو</li>
+          <li>در صورت خرابی خردکن حین کار، بی‌خطرسازی تیغه‌ها و پسماند داخل دستگاه را بر عهده می‌گیرد</li>
+        </ul>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">⛔</span> برای این موارد نامناسب است</h3>
+        <div class="chips">
+          <span class="chip">پسماند آناتومیکال</span>
+          <span class="chip">لاشه حیوانات</span>
+          <span class="chip">پسماند شیمیایی یا دارویی</span>
+          <span class="chip">پسماند ژنوتوکسیک</span>
+          <span class="chip">حاوی فلزات سنگین</span>
+          <span class="chip">کپسول‌های فشرده</span>
+          <span class="chip">پسماند رادیواکتیو</span>
+        </div>
+      </div>
+    </div>
+    <div class="note info anim"><b>پایش بیولوژیک (روزانه):</b> <b>Geobacillus stearothermophilus ATCC 7953</b> یا <b>Bacillus atrophaeus ATCC 9372</b>. نوار یا آمپول باید در سخت‌ترین مناطق قرار گیرد و سازنده باید محل مخصوص آن را از قبل تعبیه کند تا خرد نشود.</div>
+    <div class="note ok anim"><b>یادآوری:</b> این سامانه از معدود دستگاه‌هایی است که خردکن آن ظروف Safety Box و محتویاتشان را کاملاً از نظر تیز و برندگی بی‌خطر می‌کند.</div>
+  </section>
+
+  <!-- 15. MICROWAVE -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">⑤ و ⑥ مایکروویو</span>
+      <h2 class="title">سیستم مایکروویو و سیستم تلفیقی مایکروویو/اتوکلاو</h2>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card t">
+        <h3><span class="ico t">📡</span> سیستم مایکروویو</h3>
+        <p>بیشتر میکروارگانیسم‌ها با بسامد <b>۲۴۵۰ مگاهرتز</b> و طول موج <b>۱۲/۲۴ سانتی‌متر</b> نابود می‌شوند. آب موجود در پسماند سریعاً گرم می‌شود و اجزاء عفونی با هدایت گرمایی از بین می‌روند.</p>
+        <div class="note info" style="margin-bottom:0"><b>پایش بیولوژیک روزانه:</b> فقط <b>Bacillus atrophaeus ATCC 9372</b> با SAL = ۱۰<sup>-۶</sup>. پایش شیمیایی ندارد.</div>
+      </div>
+      <div class="card b">
+        <h3><span class="ico b">🔄</span> سیستم تلفیقی مایکروویو/اتوکلاو</h3>
+        <p>بخار آب اشباع، انرژی را به پسماند هدایت می‌کند و مایکروویو در درون مواد گرما ایجاد می‌نماید تا دمای سطح و مرکز یکی شود. بخار اشباع به‌دلیل سیال بودن، انرژی مازاد را فوراً به نقاط سردتر هدایت می‌کند.</p>
+        <div class="note info" style="margin-bottom:0"><b>پایش هفتگی:</b> نوار <b>Bacillus atrophaeus</b> و ویال <b>Geobacillus stearothermophilus</b>؛ به‌علاوه پایش شیمیایی با نوار TST کلاس ۵ یا ۶.</div>
+      </div>
+    </div>
+    <div class="note warn anim"><b>ایمنی مشترک:</b> ظروف دربسته مانند بطری‌ها و قوطی‌ها نباید در دستگاه قرار گیرند، مگر آنکه پیش از قرارگیری، در آنها کمی باز شود تا خطر انفجار از بین برود.</div>
+    <div class="note warn anim"><b>موارد نامناسب در هر دو سامانه:</b> مواد قابل انفجار، اسیدها، قلیاها، پسماندهای شیمیایی تولیدکننده گاز یا مایع سمی، پسماندهای سیتوتوکسیک و پسماندهای رادیواکتیو.</div>
+    <div class="note key anim"><b>روش کار مشترک:</b> ته یک Safety Box چند لایه تنزیب بگذارید، اندیکاتورها را داخل آن قرار دهید، در آن را کاملاً ببندید، علامت‌گذاری کنید و نزدیک مرکز بار در کیسه پسماند بگذارید. در سامانه تلفیقی، هر سه مورد (TST، ویال و نوار) در یک Safety Box قرار می‌گیرند.</div>
+  </section>
+
+  <!-- 16. READING RESULTS -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">📖 تفسیر نتایج</span>
+      <h2 class="title">خواندن نتیجه اندیکاتور بیولوژیک</h2>
+      <p class="lead">پس از پایان فرایند، ویال را خارج کنید و طی ۲ ساعت کپسول شیشه‌ای داخل آن را بشکنید تا محیط کشت حاوی اندیکاتور pH با کاغذ آغشته به اسپور تماس پیدا کند؛ سپس انکوبه کنید و هر روز تغییر رنگ را بررسی نمایید.</p>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card gr">
+        <h3><span class="ico gr">🟢</span> عدم تغییر رنگ محیط کشت</h3>
+        <p>نشان‌دهنده از بین رفتن باسیلوس و <b>صحت عملکرد دستگاه</b> است. نتیجه را ثبت کنید.</p>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">🔴</span> تغییر رنگ محیط کشت</h3>
+        <p>نشانگر رشد باکتریایی، تغییر pH و <b>عدم صحت عملکرد دستگاه</b> است. پس از رفع مشکل، همه بسته‌ها باید دوباره بی‌خطر شوند.</p>
+      </div>
+    </div>
+    <div class="params anim" style="margin-top:18px">
+      <div class="param"><span class="v">۵۶±۱°C</span><span class="l">انکوباسیون ویال، آمپول و نوار Geobacillus</span></div>
+      <div class="param"><span class="v">۳۶±۱°C</span><span class="l">انکوباسیون نوار Bacillus atrophaeus</span></div>
+      <div class="param"><span class="v">۲۴ تا ۴۸ ساعت</span><span class="l">مدت انکوباسیون و بررسی روزانه</span></div>
+      <div class="param"><span class="v">۲ ساعت</span><span class="l">حداکثر فاصله تا شکستن کپسول یا تلقیح نوار</span></div>
+    </div>
+    <div class="note info anim"><b>نوارهای کاغذی:</b> در آزمایشگاه، کنار شعله و با پنس استریل (شرایط آسپتیک) از پاکت خارج شده و در لوله حاوی تریپتیک سوی براث (TSB) یا سوی‌بین کازئین دایجست براث تلقیح می‌شوند. هر روز از نظر ایجاد کدورت بررسی کنید؛ هر رشدی باید با کشت مجدد روی محیط مناسب بررسی شود.</div>
+    <div class="note ok anim"><b>صرفه‌جویی عملیاتی:</b> با خرید انکوباتور مخصوص این ویال‌ها، می‌توان آن را در همان محل استقرار دستگاه بی‌خطرساز قرار داد و دیگر نیازی به انتقال ویال‌ها به آزمایشگاه و درگیر کردن انکوباتورهای ۳۶ درجه نیست.</div>
+  </section>
+
+  <!-- 17. CONTROLS -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧷 اعتبار نتایج</span>
+      <h2 class="title">کنترل مثبت و کنترل منفی</h2>
+      <p class="lead">بدون کنترل‌ها، هیچ نتیجه‌ای قابل استناد نیست. روی عنوان هر کنترل کلیک کنید تا جزئیات باز شود.</p>
+    </div>
+    <div class="anim">
+      <div class="acc open">
+        <button onclick="tog(this)">کنترل مثبت ویال اندیکاتور بیولوژیک <span class="ar">⌄</span></button>
+        <div class="body"><div class="inner">
+          چند وقت یک‌بار برای بررسی زنده بودن میکروارگانیسم از کنترل مثبت استفاده کنید. یک ویال بیولوژیک را بدون آنکه اتوکلاو شود، همراه سایر ویال‌های خارج‌شده از دستگاه بشکنید و ۲۴ تا ۴۸ ساعت در ۵۶±۱ درجه انکوبه کنید.
+          <ul>
+            <li><b>اگر رنگ تغییر کرد:</b> باسیلوس زنده بوده و نتایج سایر ویال‌ها قابل اعتماد است.</li>
+            <li><b>اگر رنگ تغییر نکرد:</b> نشانه از بین رفتن خودبه‌خودی باسیلوس است؛ نتایج سایر ویال‌ها قابل اعتماد نیست.</li>
+          </ul>
+          برای آمپول‌ها نیز همین منطق برقرار است (بدون نیاز به شکستن کپسول).
+        </div></div>
+      </div>
+      <div class="acc">
+        <button onclick="tog(this)">کنترل مثبت نوار کاغذی اندیکاتور بیولوژیک <span class="ar">⌄</span></button>
+        <div class="body"><div class="inner">
+          یک نوار کاغذی را بدون آنکه داخل دستگاه قرار گرفته باشد، کنار شعله و با پنس استریل از پاکت خارج کنید و در لوله حاوی TSB یا سوی‌بین کازئین دایجست براث تلقیح نمایید. همراه سایر لوله‌ها ۲۴ تا ۴۸ ساعت انکوبه کنید: ۳۶±۱ درجه برای Bacillus atrophaeus و ۵۶±۱ درجه برای Geobacillus stearothermophilus.
+          <ul><li>اگر در لوله کنترل مثبت رشد و کدورت ایجاد نشود، نتایج سایر لوله‌ها قابل اعتماد نیست.</li></ul>
+        </div></div>
+      </div>
+      <div class="acc">
+        <button onclick="tog(this)">کنترل منفی (ویژه نوارهای کاغذی) <span class="ar">⌄</span></button>
+        <div class="body"><div class="inner">
+          همیشه از یک لوله کنترل منفی در کنار سایر لوله‌های حاوی نوار کاغذی استفاده کنید. این لوله فقط حاوی محیط کشت است و برای بررسی آلوده نبودن محیط کشت همراه سایر لوله‌ها ۲۴ تا ۴۸ ساعت انکوبه می‌شود.
+          <ul><li>اگر در لوله کنترل منفی کدورت ایجاد شود، نتایج سایر لوله‌ها قابل اعتماد نیست.</li></ul>
+        </div></div>
+      </div>
+      <div class="acc">
+        <button onclick="tog(this)">اقدام اصلاحی در صورت نتیجه نامطلوب <span class="ar">⌄</span></button>
+        <div class="body"><div class="inner">
+          <ul>
+            <li>اگر تغییر رنگ مناسب در اندیکاتور شیمیایی حاصل نشود، پس از رفع مشکل همه بسته‌ها باید دوباره بی‌خطر شوند.</li>
+            <li>اگر در اندیکاتور بیولوژیک رشد (تغییر رنگ) ایجاد شود، پس از رفع مشکل همه بسته‌ها یا پسماندها باید دوباره بی‌خطر شوند.</li>
+            <li>اگر تغییر رنگ لازم در اندیکاتور بوویدیک ایجاد نشود، اتوکلاو را نمی‌توان مورد استفاده روزانه قرار داد.</li>
+            <li>مشاهده هر گونه رشد در لوله کشت باید با کشت مجدد روی محیط مناسب بررسی و نتیجه ثبت شود.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. TABLE -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">📊 جدول جامع</span>
+      <h2 class="title">جدول ارزیابی عملکرد و پایش به تفکیک سامانه</h2>
+      <p class="lead">پایش دوره‌ای توسط شرکت سازنده یا واردکننده: هر شش ماه یا طبق توصیه سازنده، با رعایت برنامه استاندارد بی‌خطرسازی (SV = ۱۳۴ درجه، ۳ دقیقه / SV = ۱۲۱ درجه، ۱۵ دقیقه).</p>
+    </div>
+    <div class="tbl-wrap anim">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">سامانه</th>
+            <th colspan="2">پایش مستمر توسط کاربر (هر بار)</th>
+            <th colspan="2">اعتباربخشی توسط کاربر</th>
+            <th colspan="2">پایش دوره‌ای سازنده یا واردکننده</th>
+          </tr>
+          <tr>
+            <th>مکانیکی</th><th>شیمیایی</th><th>شیمیایی</th><th>بیولوژیک</th><th>شیمیایی</th><th>بیولوژیک</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sys">بخار – اتوکلاو پیش‌خلأ</td>
+            <td>ثبت شاخص‌های فیزیکی</td>
+            <td>اندیکاتور نفوذ بخار (BMS)</td>
+            <td>آزمون بوویدیک <span class="tag d">روزانه</span></td>
+            <td>ویال G. stearothermophilus <span class="tag w">هفتگی</span></td>
+            <td>بوویدیک و/یا BMS</td>
+            <td>ویال G. stearothermophilus</td>
+          </tr>
+          <tr>
+            <td class="sys">بخار – اتوکلاو گراویتی</td>
+            <td>ثبت شاخص‌های فیزیکی</td>
+            <td>اندیکاتور داخل بسته‌بندی (PMI)</td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>ویال G. stearothermophilus <span class="tag w">هفتگی</span></td>
+            <td>اندیکاتور داخل بسته‌بندی (PMI)</td>
+            <td>ویال G. stearothermophilus</td>
+          </tr>
+          <tr>
+            <td class="sys">هیدروکلاو</td>
+            <td>ثبت شاخص‌های فیزیکی</td>
+            <td><span class="tag n">ندارد</span></td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>آمپول یا ویال G. stearothermophilus <span class="tag d">روزانه</span></td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>آمپول یا ویال G. stearothermophilus</td>
+          </tr>
+          <tr>
+            <td class="sys">بی‌خطرساز شیمیایی</td>
+            <td>ثبت شاخص‌های فیزیکی</td>
+            <td><span class="tag n">ندارد</span></td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>نوار G. stearothermophilus یا B. atrophaeus <span class="tag d">روزانه</span></td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>نوار G. stearothermophilus یا B. atrophaeus</td>
+          </tr>
+          <tr>
+            <td class="sys">حرارت خشک</td>
+            <td>ثبت شاخص‌های فیزیکی</td>
+            <td><span class="tag n">ندارد</span></td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>نوار یا آمپول G. stearothermophilus یا نوار B. atrophaeus <span class="tag d">روزانه</span></td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>نوار یا آمپول G. stearothermophilus یا نوار B. atrophaeus</td>
+          </tr>
+          <tr>
+            <td class="sys">مایکروویو</td>
+            <td>ثبت شاخص‌های فیزیکی</td>
+            <td><span class="tag n">ندارد</span></td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>نوار B. atrophaeus <span class="tag d">روزانه</span></td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>نوار B. atrophaeus</td>
+          </tr>
+          <tr>
+            <td class="sys">تلفیقی مایکروویو/اتوکلاو</td>
+            <td>ثبت شاخص‌های فیزیکی</td>
+            <td>اندیکاتور داخل بسته‌بندی (PMI)</td>
+            <td><span class="tag n">ندارد</span></td>
+            <td>نوار B. atrophaeus و ویال G. stearothermophilus <span class="tag w">هفتگی</span></td>
+            <td>اندیکاتور داخل بسته‌بندی (PMI)</td>
+            <td>نوار B. atrophaeus و ویال G. stearothermophilus</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note info anim" style="margin-top:14px"><b>راهنما:</b> G. stearothermophilus = Geobacillus stearothermophilus و B. atrophaeus = Bacillus atrophaeus. در موبایل جدول را به چپ و راست بکشید.</div>
+  </section>
+
+  <!-- 19. GOLDEN RULES -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">⭐ جمع‌بندی</span>
+      <h2 class="title">ده نکته طلایی که نباید فراموش شود</h2>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card g"><h3><span class="ico g">۱</span> سقف پرکردن</h3><p>کیسه و ظرف حداکثر تا سه‌چهارم، و محفظه دستگاه (توصیه) حداکثر تا نصف پر شود.</p></div>
+      <div class="card t"><h3><span class="ico t">۲</span> تأییدیه الزامی</h3><p>اندیکاتور شیمیایی و بیولوژیک باید تأییدیه وزارت بهداشت (کتبی یا سایت imed) داشته باشد.</p></div>
+      <div class="card b"><h3><span class="ico b">۳</span> بوویدیک روزانه</h3><p>فقط در اتوکلاو پیش‌خلأ، در اتاقک خالی و پیش از اولین بارگذاری روز.</p></div>
+      <div class="card r"><h3><span class="ico r">۴</span> جایگزینی ممنوع</h3><p>اندیکاتور شیمیایی جایگزین بیولوژیک نمی‌شود و بوویدیک جایگزین پایش مستمر نیست.</p></div>
+      <div class="card gr"><h3><span class="ico gr">۵</span> بدترین نقطه</h3><p>اندیکاتور باید در سخت‌ترین نقطه نفوذ قرار گیرد؛ در اتوکلاو، نقطه سرد بالای آبگذر اتاقک.</p></div>
+      <div class="card t"><h3><span class="ico t">۶</span> محافظت از خردکن</h3><p>در دستگاه‌های دارای خردکن، PCD و اندیکاتورها در محفظه پایینی یا محل تعبیه‌شده سازنده قرار گیرند.</p></div>
+      <div class="card g"><h3><span class="ico g">۷</span> پنجره دو ساعته</h3><p>شکستن کپسول ویال یا تلقیح نوار باید ظرف ۲ ساعت پس از پایان فرایند انجام شود.</p></div>
+      <div class="card b"><h3><span class="ico b">۸</span> دو دمای انکوباسیون</h3><p>۵۶±۱ درجه برای Geobacillus و ۳۶±۱ درجه برای Bacillus atrophaeus.</p></div>
+      <div class="card r"><h3><span class="ico r">۹</span> کنترل‌ها را حذف نکنید</h3><p>بدون کنترل مثبت معتبر و کنترل منفی بدون کدورت، هیچ نتیجه‌ای قابل اعتماد نیست.</p></div>
+      <div class="card gr"><h3><span class="ico gr">۱۰</span> ثبت و اقدام اصلاحی</h3><p>همه نتایج ثبت شوند؛ در صورت نتیجه نامطلوب، پس از رفع مشکل همه بسته‌ها مجدداً بی‌خطر شوند.</p></div>
+    </div>
+  </section>
+
+  <!-- 20. CLOSING -->
+  <section class="slide cover">
+    <div class="pulse-ring anim">🛡️</div>
+    <h1 class="anim" style="font-size:2.2rem">بی‌خطرسازی مؤثر،<br><span>نتیجه پایش مستمر و مستندسازی دقیق است</span></h1>
+    <div class="sub anim">هر سیکل بدون ثبت نتیجه، یک سیکل تأییدنشده است.</div>
+    <div class="org anim" style="margin-top:36px">
+      <b>معاونت درمان دانشگاه علوم پزشکی کردستان</b>
+      اداره نظارت و اعتباربخشی امور درمان
+    </div>
+    <div class="meta anim">
+      <div>منبع: دستورالعمل آزمایشگاه مرجع سلامت، ویرایش چهارم، ۱۳۹۸</div>
+    </div>
+    <div class="prepared anim">Prepared by <b>Jamal Bagheri</b></div>
+  </section>
+
+</div>
+
+<div id="nav">
+  <button id="next" title="اسلاید بعدی">›</button>
+  <span id="counter"></span>
+  <div id="dots"></div>
+  <button id="prev" title="اسلاید قبلی">‹</button>
+  <button id="fs" title="تمام‌صفحه">⛶</button>
+</div>
+
+<script>
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var i=0;
+var dots=document.getElementById('dots');
+slides.forEach(function(s,n){
+  var d=document.createElement('div');
+  d.className='dot';
+  d.onclick=function(){go(n,n<i)};
+  dots.appendChild(d);
+});
+function go(n,back){
+  if(n<0||n>=slides.length) return;
+  slides[i].classList.remove('active','back');
+  i=n;
+  if(back) slides[i].classList.add('back');
+  slides[i].classList.add('active');
+  slides[i].scrollTop=0;
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('counter').textContent=(i+1)+' / '+slides.length;
+  [].slice.call(dots.children).forEach(function(d,k){d.classList.toggle('on',k===i)});
+  document.getElementById('prev').disabled=(i===0);
+  document.getElementById('next').disabled=(i===slides.length-1);
+  document.getElementById('brandbar').style.display=slides[i].classList.contains('cover')?'none':'';
+}
+document.getElementById('next').onclick=function(){go(i+1)};
+document.getElementById('prev').onclick=function(){go(i-1,true)};
+document.getElementById('fs').onclick=function(){
+  try{
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen();}
+    else{document.exitFullscreen();}
+  }catch(e){}
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1);}
+  if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(i-1,true);}
+  if(e.key==='Home') go(0,true);
+  if(e.key==='End') go(slides.length-1);
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX});
+document.addEventListener('touchend',function(e){
+  if(x0===null) return;
+  var dx=e.changedTouches[0].clientX-x0;
+  if(dx>60) go(i-1,true); else if(dx<-60) go(i+1);
+  x0=null;
+});
+function tog(b){b.parentElement.classList.toggle('open')}
+go(0);
+</script>
+</body>
+</html>

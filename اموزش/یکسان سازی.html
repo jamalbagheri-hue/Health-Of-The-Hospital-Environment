@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای تعاملی دستورکار یکسان‌سازی مدیریت پسماندهای پزشکی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#f4f8f7; --card:#ffffff; --ink:#12302c; --muted:#5b7370; --line:#dbe7e4;
+  --teal:#0f8b7e; --teal2:#14b8a6; --yellow:#f5b800; --red:#e5484d; --blue:#2f6fed; --green:#2fa36b; --violet:#7c5cff;
+  --shadow:0 10px 30px rgba(15,80,70,.10);
+}
+body.dark{
+  --bg:#0c1917; --card:#13262a; --ink:#e6f4f1; --muted:#97b3ae; --line:#23403f; --shadow:0 10px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;padding:6px 14px;border-radius:999px;font-size:14px;color:var(--muted);transition:.2s}
+nav a:hover,nav a.active{background:var(--teal);color:#fff}
+nav .spacer{flex:1}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;font-family:inherit;font-size:13px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:80px 18px 110px;background:linear-gradient(135deg,#0b6b62,#0f8b7e 50%,#14b8a6)}
+.hero h1{font-size:clamp(26px,5vw,46px);font-weight:800;line-height:1.5;margin-bottom:12px}
+.hero p{max-width:720px;margin:auto;opacity:.92;font-size:clamp(14px,2vw,18px)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 16px;border-radius:999px;font-size:13px;margin-bottom:18px}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.08);animation:float 9s ease-in-out infinite}
+.b1{width:220px;height:220px;top:-60px;right:-40px}
+.b2{width:140px;height:140px;bottom:30px;left:8%;animation-delay:2s}
+.b3{width:90px;height:90px;top:40%;left:30%;animation-delay:4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+.hero svg.wave{position:absolute;bottom:-1px;left:0;width:100%;height:60px}
+.bin-row{display:flex;justify-content:center;gap:14px;margin-top:28px;flex-wrap:wrap}
+.bin-row span{background:rgba(255,255,255,.15);padding:6px 16px;border-radius:12px;font-size:14px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:-60px;position:relative;z-index:5}
+.stat{background:var(--card);border-radius:18px;padding:20px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+.stat b{display:block;font-size:34px;color:var(--teal);font-weight:800}
+.stat small{color:var(--muted)}
+
+section{padding:56px 0 8px}
+h2{font-size:clamp(21px,3.2vw,29px);font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2 i{font-style:normal;background:var(--teal);color:#fff;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.sub{color:var(--muted);margin-bottom:22px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;position:relative;box-shadow:var(--shadow);cursor:pointer;transition:.25s}
+.step:hover{transform:translateY(-6px);border-color:var(--teal)}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.step h3{font-size:16px;margin-bottom:4px}
+.step p{font-size:14px;color:var(--muted)}
+.step.on{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.meter{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.meter label{font-size:14px;color:var(--muted)}
+.meter input[type=range]{width:100%;accent-color:var(--teal);margin-top:8px}
+.tube{height:22px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
+.tube div{height:100%;width:50%;background:linear-gradient(90deg,var(--green),var(--teal2));transition:.3s,background .3s}
+#meterMsg{margin-top:8px;font-weight:600}
+
+/* search + tabs */
+.search{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;margin-bottom:14px}
+.search:focus{outline:2px solid var(--teal)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 16px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14px;transition:.2s}
+.tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;transition:.2s}
+.rule:hover{box-shadow:var(--shadow)}
+.rule button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+.rule .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.rule .t{flex:1;font-weight:600}
+.rule .tag{font-size:12px;padding:2px 10px;border-radius:999px;color:#fff;flex:none}
+.rule .ar{transition:.3s;color:var(--muted)}
+.rule.open .ar{transform:rotate(180deg)}
+.rule .body{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 18px;color:var(--muted)}
+.rule.open .body{padding-bottom:16px}
+.rule .body p{margin-bottom:4px}
+.empty{text-align:center;color:var(--muted);padding:24px;display:none}
+
+/* guide */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font-family:inherit;font-size:14px;text-align:right;transition:.2s}
+.chip:hover{border-color:var(--teal)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.result{border-radius:16px;padding:18px 20px;color:#fff;animation:pop .35s}
+.result h3{font-size:19px;margin-bottom:4px}
+.result p{opacity:.95}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.c-yellow{background:linear-gradient(135deg,#d99a00,#f5b800);color:#2b2100}
+.c-red{background:linear-gradient(135deg,#c93035,#e5484d)}
+.c-blue{background:linear-gradient(135deg,#2257c9,#2f6fed)}
+.c-green{background:linear-gradient(135deg,#238a58,#2fa36b)}
+.c-violet{background:linear-gradient(135deg,#5f43d9,#7c5cff)}
+.c-gray{background:linear-gradient(135deg,#55696a,#7b9091)}
+
+/* ward table */
+.wards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:6px}
+.ward{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;transition:.25s}
+.ward:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.ward h4{font-size:16px;margin-bottom:8px}
+.pill{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;margin:2px 0 2px 4px;font-weight:600}
+.ok{background:#dff5e9;color:#17653f}.no{background:#fde3e4;color:#9b1c22}.na{background:#e6ecee;color:#4d6264}.warn{background:#fff1c2;color:#7a5a00}
+body.dark .ok{background:#16422d;color:#8ee0b4}body.dark .no{background:#4a1d20;color:#ffadb0}body.dark .na{background:#27393b;color:#b5c9cb}body.dark .warn{background:#4a3b0a;color:#ffe083}
+.ward .more{display:none;font-size:13px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.ward.open .more{display:block}
+
+/* placenta */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;overflow:hidden;transition:.25s}
+.pc:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.pc::before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--teal2))}
+.pc .num{font-size:40px;font-weight:800;color:var(--teal);opacity:.35;line-height:1}
+.pc h3{font-size:16px;margin:6px 0}
+.pc p{font-size:14px;color:var(--muted)}
+.note{margin-top:16px;border-right:5px solid var(--violet);background:var(--card);border-radius:14px;padding:16px 18px;border:1px solid var(--line);border-right:5px solid var(--violet)}
+
+/* bans */
+.bans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ban{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ban .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff}
+.ban p{font-size:14px;color:var(--muted)}
+.ban b{display:block}
+
+/* checklist */
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{margin-top:8px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.check.done span{text-decoration:line-through;opacity:.55}
+.prog{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:.4s}
+.congrats{color:var(--green);font-weight:700;min-height:28px}
+
+footer{margin-top:60px;background:#0b3b36;color:#cfe8e4;text-align:center;padding:30px 18px;font-size:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+@media print{nav,.toggle,.search{display:none}.rule .body{max-height:none!important;padding-bottom:12px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="active">آغاز</a>
+    <a href="#sharps">تیز و برنده</a>
+    <a href="#rules">همه نکات</a>
+    <a href="#guide">راهنمای تفکیک</a>
+    <a href="#wards">بخش‌ها</a>
+    <a href="#placenta">جفت و اعضا</a>
+    <a href="#bans">ممنوعیت‌ها</a>
+    <a href="#checklist">چک‌لیست</a>
+    <span class="spacer"></span>
+    <button class="toggle" id="themeBtn">حالت شب</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+  <span class="badge">در راستای پاسخ به استعلام‌های به‌عمل‌آمده</span>
+  <h1>دستورکار اجرایی یکسان‌سازی و رفع برخی ابهامات اجرای<br>«ضوابط و روش‌های مدیریت اجرایی پسماندهای پزشکی و پسماندهای وابسته»</h1>
+  <p>راهنمای تعاملی و کامل تمام نکات دستورکار: جمع‌آوری پسماند تیز و برنده، سرم و دارو، تفکیک در بخش‌ها، امحای جفت و ممنوعیت‌ها.</p>
+  <div class="bin-row"><span>🟡 سطل و کیسه زرد</span><span>📦 Safety Box</span><span>💧 سرم و دارو</span><span>♻️ ممنوعیت بازیافت</span></div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,70 480,0 720,30 C960,60 1200,10 1440,35 L1440,60 L0,60Z" fill="#f4f8f7"/></svg>
+</header>
+
+<main class="wrap">
+
+  <div class="stats reveal">
+    <div class="stat"><b data-to="16">0</b><small>نکته اجرایی در دستورکار</small></div>
+    <div class="stat"><b data-to="4">0</b><small>روش امحای جفت</small></div>
+    <div class="stat"><b>۳/۴</b><small>حد پُرشدن Safety Box</small></div>
+    <div class="stat"><b data-to="1">0</b><small>بار به‌روزرسانی سالانه فهرست پسماند ویژه (حداقل)</small></div>
+  </div>
+
+  <!-- SHARPS -->
+  <section id="sharps" class="reveal">
+    <h2><i>📦</i> مسیر پسماند تیز و برنده</h2>
+    <p class="sub">روی هر مرحله کلیک کنید یا میزان پُرشدن Safety Box را با لغزنده تغییر دهید.</p>
+    <div class="flow" id="flow"></div>
+    <div class="meter">
+      <label for="fill">میزان پُرشدن Safety Box: <b id="fillVal">50</b>٪</label>
+      <input type="range" id="fill" min="0" max="100" value="50">
+      <div class="tube"><div id="tubeBar"></div></div>
+      <div id="meterMsg"></div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules" class="reveal">
+    <h2><i>📋</i> همه نکات دستورکار</h2>
+    <p class="sub">جست‌وجو کنید یا بر اساس موضوع فیلتر کنید.</p>
+    <input class="search" id="q" type="search" placeholder="جست‌وجو؛ مثلاً: سرم، جفت، دیالیز، سوختگی …">
+    <div class="tabs" id="tabs"></div>
+    <div id="ruleList"></div>
+    <div class="empty" id="empty">موردی یافت نشد.</div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide" class="reveal">
+    <h2><i>🧭</i> راهنمای سریع تفکیک</h2>
+    <p class="sub">نوع پسماند را انتخاب کنید تا شیوه مدیریت آن را ببینید.</p>
+    <div class="panel">
+      <div class="sel" id="items"></div>
+      <div id="itemResult"></div>
+    </div>
+  </section>
+
+  <!-- WARDS -->
+  <section id="wards" class="reveal">
+    <h2><i>🏥</i> وضعیت بخش‌ها و اتاق‌ها</h2>
+    <p class="sub">برای دیدن توضیح هر بخش روی کارت آن کلیک کنید.</p>
+    <div class="tabs" id="wardTabs">
+      <button class="tab on" data-f="all">همه</button>
+      <button class="tab" data-f="bin">امکان سطل زرد</button>
+      <button class="tab" data-f="nobin">ممنوعیت سطل زرد</button>
+      <button class="tab" data-f="fixed">Safety Box ثابت</button>
+    </div>
+    <div class="wards" id="wardGrid"></div>
+  </section>
+
+  <!-- PLACENTA -->
+  <section id="placenta" class="reveal">
+    <h2><i>🧬</i> امحای جفت و اعضای قطع‌شده</h2>
+    <p class="sub">بیمارستان‌ها با توجه به امکانات و شرایط محلی و منطقه‌ای، یکی از چهار روش زیر را برای امحای جفت به کار می‌گیرند.</p>
+    <div class="cards">
+      <div class="pc"><div class="num">۱</div><h3>زباله‌سوز استاندارد</h3><p>استفاده از زباله‌سوزهای استاندارد با شرایط خاص. طبق قوانین موجود در ایران این کار باید در زباله‌سوزهای مستقر در خارج از شهرها انجام شود.</p></div>
+      <div class="pc"><div class="num">۲</div><h3>سردخانه، سپس مرکز دفن</h3><p>ذخیره در اتاق‌های دارای سیستم مبرد در بیمارستان، سپس انتقال به مرکز دفن پسماند و دفن بهداشتی در سلول‌های جداگانه.</p></div>
+      <div class="pc"><div class="num">۳</div><h3>سردخانه، سپس آرامستان</h3><p>ذخیره در اتاق‌های دارای سیستم مبرد در بیمارستان، سپس انتقال به آرامستان و دفن بهداشتی در آن.</p></div>
+      <div class="pc"><div class="num">۴</div><h3>چاهک بهداشتی در بیمارستان</h3><p>حفر چاهک‌هایی با شرایط بهداشتی در محل بیمارستان، به‌طوری که از آلودگی آب‌های زیرزمینی و خاک جلوگیری کند؛ انتقال جفت به چاهک و پوشاندن با آهک.</p></div>
+    </div>
+    <div class="note"><b>توجه:</b> روش‌های یادشده فقط برای امحای <b>جفت</b> است. اعضا و اندام‌های قطع‌شده بدن و جنین مرده باید طبق احکام شرعی جمع‌آوری و به آرامستان منتقل شده و تحت شرایط بهداشتی دفن شوند.</div>
+  </section>
+
+  <!-- BANS -->
+  <section id="bans" class="reveal">
+    <h2><i>⛔</i> ممنوعیت‌ها و الزامات کلیدی</h2>
+    <p class="sub">موارد مهمی که باید همیشه در نظر داشت.</p>
+    <div class="bans">
+      <div class="ban"><div class="ic" style="background:var(--red)">✋</div><div><b>درپوش‌گذاری مجدد سوزن ممنوع</b><p>سوزن سرنگ بدون دست‌کاری داخل Safety Box انداخته شود.</p></div></div>
+      <div class="ban"><div class="ic" style="background:var(--red)">🚫</div><div><b>کیسه و سطل زرد در اتاق بستری عادی و تحت نظر</b><p>قرار دادن آن ممنوع است؛ از سطل زرد دارای کیسه زرد روی ترولی استفاده شود.</p></div></div>
+      <div class="ban"><div class="ic" style="background:var(--red)">📦</div><div><b>نصب Safety Box در اتاق بستری و تحت نظر ممنوع</b><p>از Safety Box همراه ترولی استفاده می‌شود.</p></div></div>
+      <div class="ban"><div class="ic" style="background:var(--red)">🔀</div><div><b>جداسازی سوزن از سرنگ ممنوع</b><p>سوزن و سرنگ توأمان در Safety Box قرار می‌گیرند.</p></div></div>
+      <div class="ban"><div class="ic" style="background:var(--red)">♻️</div><div><b>بازیافت پسماندهای پزشکی ممنوع</b><p>در حال حاضر بازیافت کلیه پسماندهای پزشکی ممنوع است.</p></div></div>
+      <div class="ban"><div class="ic" style="background:var(--teal)">🗓️</div><div><b>به‌روزرسانی سالانه</b><p>تولیدکنندگان پسماند پزشکی موظفند فهرست پسماندهای ویژه خود را حداقل سالی یک‌بار به‌روز کنند.</p></div></div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="checklist" class="reveal">
+    <h2><i>✅</i> چک‌لیست خودارزیابی بخش</h2>
+    <p class="sub">موارد رعایت‌شده در بخش خود را تیک بزنید.</p>
+    <div class="panel">
+      <div id="checks"></div>
+      <div class="prog"><div id="progBar"></div></div>
+      <small id="progTxt" style="color:var(--muted)">۰ از ۰ مورد</small>
+      <div class="congrats" id="congrats"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  این صفحه خلاصه‌ی تعاملی «دستورکار اجرایی یکسان‌سازی و رفع برخی ابهامات اجرای ضوابط و روش‌های مدیریت اجرایی پسماندهای پزشکی و پسماندهای وابسته» است. برای اجرا به متن رسمی دستورکار مراجعه کنید.
+  <br><br>
+  <strong>تهیه‌شده توسط: جمال باقری</strong><br>
+  اداره نظارت و اعتباربخشی — معاونت درمان دانشگاه علوم پزشکی کردستان
+</footer>
+
+<script>
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+
+/* theme */
+$('#themeBtn').onclick=()=>{
+  document.body.classList.toggle('dark');
+  $('#themeBtn').textContent = document.body.classList.contains('dark') ? 'حالت روز' : 'حالت شب';
+};
+
+/* reveal + counters */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      $$('[data-to]',e.target).forEach(c=>{
+        if(c.dataset.done) return; c.dataset.done=1;
+        const to=+c.dataset.to; let n=0;
+        const t=setInterval(()=>{n++;c.textContent=n.toLocaleString('fa-IR');if(n>=to)clearInterval(t)},60);
+      });
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* active nav */
+const links=$$('nav a');
+const secs=links.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{
+  let cur=0; secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<140) cur=i; });
+  links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+});
+
+/* sharps flow */
+const steps=[
+ {t:'جمع‌آوری در Safety Box',d:'پسماند تیز و برنده در Safety Box جمع‌آوری می‌شود. سوزن و سرنگ توأمان و بدون درپوش‌گذاری و دست‌کاری.'},
+ {t:'پُرشدن ۳/۴ ظرف',d:'پس از پُر شدن سه‌چهارم Safety Box، آن را جمع‌آوری کنید.'},
+ {t:'حمل به ذخیره موقت',d:'Safety Box به محل تعیین‌شده برای ذخیره موقت پسماند حمل می‌شود.'},
+ {t:'بی‌خطرسازی',d:'در پایان، پسماند تیز و برنده بی‌خطرسازی می‌شود.'}
+];
+const flow=$('#flow');
+steps.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='step';
+  d.innerHTML='<div class="n">'+(i+1).toLocaleString('fa-IR')+'</div><h3>'+s.t+'</h3><p>'+s.d+'</p>';
+  d.onclick=()=>{$$('.step').forEach(x=>x.classList.remove('on'));d.classList.add('on')};
+  flow.appendChild(d);
+});
+const fill=$('#fill');
+function meter(){
+  const v=+fill.value;
+  $('#fillVal').textContent=v.toLocaleString('fa-IR');
+  const bar=$('#tubeBar');bar.style.width=v+'%';
+  const m=$('#meterMsg');
+  if(v<75){bar.style.background='linear-gradient(90deg,#2fa36b,#14b8a6)';m.textContent='ادامه استفاده؛ هنوز به سه‌چهارم ظرف نرسیده است.';m.style.color='var(--green)';}
+  else if(v<=90){bar.style.background='linear-gradient(90deg,#f5b800,#e08b00)';m.textContent='به حد ۳/۴ رسیده‌اید: Safety Box را جمع‌آوری و به محل ذخیره موقت حمل کنید.';m.style.color='#c27e00';}
+  else{bar.style.background='linear-gradient(90deg,#e5484d,#b82b30)';m.textContent='از حد ۳/۴ گذشته است؛ فوراً جمع‌آوری و حمل کنید.';m.style.color='var(--red)';}
+}
+fill.oninput=meter;meter();
+
+/* rules */
+const cats={all:['همه','#0f8b7e'],sharps:['تیز و برنده','#e5484d'],serum:['سرم و دارو','#2f6fed'],rooms:['اتاق‌ها و بخش‌ها','#d99a00'],special:['جفت و اعضا','#7c5cff'],general:['الزامات عمومی','#2fa36b']};
+const rules=[
+ {c:'sharps',t:'جمع‌آوری و حمل Safety Box',b:['پسماندهای تیز و برنده در Safety Box جمع‌آوری می‌شود.','پس از پُر شدن ۳/۴ Safety Box، آن را جمع‌آوری کرده و به محل تعیین‌شده برای ذخیره موقت پسماند حمل کنید.','سپس پسماندها بی‌خطرسازی می‌شوند.']},
+ {c:'sharps',t:'ممنوعیت درپوش‌گذاری مجدد سوزن',b:['سوزن سرنگ نباید مجدداً درپوش‌گذاری شود.','سوزن باید بدون دست‌کاری داخل Safety Box جمع‌آوری شود.']},
+ {c:'sharps',t:'سوزن و سرنگ توأمان',b:['سوزن و سرنگ توأماً در Safety Box جمع‌آوری می‌شود و از جداسازی آن‌ها باید اجتناب شود.','درباره سوزن و سرنگ آزمایش‌های تشخیص طبی، مطابق پروتکل اجرایی خود عمل شود.']},
+ {c:'serum',t:'ست سرم',b:['سوزن ست سرم جدا شده و در Safety Box قرار می‌گیرد.','مابقی ست سرم و بطری سرم، پسماند عفونی محسوب می‌شود و مطابق پسماند عفونی مدیریت می‌شود.']},
+ {c:'serum',t:'بطری سرم حاوی داروی سایتوتوکسیک یا خطرناک',b:['در صورتی که بطری‌های سرم حاوی داروهای سایتوتوکسیک و خطرناک باشند، پسماند شیمیایی و دارویی محسوب می‌شوند.','باید مطابق پسماندهای شیمیایی و دارویی مدیریت شوند.']},
+ {c:'serum',t:'سرم قندی و نمکی نیمه‌مصرف یا تاریخ‌گذشته',b:['محتوای بطری‌های حاوی سرم‌های قندی و نمکی که به‌طور کامل استفاده نشده‌اند یا تاریخ مصرف آن‌ها منقضی شده، با مقادیر زیادی آب رقیق شده و به فاضلاب تخلیه می‌شود.','بطری سرم در پسماندهای عفونی قرار می‌گیرد.']},
+ {c:'rooms',t:'اتاق‌های بستری عادی و تحت نظر: سطل و کیسه زرد',b:['قرار دادن کیسه و سطل زرد در اتاق‌های بستری عادی و تحت نظر ممنوع است.','پسماند عفونی این مکان‌ها داخل سطل زرد دارای کیسه زرد قرار می‌گیرد که با ترولی توسط ارائه‌دهنده خدمت درمانی به اتاق آورده می‌شود.']},
+ {c:'rooms',t:'بخش‌های عفونی: اتاق عمل، ایزوله، دیالیز، اورژانس، آزمایشگاه',b:['پسماند اتاق‌های عمل، اتاق‌های ایزوله، بخش دیالیز، بخش اورژانس و آزمایشگاه عفونی محسوب می‌شود.','در این بخش‌ها می‌توان کیسه و سطل زرد قرار داد و از قرار دادن ظروف برای پسماند عادی خودداری شود.']},
+ {c:'rooms',t:'ایستگاه پرستاری دیالیز، اورژانس و بخش اداری آزمایشگاه',b:['مانند سایر ایستگاه‌های پرستاری، اگر قرار دادن کیسه‌های پسماند عادی در ایستگاه پرستاری باعث اختلال در فرآیند تفکیک نشود، پسماند تولیدشده در این قسمت‌ها عادی است.','سایر پسماند بخش‌های فوق مطابق پسماند پزشکی ویژه مدیریت می‌شود.']},
+ {c:'rooms',t:'Safety Box در اتاق‌های بستری و تحت نظر',b:['نصب Safety Box در اتاق‌های بستری و تحت نظر (مانند اورژانس) ممنوع است.','پسماند تیز و برنده این مکان‌ها داخل Safety Box ای قرار می‌گیرد که با ترولی توسط ارائه‌دهنده خدمت درمانی به اتاق آورده می‌شود.']},
+ {c:'rooms',t:'Safety Box ثابت در یونیت هر بیمار',b:['در بخش‌های ویژه، اتاق ایزوله، اتاق خون‌گیری آزمایشگاه و اتاق عمل (به‌جز بخش‌های دیالیز، CCU و PICU) می‌توان Safety Box را در یونیت هر بیمار، در محل مناسب و به‌صورت ثابت و فیکس‌شده استفاده کرد.']},
+ {c:'rooms',t:'بخش‌های سوختگی',b:['در بخش‌های درمانی و تشخیصی بیمارستان‌های سوانح سوختگی و بخش‌های سوختگی سایر بیمارستان‌ها، کلیه پسماندها عفونی است.']},
+ {c:'special',t:'روش‌های امحای جفت',b:['بیمارستان‌ها با توجه به امکانات و شرایط محلی و منطقه‌ای یکی از چهار روش را به کار می‌گیرند: زباله‌سوز استاندارد خارج از شهر، سردخانه و دفن در مرکز دفن (سلول جداگانه)، سردخانه و دفن در آرامستان، یا چاهک بهداشتی با پوشش آهک.','جزئیات هر روش در بخش «جفت و اعضا» آمده است.']},
+ {c:'special',t:'اعضای قطع‌شده و جنین مرده',b:['روش‌های امحای جفت شامل اعضا و اندام‌های قطع‌شده و جنین مرده نمی‌شود.','این موارد باید طبق احکام شرعی جمع‌آوری و به آرامستان منتقل شده و تحت شرایط بهداشتی دفن شوند.']},
+ {c:'general',t:'ممنوعیت بازیافت',b:['در حال حاضر بازیافت کلیه پسماندهای پزشکی ممنوع است.']},
+ {c:'general',t:'به‌روزرسانی فهرست پسماندهای ویژه',b:['تولیدکنندگان پسماند پزشکی موظفند فهرست پسماندهای ویژه خود را حداقل سالی یک‌بار به‌روزرسانی کنند.']}
+];
+let curCat='all';
+const tabsEl=$('#tabs');
+Object.entries(cats).forEach(([k,[n]])=>{
+  const b=document.createElement('button');b.className='tab'+(k==='all'?' on':'');b.textContent=n;
+  b.onclick=()=>{curCat=k;$$('.tab',tabsEl).forEach(x=>x.classList.remove('on'));b.classList.add('on');renderRules()};
+  tabsEl.appendChild(b);
+});
+function renderRules(){
+  const q=$('#q').value.trim();
+  const list=$('#ruleList');list.innerHTML='';
+  let n=0;
+  rules.forEach(r=>{
+    if(curCat!=='all'&&r.c!==curCat)return;
+    const txt=r.t+' '+r.b.join(' ');
+    if(q&&!txt.includes(q))return;
+    n++;
+    const [cn,col]=cats[r.c];
+    const d=document.createElement('div');d.className='rule';
+    d.innerHTML='<button><span class="dot" style="background:'+col+'"></span><span class="t">'+r.t+'</span><span class="tag" style="background:'+col+'">'+cn+'</span><span class="ar">▾</span></button><div class="body">'+r.b.map(x=>'<p>• '+x+'</p>').join('')+'</div>';
+    const body=$('.body',d);
+    $('button',d).onclick=()=>{
+      const open=d.classList.toggle('open');
+      body.style.maxHeight=open?body.scrollHeight+30+'px':'0';
+    };
+    list.appendChild(d);
+    if(q){d.classList.add('open');body.style.maxHeight=body.scrollHeight+30+'px';}
+  });
+  $('#empty').style.display=n?'none':'block';
+}
+$('#q').oninput=renderRules;renderRules();
+
+/* item guide */
+const items=[
+ {n:'سوزن سرنگ',c:'c-red',h:'Safety Box',p:'سوزن و سرنگ توأماً و بدون درپوش‌گذاری و دست‌کاری در Safety Box انداخته شود. جداسازی ممنوع است. برای آزمایش‌های تشخیص طبی طبق پروتکل اجرایی خود عمل کنید.'},
+ {n:'سوزن ست سرم',c:'c-red',h:'Safety Box',p:'سوزن از ست سرم جدا شده و در Safety Box قرار می‌گیرد.'},
+ {n:'مابقی ست سرم',c:'c-yellow',h:'پسماند عفونی (کیسه زرد)',p:'به‌جز سوزن، بقیه ست سرم پسماند عفونی است و مطابق آن مدیریت می‌شود.'},
+ {n:'بطری سرم معمولی',c:'c-yellow',h:'پسماند عفونی',p:'بطری سرم پسماند عفونی محسوب می‌شود و در پسماندهای عفونی قرار می‌گیرد.'},
+ {n:'بطری سرم با داروی سایتوتوکسیک یا خطرناک',c:'c-blue',h:'پسماند شیمیایی و دارویی',p:'مطابق پسماندهای شیمیایی و دارویی مدیریت شود.'},
+ {n:'سرم قندی/نمکی نیمه‌مصرف یا منقضی',c:'c-green',h:'رقیق‌سازی و تخلیه به فاضلاب',p:'محتوا با مقادیر زیادی آب رقیق و در فاضلاب تخلیه می‌شود؛ خودِ بطری در پسماندهای عفونی قرار می‌گیرد.'},
+ {n:'پسماند بخش سوختگی',c:'c-yellow',h:'همه عفونی',p:'در بخش‌های درمانی و تشخیصی بیمارستان‌های سوانح سوختگی و بخش‌های سوختگی سایر بیمارستان‌ها کلیه پسماندها عفونی است.'},
+ {n:'جفت',c:'c-violet',h:'یکی از ۴ روش امحا',p:'زباله‌سوز خارج از شهر، سردخانه و دفن در مرکز دفن، سردخانه و دفن در آرامستان، یا چاهک بهداشتی با پوشش آهک؛ بر اساس امکانات و شرایط محلی.'},
+ {n:'عضو قطع‌شده / جنین مرده',c:'c-violet',h:'دفن طبق احکام شرعی',p:'جمع‌آوری طبق احکام شرعی، انتقال به آرامستان و دفن تحت شرایط بهداشتی.'},
+ {n:'پسماند قابل بازیافت پزشکی',c:'c-gray',h:'بازیافت ممنوع',p:'در حال حاضر بازیافت کلیه پسماندهای پزشکی ممنوع است.'}
+];
+const itemsEl=$('#items');
+items.forEach((it,i)=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=it.n;
+  b.onclick=()=>{
+    $$('.chip',itemsEl).forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    $('#itemResult').innerHTML='<div class="result '+it.c+'"><h3>'+it.h+'</h3><p>'+it.p+'</p></div>';
+  };
+  itemsEl.appendChild(b);
+  if(i===0)b.click();
+});
+
+/* wards */
+const wards=[
+ {n:'اتاق بستری عادی',bin:'no',fix:'no',f:['nobin'],m:'کیسه و سطل زرد ممنوع است. پسماند عفونی در سطل زرد دارای کیسه زرد روی ترولی و تیز و برنده در Safety Box روی ترولی، توسط ارائه‌دهنده خدمت درمانی آورده می‌شود.'},
+ {n:'اتاق تحت نظر',bin:'no',fix:'no',f:['nobin'],m:'کیسه و سطل زرد و نیز نصب Safety Box ممنوع است. از ترولی استفاده می‌شود.'},
+ {n:'اتاق عمل',bin:'ok',fix:'ok',f:['bin','fixed'],m:'پسماند عفونی است. می‌توان کیسه و سطل زرد گذاشت و Safety Box را در یونیت هر بیمار به‌صورت ثابت به کار برد. از ظرف پسماند عادی خودداری شود.'},
+ {n:'اتاق ایزوله',bin:'ok',fix:'ok',f:['bin','fixed'],m:'پسماند عفونی است. سطل و کیسه زرد مجاز است و Safety Box ثابت در یونیت بیمار قابل استفاده است.'},
+ {n:'بخش دیالیز',bin:'ok',fix:'no',f:['bin'],m:'پسماند عفونی؛ سطل و کیسه زرد مجاز. در دیالیز Safety Box ثابت جزو موارد استثنا است. ایستگاه پرستاری دیالیز در صورت عدم اختلال در تفکیک، پسماند عادی دارد.'},
+ {n:'بخش اورژانس',bin:'ok',fix:'no',f:['bin'],m:'پسماند عفونی؛ سطل و کیسه زرد مجاز. نصب Safety Box در اتاق‌های تحت نظر (مانند اورژانس) ممنوع و از ترولی استفاده می‌شود. ایستگاه پرستاری مانند سایر ایستگاه‌ها است.'},
+ {n:'آزمایشگاه',bin:'ok',fix:'ok',f:['bin','fixed'],m:'پسماند عفونی؛ سطل و کیسه زرد مجاز. در اتاق خون‌گیری آزمایشگاه Safety Box ثابت مجاز است. بخش اداری آزمایشگاه مانند ایستگاه پرستاری است و سوزن/سرنگ آزمایش‌های تشخیص طبی طبق پروتکل اجرایی خودش.'},
+ {n:'بخش‌های ویژه',bin:'na',fix:'ok',f:['fixed'],m:'Safety Box در یونیت هر بیمار می‌تواند ثابت و فیکس‌شده در محل مناسب باشد (به‌جز CCU و PICU).'},
+ {n:'CCU',bin:'na',fix:'no',f:[],m:'جزو استثنای Safety Box ثابت در یونیت بیمار است.'},
+ {n:'PICU',bin:'na',fix:'no',f:[],m:'جزو استثنای Safety Box ثابت در یونیت بیمار است.'},
+ {n:'بخش سوختگی',bin:'na',fix:'na',f:[],m:'کلیه پسماندها عفونی است (بخش‌های درمانی و تشخیصی بیمارستان‌های سوانح سوختگی و بخش‌های سوختگی سایر بیمارستان‌ها).'},
+ {n:'ایستگاه پرستاری',bin:'na',fix:'na',f:[],m:'اگر کیسه پسماند عادی باعث اختلال در تفکیک نشود، پسماند آن عادی است. این قاعده برای ایستگاه پرستاری دیالیز، اورژانس و بخش اداری آزمایشگاه نیز برقرار است.'}
+];
+const lbl={ok:['مجاز','ok'],no:['ممنوع','no'],na:['تصریح نشده','na']};
+function renderWards(f){
+  const g=$('#wardGrid');g.innerHTML='';
+  wards.filter(w=>f==='all'||w.f.includes(f)).forEach(w=>{
+    const d=document.createElement('div');d.className='ward';
+    d.innerHTML='<h4>'+w.n+'</h4><span class="pill '+lbl[w.bin][1]+'">سطل زرد: '+lbl[w.bin][0]+'</span><span class="pill '+lbl[w.fix][1]+'">Safety Box ثابت: '+lbl[w.fix][0]+'</span><div class="more">'+w.m+'</div>';
+    d.onclick=()=>d.classList.toggle('open');
+    g.appendChild(d);
+  });
+}
+$$('#wardTabs .tab').forEach(b=>b.onclick=()=>{
+  $$('#wardTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  let f=b.dataset.f;
+  if(f==='nobin'){
+    const g=$('#wardGrid');g.innerHTML='';
+    wards.filter(w=>w.bin==='no').forEach(w=>{
+      const d=document.createElement('div');d.className='ward open';
+      d.innerHTML='<h4>'+w.n+'</h4><span class="pill no">سطل زرد ثابت: ممنوع</span><div class="more">'+w.m+'</div>';
+      g.appendChild(d);
+    });
+  } else renderWards(f);
+});
+renderWards('all');
+
+/* checklist */
+const todo=[
+ 'Safety Box در بخش در دسترس است و پس از پُر شدن ۳/۴ جمع‌آوری و به محل ذخیره موقت حمل می‌شود.',
+ 'سوزن‌ها درپوش‌گذاری مجدد نمی‌شوند و بدون دست‌کاری داخل Safety Box انداخته می‌شوند.',
+ 'سوزن و سرنگ توأماً در Safety Box جمع‌آوری می‌شود و جدا نمی‌شود.',
+ 'سوزن ست سرم جدا و در Safety Box قرار می‌گیرد؛ مابقی ست و بطری سرم در پسماند عفونی است.',
+ 'بطری‌های سرم حاوی داروی سایتوتوکسیک یا خطرناک به‌عنوان پسماند شیمیایی و دارویی مدیریت می‌شوند.',
+ 'سرم قندی/نمکی نیمه‌مصرف یا منقضی با آب فراوان رقیق و به فاضلاب تخلیه می‌شود و بطری در پسماند عفونی می‌رود.',
+ 'در اتاق‌های بستری عادی و تحت نظر سطل/کیسه زرد و Safety Box ثابت نصب نشده و از ترولی استفاده می‌شود.',
+ 'در اتاق عمل، ایزوله، دیالیز، اورژانس و آزمایشگاه از ظرف پسماند عادی استفاده نمی‌شود.',
+ 'در بخش‌های سوختگی همه پسماندها عفونی مدیریت می‌شوند.',
+ 'روش امحای جفت متناسب با امکانات و شرایط محلی انتخاب شده است.',
+ 'اعضای قطع‌شده و جنین مرده طبق احکام شرعی به آرامستان منتقل و دفن می‌شوند.',
+ 'هیچ پسماند پزشکی بازیافت نمی‌شود.',
+ 'فهرست پسماندهای ویژه حداقل سالی یک‌بار به‌روزرسانی شده است.'
+];
+const checks=$('#checks');
+todo.forEach((t,i)=>{
+  const l=document.createElement('label');l.className='check';
+  l.innerHTML='<input type="checkbox"><span>'+t+'</span>';
+  $('input',l).onchange=e=>{l.classList.toggle('done',e.target.checked);prog()};
+  checks.appendChild(l);
+});
+function prog(){
+  const all=$$('#checks input'),on=all.filter(x=>x.checked).length;
+  $('#progBar').style.width=(on/all.length*100)+'%';
+  $('#progTxt').textContent=on.toLocaleString('fa-IR')+' از '+all.length.toLocaleString('fa-IR')+' مورد';
+  $('#congrats').textContent=on===all.length?'🎉 همه موارد رعایت شده است.':'';
+}
+prog();
+</script>
+</body>
+</html>
