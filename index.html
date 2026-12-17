@@ -79,13 +79,29 @@ kbd{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 
 .theme-icon-dark{display:none}
 [data-theme="dark"] .theme-icon-light{display:none}
 [data-theme="dark"] .theme-icon-dark{display:block}
-.hero{position:relative;padding-block:clamp(48px,7vw,88px) clamp(40px,6vw,64px);overflow:hidden;text-align:center}
+.hero{position:relative;padding-block:clamp(40px,6vw,72px) clamp(40px,6vw,64px);overflow:hidden;text-align:center}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 85% 10%,rgba(79,70,229,.16),transparent 70%),radial-gradient(45% 40% at 10% 30%,rgba(16,185,129,.14),transparent 70%)}
-.hero .eyebrow{padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
 .dot-live{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);animation:pulse 2s infinite}
-.site-title{margin:22px auto 0;max-width:900px;font-family:var(--font-fa);font-weight:900;font-size:clamp(22px,3.4vw,36px);line-height:1.75;letter-spacing:-.01em}
+.site-title{margin:0;font-family:var(--font-fa);font-weight:900;font-size:clamp(22px,3.4vw,36px);line-height:1.75;letter-spacing:-.01em}
+.hero-text{text-align:center}
+.hero-visual{margin:0;position:relative}
+.hero-img-wrap{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(79,70,229,.45);border:1px solid var(--border);transform:perspective(1200px) rotateY(-4deg);transition:transform .6s var(--ease)}
+.hero-img-wrap:hover{transform:perspective(1200px) rotateY(0) translateY(-4px)}
+.hero-img-wrap img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transform:scale(1.02);transition:transform 1.2s var(--ease)}
+.hero-img-wrap:hover img{transform:scale(1.07)}
+.hero-img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,.35));pointer-events:none}
+.float-chip{position:absolute;bottom:16px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);color:var(--text);font-size:var(--fs-14);font-weight:700;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .hero .lead{margin:18px auto 0;max-width:640px}
 .hero .btn-group{justify-content:center;margin-top:30px}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:56px;text-align:start}
+  .hero-text{text-align:start}
+  .hero .lead{margin-inline-start:0;margin-inline-end:0}
+  .hero .btn-group{justify-content:flex-start}
+  .site-title{margin-inline:0}
+}
 .trust{padding-block:36px;border-block:1px solid var(--border);background:var(--surface)}
 .trust-inner{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:24px 40px}
 .trust-stat{text-align:center}
@@ -181,14 +197,21 @@ kbd{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 
 <main>
 <section class="hero">
   <div class="container">
-    <div class="reveal">
-      <span class="eyebrow"><span class="dot-live" aria-hidden="true"></span>معاونت درمان · مدیریت نظارت و اعتباربخشی</span>
-      <h1 class="site-title">معاونت درمان دانشگاه علوم پزشکی کردستان<br>مدیریت نظارت و اعتباربخشی امور درمان<br><span class="gradient-text">بهداشت محیط بیمارستان</span></h1>
-      <p class="lead">دستورالعمل‌ها، راهنماها، چک‌لیست‌ها و فایل‌های آموزشی بهداشت محیط را سریع پیدا کنید و مستقیم باز کنید.</p>
-      <div class="btn-group">
-        <a href="#library" class="btn btn-primary">ورود به فایل‌ها</a>
-        <a href="landing.html" class="btn btn-ghost">معرفی کتابخانه</a>
+    <div class="hero-grid">
+      <div class="reveal hero-text">
+        <h1 class="site-title">معاونت درمان دانشگاه علوم پزشکی کردستان<br>مدیریت نظارت و اعتباربخشی امور درمان<br><span class="gradient-text">بهداشت محیط بیمارستان</span></h1>
+        <p class="lead">دستورالعمل‌ها، راهنماها، چک‌لیست‌ها و فایل‌های آموزشی بهداشت محیط را سریع پیدا کنید و مستقیم باز کنید.</p>
+        <div class="btn-group">
+          <a href="#library" class="btn btn-primary">ورود به فایل‌ها</a>
+          <a href="landing.html" class="btn btn-ghost">معرفی کتابخانه</a>
+        </div>
       </div>
+      <figure class="hero-visual reveal">
+        <div class="hero-img-wrap">
+          <img src="hero-hospital.jpg" alt="پرستار با لباس و کلاه استریل در راهرو بیمارستان؛ جریان هوای تمیز به سمت اتاق بیمار" width="630" height="420" loading="eager" decoding="async">
+          <span class="float-chip chip-a"><span class="dot-live" aria-hidden="true"></span>کنترل هوای بیمارستان</span>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -289,9 +312,6 @@ kbd{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 
 <a class='file' href='%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%DB%8C%D9%85%DB%8C%D8%A7%DB%8C%DB%8C%20%D9%88%20%D8%B3%D9%85%D9%88%D9%85/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D8%B4%D8%B1%D8%A7%D9%8A%D8%B7%20%D9%88%20%D9%88%D9%8A%DA%98%DA%AF%D9%8A%D9%87%D8%A7%D9%8A%20%D8%A7%D9%86%D8%A8%D8%A7%D8%B1%20%D9%87%D8%A7%D9%8A%20%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D9%8A%D9%85%D9%8A%D8%A7%D9%8A%D9%8A%20%D9%88%20%D8%B3%D9%85%D9%88%D9%85.pdf' data-s='دستورالعمل شرايط و ويژگيهاي انبار هاي مواد شيميايي و سموم.pdf مواد شیمیایی و سموم'><span class='badge b-pdf'>pdf</span><span class='fname'>دستورالعمل شرايط و ويژگيهاي انبار هاي مواد شيميايي و سموم.pdf</span><span class='fsize'>304 KB</span></a>
 <a class='file' href='%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%DB%8C%D9%85%DB%8C%D8%A7%DB%8C%DB%8C%20%D9%88%20%D8%B3%D9%85%D9%88%D9%85/%DA%A9%D8%AA%D8%A7%D8%A8%DA%86%D9%87%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%20%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%DB%8C%D9%85%D8%A7%DB%8C%DB%8C%20%D9%88%20%D8%B3%D9%85%D9%88%D9%85%20%D8%A8%DB%8C%D9%85%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%20%D9%88%DB%8C%D8%B1%D8%A7%DB%8C%D8%B4%20%D8%AF%DB%8C%2098.pdf' data-s='کتابچه اطلاعات مواد شیمایی و سموم بیمارستان- ویرایش دی 98.pdf مواد شیمیایی و سموم'><span class='badge b-pdf'>pdf</span><span class='fname'>کتابچه اطلاعات مواد شیمایی و سموم بیمارستان- ویرایش دی 98.pdf</span><span class='fsize'>2.0 MB</span></a>
 </div></details>
-
-
-  </div>
     </div>
   </div>
 </section>
@@ -306,6 +326,7 @@ kbd{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 
           <span>بهداشت محیط</span>
         </a>
         <p style="margin-top:14px;max-width:520px">معاونت درمان دانشگاه علوم پزشکی کردستان، مدیریت نظارت و اعتباربخشی امور درمان، بهداشت محیط بیمارستان.</p>
+        <p style="margin-top:10px;max-width:520px">تماس: <a href="mailto:jbagheri.mukdarman@gmail.com" style="color:var(--primary);font-weight:700;direction:ltr;unicode-bidi:isolate">jbagheri.mukdarman@gmail.com</a></p>
       </div>
     </div>
     <div class="footer-bottom">
