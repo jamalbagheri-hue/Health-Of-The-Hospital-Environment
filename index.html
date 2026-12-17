@@ -79,29 +79,18 @@ kbd{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 
 .theme-icon-dark{display:none}
 [data-theme="dark"] .theme-icon-light{display:none}
 [data-theme="dark"] .theme-icon-dark{display:block}
-.hero{position:relative;padding-block:clamp(40px,6vw,72px) clamp(40px,6vw,64px);overflow:hidden;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 85% 10%,rgba(79,70,229,.16),transparent 70%),radial-gradient(45% 40% at 10% 30%,rgba(16,185,129,.14),transparent 70%)}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+.hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:center;padding-block:clamp(64px,9vw,112px);overflow:hidden;text-align:center;color:#fff;background-color:#0F172A;background-size:cover;background-position:center;background-repeat:no-repeat;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 85% 0%,rgba(16,185,129,.25),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(79,70,229,.35),transparent 70%);pointer-events:none}
+.hero .container{width:100%}
 .dot-live{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);animation:pulse 2s infinite}
-.site-title{margin:0;font-family:var(--font-fa);font-weight:900;font-size:clamp(22px,3.4vw,36px);line-height:1.75;letter-spacing:-.01em}
-.hero-text{text-align:center}
-.hero-visual{margin:0;position:relative}
-.hero-img-wrap{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(79,70,229,.45);border:1px solid var(--border);transform:perspective(1200px) rotateY(-4deg);transition:transform .6s var(--ease)}
-.hero-img-wrap:hover{transform:perspective(1200px) rotateY(0) translateY(-4px)}
-.hero-img-wrap img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transform:scale(1.02);transition:transform 1.2s var(--ease)}
-.hero-img-wrap:hover img{transform:scale(1.07)}
-.hero-img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,.35));pointer-events:none}
-.float-chip{position:absolute;bottom:16px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);color:var(--text);font-size:var(--fs-14);font-weight:700;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.hero .lead{margin:18px auto 0;max-width:640px}
+.site-title{margin:0 auto;max-width:900px;font-family:var(--font-fa);font-weight:900;font-size:clamp(22px,3.6vw,40px);line-height:1.75;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.site-title .gradient-text{background:linear-gradient(90deg,#A5B4FC,#6EE7B7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-text{max-width:900px;margin-inline:auto}
+.hero .lead{margin:18px auto 0;max-width:640px;color:rgba(255,255,255,.88)}
 .hero .btn-group{justify-content:center;margin-top:30px}
-@media (min-width:900px){
-  .hero-grid{grid-template-columns:1.05fr .95fr;gap:56px;text-align:start}
-  .hero-text{text-align:start}
-  .hero .lead{margin-inline-start:0;margin-inline-end:0}
-  .hero .btn-group{justify-content:flex-start}
-  .site-title{margin-inline:0}
-}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
+.hero .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.14)}
+
 .trust{padding-block:36px;border-block:1px solid var(--border);background:var(--surface)}
 .trust-inner{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:24px 40px}
 .trust-stat{text-align:center}
@@ -195,23 +184,15 @@ kbd{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 
 </header>
 
 <main>
-<section class="hero">
+<section class="hero" style="background-image:linear-gradient(120deg,rgba(15,23,42,.88),rgba(79,70,229,.62)),url('hero-hospital.jpg')" role="img" aria-label="پرستار با لباس و کلاه استریل در راهرو بیمارستان">
   <div class="container">
-    <div class="hero-grid">
-      <div class="reveal hero-text">
-        <h1 class="site-title">معاونت درمان دانشگاه علوم پزشکی کردستان<br>مدیریت نظارت و اعتباربخشی امور درمان<br><span class="gradient-text">بهداشت محیط بیمارستان</span></h1>
-        <p class="lead">دستورالعمل‌ها، راهنماها، چک‌لیست‌ها و فایل‌های آموزشی بهداشت محیط را سریع پیدا کنید و مستقیم باز کنید.</p>
-        <div class="btn-group">
-          <a href="#library" class="btn btn-primary">ورود به فایل‌ها</a>
-          <a href="landing.html" class="btn btn-ghost">معرفی کتابخانه</a>
-        </div>
+    <div class="reveal hero-text">
+      <h1 class="site-title">معاونت درمان دانشگاه علوم پزشکی کردستان<br>مدیریت نظارت و اعتباربخشی امور درمان<br><span class="gradient-text">بهداشت محیط بیمارستان</span></h1>
+      <p class="lead">دستورالعمل‌ها، راهنماها، چک‌لیست‌ها و فایل‌های آموزشی بهداشت محیط را سریع پیدا کنید و مستقیم باز کنید.</p>
+      <div class="btn-group">
+        <a href="#library" class="btn btn-primary">ورود به فایل‌ها</a>
+        <a href="landing.html" class="btn btn-ghost">معرفی کتابخانه</a>
       </div>
-      <figure class="hero-visual reveal">
-        <div class="hero-img-wrap">
-          <img src="hero-hospital.jpg" alt="پرستار با لباس و کلاه استریل در راهرو بیمارستان؛ جریان هوای تمیز به سمت اتاق بیمار" width="630" height="420" loading="eager" decoding="async">
-          <span class="float-chip chip-a"><span class="dot-live" aria-hidden="true"></span>کنترل هوای بیمارستان</span>
-        </div>
-      </figure>
     </div>
   </div>
 </section>
