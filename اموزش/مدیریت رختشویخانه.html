@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ضوابط بهداشت محیط رختشویخانه بیمارستان‌ها و مراکز جراحی محدود</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --navy:#0b2545;--navy2:#13335f;--teal:#0e9594;--teal-soft:#e6f6f5;
+  --gold:#e0a106;--red:#d7263d;--green:#1f9254;--ink:#16222e;--muted:#5b6b7c;--line:#dde5ee;--bg:#f3f7fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{
+  position:absolute;inset:0;display:none;padding:56px 70px 96px;overflow-y:auto;
+  background:radial-gradient(1100px 500px at 90% -10%,#e9f3fb 0%,transparent 60%),radial-gradient(900px 420px at -10% 110%,#e7f6f5 0%,transparent 60%),var(--bg);
+}
+.slide.active{display:block;animation:slideIn .55s cubic-bezier(.22,.8,.3,1) both}
+.slide.back.active{animation:slideInBack .55s cubic-bezier(.22,.8,.3,1) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-46px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes slideInBack{from{opacity:0;transform:translateX(46px) scale(.985)}to{opacity:1;transform:none}}
+.slide.active .anim{animation:rise .6s cubic-bezier(.22,.8,.3,1) both}
+.slide.active .anim:nth-child(1){animation-delay:.06s}
+.slide.active .anim:nth-child(2){animation-delay:.14s}
+.slide.active .anim:nth-child(3){animation-delay:.22s}
+.slide.active .anim:nth-child(4){animation-delay:.30s}
+.slide.active .anim:nth-child(5){animation-delay:.38s}
+.slide.active .anim:nth-child(6){animation-delay:.46s}
+.slide.active .anim:nth-child(7){animation-delay:.54s}
+.slide.active .anim:nth-child(8){animation-delay:.62s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.slide.cover{
+  background:radial-gradient(900px 500px at 80% 0%,rgba(14,149,148,.35) 0%,transparent 55%),radial-gradient(900px 600px at 10% 100%,rgba(224,161,6,.28) 0%,transparent 55%),linear-gradient(140deg,#0b2545 0%,#13335f 55%,#0e4d5e 100%);
+  color:#fff;padding:40px;text-align:center;
+}
+.slide.cover.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cover .org{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);border-radius:16px;padding:16px 30px;margin-bottom:34px;font-size:1.05rem;line-height:2.2}
+.cover .org b{display:block;font-size:1.25rem;font-weight:800}
+.cover h1{font-size:2.7rem;font-weight:900;line-height:1.6;max-width:1000px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.cover h1 span{color:#8ce0dd}
+.cover .sub{margin-top:22px;font-size:1.15rem;color:#cfe3f5;line-height:2}
+.cover .meta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.cover .meta div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 20px;font-size:.95rem}
+.cover .prepared{margin-top:30px;direction:ltr;unicode-bidi:isolate;font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:1.05rem;letter-spacing:.6px;color:#8ce0dd;border-top:1px solid rgba(255,255,255,.28);padding-top:16px;min-width:260px}
+.cover .prepared b{color:#fff;font-weight:700}
+.pulse-ring{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(140,224,221,.7);display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:26px;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(140,224,221,.45)}50%{box-shadow:0 0 0 22px rgba(140,224,221,0)}}
+
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:#0a6f6e;font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+h2.title{font-size:1.9rem;font-weight:900;color:var(--navy);margin-bottom:6px;line-height:1.6}
+h2.title::after{content:"";display:block;width:78px;height:5px;border-radius:4px;margin-top:12px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.lead{color:var(--muted);font-size:1rem;line-height:2;margin:14px 0 20px;max-width:1050px}
+
+.grid{display:grid;gap:18px;margin-bottom:6px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 26px rgba(11,37,69,.06);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,37,69,.14);border-color:#bfe3e2}
+.card h3{font-size:1.08rem;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.card p,.card li{font-size:.94rem;line-height:2;color:#33455a}
+.card ul{padding-right:18px}
+.ico{min-width:40px;height:40px;padding:0 6px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:800;flex:0 0 auto}
+.ico.t{background:var(--teal-soft);color:#0a6f6e}
+.ico.g{background:#fdf3dc;color:#9a6f05}
+.ico.r{background:#fde8eb;color:#a81226}
+.ico.b{background:#e7eefb;color:#1b4a94}
+.ico.gr{background:#e4f5ec;color:#15673b}
+.card.t{border-top:5px solid var(--teal)}
+.card.g{border-top:5px solid var(--gold)}
+.card.r{border-top:5px solid var(--red)}
+.card.b{border-top:5px solid #2563c9}
+.card.gr{border-top:5px solid var(--green)}
+
+.note{border-radius:14px;padding:14px 18px;margin:14px 0;font-size:.95rem;line-height:2}
+.note b{font-weight:800}
+.note.key{background:#fff8e6;border-right:6px solid var(--gold);color:#6b4e02}
+.note.warn{background:#fdecef;border-right:6px solid var(--red);color:#7d1023}
+.note.ok{background:#e9f7ef;border-right:6px solid var(--green);color:#0f5c33}
+.note.info{background:#eaf4fd;border-right:6px solid #2563c9;color:#13406f}
+
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;transition:transform .2s,border-color .2s}
+.step:hover{transform:translateX(-5px);border-color:var(--teal)}
+.step::before{counter-increment:s;content:counter(s);width:32px;height:32px;flex:0 0 auto;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem}
+.step div{font-size:.94rem;line-height:2}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.88rem;color:#2c4057;transition:.2s}
+.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip b{color:var(--teal)}
+.chip:hover b{color:#8ce0dd}
+
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:6px}
+.param{background:linear-gradient(140deg,#0b2545,#14506b);color:#fff;border-radius:16px;padding:16px 18px;text-align:center;box-shadow:0 10px 24px rgba(11,37,69,.18)}
+.param .v{font-size:1.45rem;font-weight:900;color:#8ce0dd;display:block;margin-bottom:4px}
+.param .l{font-size:.85rem;color:#cfe3f5;line-height:1.9}
+
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:8px}
+.flow .f{flex:1 1 160px;background:#fff;border:1px solid var(--line);padding:14px 16px;position:relative;border-radius:14px;margin-left:26px;margin-bottom:14px;text-align:center;font-size:.9rem;line-height:1.9;transition:.25s}
+.flow .f:hover{background:var(--navy);color:#fff;transform:translateY(-4px)}
+.flow .f b{display:block;color:var(--teal);margin-bottom:4px;font-size:.95rem}
+.flow .f:hover b{color:#8ce0dd}
+.flow .f::after{content:"◀";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:.9rem}
+.flow .f:last-child{margin-left:0}
+.flow .f:last-child::after{content:""}
+
+.split{display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:stretch;margin-top:8px}
+.zone{border-radius:18px;padding:20px 22px;font-size:.93rem;line-height:2}
+.zone h3{font-size:1.1rem;margin-bottom:8px}
+.zone.dirty{background:#fdecef;border:2px solid #f2b6bf;color:#7d1023}
+.zone.clean{background:#e9f7ef;border:2px solid #aedfc4;color:#0f5c33}
+.wall{display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:var(--red);font-size:.8rem;writing-mode:vertical-rl;background:repeating-linear-gradient(0deg,#d7263d 0 12px,#fff 12px 20px);width:14px;margin:0 28px;border-radius:7px}
+.zone ul{padding-right:18px}
+
+#bar{position:fixed;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;z-index:60;transition:width .4s ease}
+#nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:60;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:999px;padding:8px 14px;box-shadow:0 12px 30px rgba(11,37,69,.18)}
+#nav button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;background:var(--navy);color:#fff;font-size:1.1rem;transition:.2s;font-family:inherit}
+#nav button:hover{background:var(--teal);transform:scale(1.08)}
+#nav button:disabled{opacity:.3;cursor:not-allowed;transform:none}
+#counter{font-size:.9rem;font-weight:700;color:var(--navy);min-width:62px;text-align:center}
+#dots{display:flex;gap:5px;max-width:320px;flex-wrap:wrap;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#c9d6e2;cursor:pointer;transition:.2s}
+.dot:hover{background:var(--teal)}
+.dot.on{background:var(--gold);width:22px;border-radius:999px}
+#brandbar{position:fixed;top:14px;left:20px;z-index:55;font-size:.75rem;color:var(--muted);background:rgba(255,255,255,.9);padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
+
+@media (max-width:1100px){
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .slide{padding:56px 26px 96px}
+  .cover h1{font-size:1.9rem}
+}
+@media (max-width:700px){
+  .g2,.g3{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .wall{writing-mode:horizontal-tb;width:auto;height:14px;margin:14px 0}
+  h2.title{font-size:1.4rem}
+  #brandbar{display:none !important}
+  #dots{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<div id="brandbar">معاونت درمان دانشگاه علوم پزشکی کردستان | اداره نظارت و اعتباربخشی امور درمان</div>
+
+<div id="stage">
+
+  <!-- 1. COVER -->
+  <section class="slide cover">
+    <div class="pulse-ring anim">🧺</div>
+    <div class="org anim">
+      <b>معاونت درمان دانشگاه علوم پزشکی کردستان</b>
+      اداره نظارت و اعتباربخشی امور درمان
+    </div>
+    <h1 class="anim">ضوابط <span>بهداشت محیط رختشویخانه</span><br>بیمارستان‌ها و مراکز جراحی محدود</h1>
+    <div class="sub anim">وزارت بهداشت، درمان و آموزش پزشکی | معاونت بهداشت | مرکز سلامت محیط و کار | ۱۳۹۶</div>
+    <div class="meta anim">
+      <div>۳۴ ماده در ۵ فصل</div>
+      <div>بهداشت فردی تا ساختمان</div>
+      <div>ویژه کارکنان، مسئولین و ناظرین</div>
+    </div>
+  </section>
+
+  <!-- 2. AGENDA -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧭 نقشه راه</span>
+      <h2 class="title">سرفصل‌های این ارائه</h2>
+      <p class="lead">این ضوابط بر پایه ماده ۱۳ آیین‌نامه اجرایی قانون اصلاح ماده ۱۳ قانون مواد خوردنی، آشامیدنی، آرایشی و بهداشتی و فصل هشتم آیین‌نامه تأسیس و بهره‌برداری بیمارستان‌ها ابلاغ شده است. معاونت‌های بهداشتی دانشگاه‌ها موظفند بر اساس آن نظارت کنند.</p>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card t"><h3><span class="ico t">1</span> تعاریف</h3><p>رخت تمیز، آلوده (عفونی)، کثیف (چرک)، گندزدایی، آب داغ و کارکنان رختشویخانه.</p></div>
+      <div class="card g"><h3><span class="ico g">2</span> بهداشت فردی</h3><p>سلامت کارکنان، لباس و وسایل حفاظت فردی، رفتار بهداشتی و شستشوی دست.</p></div>
+      <div class="card b"><h3><span class="ico b">3</span> فرایندها</h3><p>جمع‌آوری از بخش‌ها، انتقال، شستشو، خشک‌کردن، اتوکشی، انبارش و توزیع.</p></div>
+      <div class="card gr"><h3><span class="ico gr">4</span> ابزار و تجهیزات</h3><p>ترالی و بین، ترازو، ماشین‌های لباسشویی، خشک‌کن، اتو و جعبه کمک‌های اولیه.</p></div>
+      <div class="card t"><h3><span class="ico t">5</span> بهداشت ساختمان</h3><p>بخش تمیز و کثیف، کف، دیوار، سقف، تهویه، دما، رطوبت، صدا و نور.</p></div>
+      <div class="card r"><h3><span class="ico r">6</span> پسماند و مستندسازی</h3><p>Safety Box، دفاتر ثبت رخت، سوابق دمای شستشو و نگهداری مستندات.</p></div>
+    </div>
+  </section>
+
+  <!-- 3. DEFINITIONS -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">📘 فصل اول</span>
+      <h2 class="title">تعاریف کلیدی</h2>
+      <p class="lead">تفکیک درست «رخت آلوده» از «رخت کثیف» مبنای بسیاری از الزامات بعدی (کیسه زرد، ماشین جداگانه، شستشوی ویژه) است.</p>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card r">
+        <h3><span class="ico r">☣️</span> رخت آلوده (عفونی)</h3>
+        <p>آلودگی قابل رویت با خون، مدفوع و سایر مایعات بیولوژیک دارد، یا توسط بیمار دارای عفونت شناخته‌شده استفاده شده است.</p>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">🧦</span> رخت کثیف (چرک)</h3>
+        <p>البسه استفاده‌شده‌ای که عفونی محسوب نمی‌شود.</p>
+      </div>
+      <div class="card gr">
+        <h3><span class="ico gr">✨</span> رخت تمیز</h3>
+        <p>البسه، ملحفه و سایر اقلام شسته‌شده.</p>
+      </div>
+      <div class="card b">
+        <h3><span class="ico b">🧴</span> گندزدایی</h3>
+        <p>از بین بردن عوامل میکروبی از روی محیط بی‌جان و اشیاء.</p>
+      </div>
+    </div>
+    <div class="params anim" style="margin-top:18px">
+      <div class="param"><span class="v">≥ ۷۱°C</span><span class="l">تعریف «آب داغ»: آبی که دمای آن حداقل ۷۱ درجه سانتی‌گراد باشد</span></div>
+      <div class="param"><span class="v">بهداشت فردی</span><span class="l">رعایت دستورات و عادات بهداشتی برای پرهیز از مواجهه با عوامل بیماری‌زا</span></div>
+      <div class="param"><span class="v">همه نقش‌ها</span><span class="l">کارکنان رختشویخانه: هر فردی که در فرایندهای خدمات رختشویخانه نقش دارد</span></div>
+    </div>
+  </section>
+
+  <!-- 4. STAFF HEALTH -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🩺 ماده ۲</span>
+      <h2 class="title">سلامت کارکنان: چه کسی، چه زمانی کار نکند؟</h2>
+      <p class="lead">بیماری حاد مسری: بازگشت به کار فقط پس از درمان، رفع علائم و با گواهی سلامت از پزشک. سرفه، عطسه یا آبریزش مزمن بینی که باعث ترشحات از چشم، بینی یا دهان شود: تماس مستقیم با رخت تمیز ممنوع.</p>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card r">
+        <h3><span class="ico r">🤢</span> اسهال و استفراغ</h3>
+        <p>توقف کار و ترک محیط کار تا <b>۲۴ ساعت پس از پایان علائم</b>.</p>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">🟡</span> زردی</h3>
+        <p>توقف کار؛ بازگشت فقط با <b>گواهی سلامت از پزشک</b>.</p>
+      </div>
+      <div class="card b">
+        <h3><span class="ico b">🌡️</span> تب و گلودرد</h3>
+        <p>قطع ارتباط مستقیم با رخت تمیز و سطوح در تماس با آن؛ بازگشت با گواهی سلامت پزشک.</p>
+      </div>
+      <div class="card t">
+        <h3><span class="ico t">🩹</span> جوش، زخم باز یا سوختگی دست و مچ</h3>
+        <p>اگر امکان پوشش کامل با دستکش نیست، <b>کار متوقف شود</b>.</p>
+      </div>
+    </div>
+    <div class="note key anim"><b>نکته کلیدی:</b> هدف اصلی این بند، محافظت از «رخت تمیز» در برابر عوامل بیماری‌زای ناشی از کارکنان است.</div>
+  </section>
+
+  <!-- 5. CLOTHING & PPE -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🥼 ماده ۳</span>
+      <h2 class="title">لباس و وسایل حفاظت فردی</h2>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card t">
+        <h3><span class="ico t">👕</span> لباس کار</h3>
+        <ul>
+          <li>روپوش تمیز با رنگ روشن (غیرتیره) متناسب با نوع کار</li>
+          <li>بدون لک و پارگی و شسته‌شده به‌طور منظم</li>
+          <li>تعویض پس از تغییر فعالیت، پایان کار، استراحت و استفاده از توالت</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">🥾</span> احتمال آلودگی با خون یا ترشحات</h3>
+        <ul>
+          <li>پیشبند ضدآب</li>
+          <li>چکمه</li>
+          <li>در همه مراحل جمع‌آوری، دسته‌بندی، تفکیک، بسته‌بندی و توزیع: دستکش، ماسک، پیشبند و کفش مناسب</li>
+        </ul>
+      </div>
+      <div class="card b">
+        <h3><span class="ico b">🚿</span> امکانات فردی</h3>
+        <ul>
+          <li>وسایل نظافت، شست‌وشو و استحمام اختصاصی در صورت استحمام در محل کار</li>
+          <li>محل مشخص برای نگهداری وسایل شخصی</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card gr anim" style="margin-top:6px">
+      <h3><span class="ico gr">🧤</span> قواعد دستکش یک‌بارمصرف</h3>
+      <div class="chips">
+        <span class="chip">شستن دست با آب و صابون <b>قبل از پوشیدن و بعد از تعویض</b></span>
+        <span class="chip">یک دستکش برای <b>یک فعالیت</b></span>
+        <span class="chip">تعویض بین تماس با <b>رخت استفاده‌شده و رخت تمیز</b></span>
+        <span class="chip">هنگام آلودگی تعویض شود؛ <b>شستشو و استفاده مجدد ممنوع</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BEHAVIOR -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧼 ماده‌های ۴ و ۷</span>
+      <h2 class="title">رفتار بهداشتی کارکنان</h2>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card r"><h3><span class="ico r">🚫</span> ممنوعیت‌ها</h3>
+        <ul>
+          <li>خوردن و آشامیدن در رختشویخانه و فضاهای پشتیبان مرتبط</li>
+          <li>هرگونه استعمال دخانیات (سیگار، قلیان و ...) با نصب تابلو در معرض دید</li>
+          <li>جواهرات و زیورآلات (حلقه ساده ازدواج مستثنی است)</li>
+          <li>ریختن آب دهان و بینی در محیط کار</li>
+        </ul>
+      </div>
+      <div class="card t"><h3><span class="ico t">🤧</span> عطسه و سرفه</h3>
+        <ul>
+          <li>پرهیز از عطسه، سرفه و فوت کردن روی رخت تمیز یا سطوح در تماس مستقیم با آن</li>
+          <li>استفاده از دستمال؛ اخلاط بینی و سینه در سطل سردار</li>
+        </ul>
+      </div>
+      <div class="card g"><h3><span class="ico g">💅</span> ناخن، زخم و استحمام</h3>
+        <ul>
+          <li>ناخن‌ها همواره کوتاه</li>
+          <li>زخم یا بریدگی قابل رویت: باند ضدآب <b>به رنگ روشن</b> تا اگر افتاد کاملاً دیده شود</li>
+          <li>روی دست یا مچ: علاوه بر باند، دستکش یک‌بارمصرف</li>
+          <li>استحمام هر روز قبل از شروع و بعد از خاتمه کار</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note warn anim"><b>کنترل تردد:</b> ورود افراد متفرقه ممنوع است و تابلوی محدودیت تردد باید در ورودی نصب شود. حضور بازرس، مدیران، مسئول رختشویخانه و کارشناس بهداشت محیط بیمارستان، با رعایت موازین بهداشتی بلامانع است.</div>
+  </section>
+
+  <!-- 7. HAND WASHING -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🖐️ ماده‌های ۵ و ۶</span>
+      <h2 class="title">شستشوی دست: چه زمان‌هایی الزامی است؟</h2>
+      <p class="lead">شستشو با آب و صابون مایع و مطابق راهنمای مصور شستشوی دست انجام می‌شود؛ در سینک مخصوص شستشوی دست و با نصب راهنمای مصور در محل.</p>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card t"><h3><span class="ico t">▶️</span> شروع و تعویض</h3>
+        <ul>
+          <li>قبل از شروع کار</li>
+          <li>قبل از پوشیدن دستکش و هنگام تعویض آن</li>
+          <li>بعد از استراحت و موارد مشابه</li>
+        </ul>
+      </div>
+      <div class="card r"><h3><span class="ico r">🧺</span> رخت و تجهیزات</h3>
+        <ul>
+          <li>هنگام رویت آلودگی روی دست</li>
+          <li>بعد از دست زدن به رخت استفاده‌شده و سطوح در تماس با آن</li>
+          <li>پس از دست زدن به تجهیزات یا وسایل کثیف</li>
+          <li><b>بین کار با رخت استفاده‌شده و رخت تمیز</b></li>
+          <li>قبل از دست زدن به رخت تمیز و در طی کار با آن در صورت وقفه</li>
+          <li>بعد از حمل پسماند واحد</li>
+        </ul>
+      </div>
+      <div class="card g"><h3><span class="ico g">🚻</span> رفتارهای شخصی</h3>
+        <ul>
+          <li>بعد از خوردن و آشامیدن</li>
+          <li>پس از استفاده از توالت</li>
+          <li>بعد از عطسه، سرفه و استفاده از دستمال</li>
+          <li>پس از دست زدن به بینی، گوش، دهان، مو و سایر قسمت‌های بدن</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note key anim"><b>قاعده ضدعفونی الکلی:</b> در صورت استفاده از مواد ضدعفونی‌کننده با پایه الکلی، پس از حدود <b>۱۰ بار</b> استفاده حتماً یک نوبت با آب و صابون شسته شود.</div>
+  </section>
+
+  <!-- 8. COLLECTION -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🛏️ ماده ۸</span>
+      <h2 class="title">جمع‌آوری رخت استفاده‌شده از بخش‌ها</h2>
+      <p class="lead">هدف: جلوگیری از تولید آئروسل و پراکندگی میکروارگانیسم‌ها و حفظ ایمنی کارکنان.</p>
+    </div>
+    <div class="params anim">
+      <div class="param"><span class="v">۳/۴</span><span class="l">حداکثر میزان پر شدن کیسه پلاستیکی</span></div>
+      <div class="param"><span class="v">کیسه زرد</span><span class="l">رخت آلوده (عفونی): غیرقابل نشت و گره‌خورده</span></div>
+      <div class="param"><span class="v">منفی</span><span class="l">سیستم شوتینگ باید فشار منفی داشته باشد</span></div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:18px">
+      <div class="card g">
+        <h3><span class="ico g">✔️</span> انجام دهید</h3>
+        <ul>
+          <li>جمع‌آوری با کمترین تکان دادن، بهم‌خوردگی و بدون شتاب‌زدگی</li>
+          <li>رخت آلوده داخل کیسه زرد غیرقابل نشت و گره‌زده</li>
+          <li>کدبندی رنگی و برچسب شامل <b>نام بخش، تاریخ، شیفت و علامت خطر زیستی</b></li>
+          <li>رعایت اقدامات احتیاطی کتاب راهنمای کشوری نظام مراقبت عفونت‌های بیمارستانی برای بخش‌های ایزوله</li>
+          <li>اطمینان از جا نماندن وسایل نوک‌تیز و برنده در رخت‌ها</li>
+          <li>ثبت در دفتر جمع‌آوری (پیوست ۱): یک نسخه در بخش و یک نسخه در رختشویخانه</li>
+        </ul>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">❌</span> ممنوع است</h3>
+        <ul>
+          <li>دسته‌بندی یا آبکشی رخت در محل آلوده‌شدن (مانند بخش‌ها)</li>
+          <li>خروج رخت آلوده از بخش بدون کیسه و برچسب</li>
+          <li>فشردن کیسه‌های پلاستیکی حاوی رخت</li>
+        </ul>
+        <div class="note info" style="margin-bottom:0"><b>روش انتقال:</b> شوتینگ (با طراحی، نگهداری و استفاده مناسب) یا ترالی. بین‌های انتقال رخت استفاده‌شده در زمان عدم استفاده باید در اتاق کثیف نگهداری شوند.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TRANSPORT -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🚚 ماده ۹</span>
+      <h2 class="title">انتقال رخت‌ها به رختشویخانه</h2>
+    </div>
+    <div class="steps anim">
+      <div class="step"><div>رخت‌های آلوده (عفونی) و کثیف (چرک) در ترالی‌ها و بین‌ها <b>حداقل در پایان هر نوبت کاری</b> به رختشویخانه منتقل شوند.</div></div>
+      <div class="step"><div>انتقال حتی‌الامکان در ساعاتی انجام شود که کمترین تردد در بخش وجود دارد.</div></div>
+      <div class="step"><div>رخت‌ها در <b>بخش کثیف</b> که محل دریافت و کنترل رخت‌های کثیف و آلوده است تحویل گرفته شوند.</div></div>
+      <div class="step"><div>لباس شخصی بیماران نباید به رختشویخانه فرستاده شود.</div></div>
+    </div>
+    <div class="note key anim"><b>یادآوری:</b> ترالی‌ها و بین‌های حمل رخت تمیز و کثیف باید کاملاً از هم جدا و با رنگ‌بندی یا برچسب قابل تشخیص باشند.</div>
+  </section>
+
+  <!-- 10. WASHING -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🫧 ماده ۱۰</span>
+      <h2 class="title">مراحل شستشوی رخت در رختشویخانه</h2>
+    </div>
+    <div class="flow anim">
+      <div class="f"><b>۱. شستشو با آب سرد</b> رخت آغشته به خون: دو مرحله آب سرد برای زدودن خون</div>
+      <div class="f"><b>۲. شستشوی اصلی با آب داغ</b> حداقل ۲۵ دقیقه، دمای حداقل ۷۱ درجه</div>
+      <div class="f"><b>۳. افزودن سفیدکننده</b> هیپوکلریت سدیم طبق دستورالعمل</div>
+      <div class="f"><b>۴. آبکشی</b> پایان فرایند شستشو</div>
+    </div>
+    <div class="params anim" style="margin-top:6px">
+      <div class="param"><span class="v">۲۵ دقیقه</span><span class="l">حداقل زمان شستشو با آب داغ</span></div>
+      <div class="param"><span class="v">≥ ۷۱°C</span><span class="l">حداقل دمای آب داغ</span></div>
+      <div class="param"><span class="v">۵۰ تا ۱۵۰ ppm</span><span class="l">کلر باقیمانده در دسترس محلول سفیدکننده</span></div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:18px">
+      <div class="card g">
+        <h3><span class="ico g">⚙️</span> الزامات اجرایی</h3>
+        <ul>
+          <li>رخت آلوده و رخت کثیف در ماشین‌های لباسشویی <b>جداگانه</b></li>
+          <li>رخت مرطوب نباید در طول شب در ماشین رها شود؛ قرار دادن رخت در ماشین بدون عملیات شستشو ممنوع است</li>
+          <li>هر البسه‌ای که دوخت یا تعمیر شود باید مجدد شسته شود</li>
+          <li>مستندات دمای شستشو در محل مناسب نگهداری شود</li>
+        </ul>
+      </div>
+      <div class="card b">
+        <h3><span class="ico b">🛒</span> دستگاه غیراتوماتیک و اتوماتیک</h3>
+        <ul>
+          <li>غیراتوماتیک: حداقل دو ترالی مخصوص (رخت خیس به آبگیر و خشک‌کن، رخت خشک به اتوها)</li>
+          <li>اتوماتیک: استفاده از برنامه‌های دستگاه متناسب با نوع رخت (آلوده یا کثیف) و مقاومت رخت‌ها به حرارت</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note warn anim"><b>اگر آب به ۷۱ درجه نرسد:</b> باید از محلول‌های گندزدای مناسب دارای پروانه ساخت از سازمان غذا و دارو، مطابق دستورالعمل‌های مربوطه، استفاده شود.</div>
+  </section>
+
+  <!-- 11. SPECIAL LAUNDRY -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">⚠️ ماده ۱۰ (بندهای ۹ تا ۱۱)</span>
+      <h2 class="title">رخت‌های پرخطر: برخورد ویژه</h2>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card b">
+        <h3><span class="ico b">🏥</span> اتاق عمل و بخش‌های پرخطر</h3>
+        <p>کلیه رخت‌های اتاق عمل و بخش‌های با خطر بالا مانند سوختگی و پیوند اعضا باید <b>بعد از شستشو، اتوکلاو شوند</b>.</p>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">🦠</span> آنتراکس (سیاه‌زخم)</h3>
+        <p>البسه آلوده باید <b>قبل از شستشو اتوکلاو شوند</b>. بهتر است برای این بیماران از رخت یک‌بارمصرف استفاده و پس از مصرف مانند پسماند عفونی مدیریت شود.</p>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">🔥</span> ایدز و تیفوئید</h3>
+        <p>البسه آلوده باید به‌طور جداگانه با آب داغ <b>بالاتر از ۸۵ درجه</b> شسته شود. بهتر است از رخت یک‌بارمصرف استفاده و مانند پسماند عفونی مدیریت شود.</p>
+      </div>
+    </div>
+    <div class="note key anim"><b>تفاوت مهم:</b> در آنتراکس اتوکلاو <u>قبل</u> از شستشو و در اتاق عمل و بخش‌های پرخطر اتوکلاو <u>بعد</u> از شستشو انجام می‌شود.</div>
+  </section>
+
+  <!-- 12. DETERGENT / DRY / STORAGE -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧪 مواد ۱۱ تا ۱۳</span>
+      <h2 class="title">مواد شوینده، خشک‌کردن، اتوکشی و توزیع</h2>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card t">
+        <h3><span class="ico t">🧴</span> شوینده، گندزدا و سفیدکننده</h3>
+        <ul>
+          <li>همه باید <b>پروانه ساخت از وزارت بهداشت</b> داشته باشند</li>
+          <li>دستورالعمل کاربرد در رختشویخانه نصب و در معرض دید باشد</li>
+          <li>در دستگاه اتوماتیک: منابع دوزینگ خودکار توصیه می‌شود</li>
+          <li>توصیه: شوینده فاقد فسفات و دارای موادی مانند زئولیت A</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">♨️</span> خشک‌کردن و اتوکشی</h3>
+        <ul>
+          <li>برای کمک به گندزدایی: دمای خشک‌کن <b>بیش از ۶۰ درجه</b></li>
+          <li>بارگیری مناسب برای کاهش اتلاف انرژی و چروک</li>
+          <li>اتوکشی با اتو غلتکی یا پرسی؛ بدون چروک و تاخوردگی</li>
+        </ul>
+      </div>
+      <div class="card gr">
+        <h3><span class="ico gr">📦</span> انبارش و توزیع رخت تمیز</h3>
+        <ul>
+          <li>محافظت از گرد و خاک و آلودگی</li>
+          <li>حمل در ترالی‌های دردار یا کیسه‌های پلاستیکی <b>سفیدرنگ</b></li>
+          <li>نگذاشتن روی صندلی‌ها و تهویه مطبوع</li>
+          <li>توصیه: تحویل مستقیم توسط کارکنان رختشویخانه به بخش</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note info anim"><b>منطق رنگ‌ها:</b> کیسه <b>زرد</b> = رخت آلوده، کیسه <b>سفید</b> = رخت تمیز؛ ترالی‌ها هم با رنگ یا برچسب تفکیک می‌شوند.</div>
+  </section>
+
+  <!-- 13. TROLLEYS -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🛒 ماده ۱۴</span>
+      <h2 class="title">تجهیزات انتقال و توزین رخت</h2>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card t">
+        <h3><span class="ico t">🎨</span> ترالی‌ها</h3>
+        <ul>
+          <li>ترالی تمیز و کثیف <b>کاملاً مجزا</b>، با رنگ‌بندی یا برچسب مخصوص و استفاده جداگانه</li>
+          <li>ترالی‌های رخت کثیف: شستشو و گندزدایی <b>حداقل در پایان هر نوبت کاری</b></li>
+        </ul>
+      </div>
+      <div class="card b">
+        <h3><span class="ico b">🗑️</span> بین‌ها</h3>
+        <ul>
+          <li>جنس بهتر است پلاستیکی و قابل شستشو باشد</li>
+          <li>در صورت استفاده از بین‌های پارچه‌ای: شستشو و گندزدایی مداوم</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note key anim"><b>ترازو الزامی است:</b> وجود یک دستگاه ترازو در بخش پذیرش رخت الزامی است و حداقل در پایان هر نوبت کاری شستشو و گندزدایی می‌شود.</div>
+  </section>
+
+  <!-- 14. WASHING EQUIPMENT -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">⚙️ مواد ۱۵ و ۱۶</span>
+      <h2 class="title">ماشین‌های لباسشویی، خشک‌کن و اتو</h2>
+    </div>
+    <div class="params anim">
+      <div class="param"><span class="v">حداقل ۲</span><span class="l">ماشین لباسشویی تمام‌اتوماتیک</span></div>
+      <div class="param"><span class="v">حداقل ۱</span><span class="l">ماشین اختصاص‌یافته به رخت عفونی</span></div>
+      <div class="param"><span class="v">ماهانه</span><span class="l">شستشوی داخل ماشین با آب گرم و دترجنت و دستمال بدون پرز</span></div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:18px">
+      <div class="card r">
+        <h3><span class="ico r">🔴</span> بخش کثیف</h3>
+        <ul>
+          <li>نصب ماشین‌های لباسشویی، پتوشور و آبگیر (سانتریفیوژ)</li>
+          <li>استفاده از ماشین‌های رختشویی صنعتی</li>
+          <li>ظرفیت متناسب با برآورد حجم کار و تعداد تخت‌های بیمارستان</li>
+          <li>بهتر است: ماشین دو در (ورودی کثیف و خروجی تمیز مجزا)</li>
+        </ul>
+      </div>
+      <div class="card gr">
+        <h3><span class="ico gr">🟢</span> بخش تمیز</h3>
+        <ul>
+          <li>نصب خشک‌کن‌ها و اتوها</li>
+          <li>اتوهای غلطکی و پرسی</li>
+          <li>اتوها مجهز به <b>سوئیچ خودکار قطع جریان برق</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="note info anim"><b>نصب و راه‌اندازی:</b> تأسیسات و ماشین‌آلات بر اساس توصیه کارخانه سازنده. دمای شستشو متناسب با جنس و نوع رخت مطابق دستورالعمل سازنده است.</div>
+    <div class="note key anim"><b>کنترل دما و زمان:</b> کنترل درجه حرارت آب و زمان شستشو توسط مسئول واحد رختشویخانه و تحت نظارت کارشناس بهداشت محیط بیمارستان انجام شود.</div>
+  </section>
+
+  <!-- 15. FIRST AID -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧰 ماده ۱۷</span>
+      <h2 class="title">جعبه کمک‌های اولیه</h2>
+      <p class="lead">لوازم باید در یک جعبه مخصوص یا محفظه مناسب و دارای برچسب مشخصات نگهداری شوند.</p>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card g"><h3><span class="ico g">🩹</span> پانسمان</h3>
+        <ul><li>۴ عدد گاز استریل</li><li>یک رول باند</li><li>ده عدد چسب زخم</li><li>مقداری پنبه</li><li>چند عدد سنجاق قفلی</li></ul>
+      </div>
+      <div class="card t"><h3><span class="ico t">💊</span> دارو و پماد</h3>
+        <ul><li>یک پماد سوختگی</li><li>یک پماد آنتی‌بیوتیکی (جنتامایسین یا تتراسایکلین)</li><li>یک ورق (۱۰ عدد) قرص مسکن (آسپرین یا استامینوفن ساده)</li></ul>
+      </div>
+      <div class="card b"><h3><span class="ico b">🧼</span> ضدعفونی و ابزار</h3>
+        <ul><li>یک جفت دستکش</li><li>یک عدد قیچی</li><li>یک شیشه ضدعفونی‌کننده (بتادین یا ساولن)</li><li>یک عدد صابون یا ماده تمیزکننده دست (ترجیحاً مایع)</li></ul>
+      </div>
+    </div>
+    <div class="note info anim"><b>داروی شخصی:</b> کارکنانی که به‌طور مرتب از داروی خاصی تحت نظر پزشک استفاده می‌کنند، می‌توانند یک ورق از داروی مصرفی خود را در جعبه بگذارند.</div>
+  </section>
+
+  <!-- 16. LAYOUT -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🏗️ ماده ۲۱</span>
+      <h2 class="title">چیدمان: بخش تمیز و بخش کثیف</h2>
+      <p class="lead">رختشویخانه باید از دو بخش اصلی (تمیز و کثیف) و بخش‌های پشتیبان تشکیل شود. دو بخش باید توسط دیوار از هم جدا باشند.</p>
+    </div>
+    <div class="split anim">
+      <div class="zone dirty">
+        <h3>🔴 بخش کثیف</h3>
+        <ul>
+          <li>محل دریافت و کنترل رخت‌های کثیف و آلوده</li>
+          <li>در ورودی بعد از بخش پذیرش رخت</li>
+          <li>ماشین‌های لباسشویی، پتوشور و آبگیر</li>
+          <li>تی‌شورخانه</li>
+          <li>فشار منفی نسبت به بخش تمیز</li>
+          <li>کف‌شور با توری ریز و شترگلو</li>
+        </ul>
+      </div>
+      <div class="wall"></div>
+      <div class="zone clean">
+        <h3>🟢 بخش تمیز</h3>
+        <ul>
+          <li>محل پردازش رخت‌های شسته‌شده</li>
+          <li>در خروجی مستقل از در ورودی بخش کثیف</li>
+          <li>خشک‌کن‌ها و اتوها</li>
+          <li>خیاط‌خانه در مجاورت</li>
+          <li>انبار رخت تمیز</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g3 anim" style="margin-top:18px">
+      <div class="card t"><h3><span class="ico t">🏢</span> بخش‌های پشتیبان</h3><p>پذیرش رخت، رختکن، محل استراحت، دستشویی، توالت، حمام، دفتر مدیریت، انبار مواد شیمیایی، انبار رخت تمیز و کثیف، خیاط‌خانه، محل شستشوی ترالی، تی‌شورخانه.</p></div>
+      <div class="card g"><h3><span class="ico g">👟</span> ابتدای هر دو بخش</h3><p>جاکفشی به همراه تعداد کافی دمپایی. مسیرهای کثیف و تمیز محیط (ورودی و خروجی) با <b>خط قرمز</b> از هم جدا شود.</p></div>
+      <div class="card b"><h3><span class="ico b">📐</span> مساحت</h3><p>متناسب با حجم کار و حداقل <b>۰/۵ تا ۰/۶ متر مربع به ازای هر تخت</b>. برای بیمارستان‌های کم‌تخت حداقل <b>۳۸ متر مربع</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- 17. SURFACES -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🧱 مواد ۱۸ تا ۲۶</span>
+      <h2 class="title">مشخصات ساختمانی و سطوح</h2>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card t"><h3><span class="ico t">🧱</span> کف</h3>
+        <ul><li>سنگ یا سرامیک سالم، بادوام، قابل شستشو، غیرقابل نفوذ به آب و بدون ترک</li><li>مقاوم به مواد گندزدا و خورندگی</li><li>بخش کثیف: کفشور کافی با توری ریز و شترگلو و شیب‌بندی به سمت کفشور</li></ul>
+      </div>
+      <div class="card g"><h3><span class="ico g">🧱</span> دیوار و سقف</h3>
+        <ul><li>دیوار: صیقلی از کف تا زیر سقف (سنگ، کاشی یا سرامیک)، بدون ترک و منفذ، قابل شستشو و گندزدایی</li><li>سقف: بدون درز و شکاف، روشن، صاف و قابل نظافت</li><li>لوازم سقف طوری که تجمع کثیفی، تراکم بخار و ریزش ذرات حداقل شود</li><li>سقف کاذب: ضدحریق و ضدرطوبت</li></ul>
+      </div>
+      <div class="card b"><h3><span class="ico b">🪟</span> در و پنجره</h3>
+        <ul><li>جنس مقاوم، سالم، بدون زنگ‌زدگی و پوسیدگی</li><li>پنجره بازشو: توری سیمی زنگ‌نزن، بدون پارگی، متحرک و قابل تعویض یا شستشو</li></ul>
+      </div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:6px">
+      <div class="card gr"><h3><span class="ico gr">👕</span> انبار رخت تمیز</h3>
+        <ul><li>دیوار کاشی، سنگ یا سرامیک تا سقف؛ کف مقاوم و قابل شستشو و گندزدایی</li><li>تهویه مناسب و قفسه‌بندی ضدزنگ</li><li>قفسه‌های بخش‌ها عاری از گرد و غبار و حشرات ناقل و دور از رفت‌وآمد</li></ul>
+      </div>
+      <div class="card r"><h3><span class="ico r">🧪</span> انبار مواد شیمیایی</h3>
+        <p>انبار شوینده و گندزدا باید شرایط بهداشتی انبارهای کوچک مطابق «دستورالعمل شرایط و ویژگی‌های انبارهای مواد شیمیایی و سموم» را داشته باشد.</p>
+      </div>
+    </div>
+    <div class="note info anim"><b>تأییدیه‌ها:</b> نقشه‌های ساخت یا بازسازی، تأسیسات آبرسانی (آب مطابق استانداردهای ملی ۱۰۵۳ و ۱۰۱۱) و شبکه جمع‌آوری و دفع فاضلاب باید به تأیید معاونت بهداشتی دانشگاه برسد.</div>
+  </section>
+
+  <!-- 18. ENVIRONMENT -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🌡️ مواد ۲۷ تا ۲۹</span>
+      <h2 class="title">تهویه، دما، رطوبت، صدا و نور</h2>
+    </div>
+    <div class="params anim">
+      <div class="param"><span class="v">۵۰ تا ۵۵٪</span><span class="l">رطوبت؛ نصب رطوبت‌سنج الزامی</span></div>
+      <div class="param"><span class="v">&lt; ۳۰°C</span><span class="l">حداکثر دمای محیط؛ کنترل دما الزامی</span></div>
+      <div class="param"><span class="v">≤ ۸۵ dB</span><span class="l">حداکثر میزان صدا</span></div>
+      <div class="param"><span class="v">۲۰۰ تا ۲۵۰ لوکس</span><span class="l">نور رختشویخانه</span></div>
+      <div class="param"><span class="v">≥ ۵۰۰ لوکس</span><span class="l">نور کار دوخت و دوز در خیاط‌خانه</span></div>
+    </div>
+    <div class="grid g2 anim" style="margin-top:18px">
+      <div class="card t">
+        <h3><span class="ico t">💨</span> اصول تهویه</h3>
+        <ul>
+          <li>هوای داخل همواره تازه، کافی، بدون بو و سالم</li>
+          <li>بخش کثیف همواره <b>فشار منفی</b> نسبت به بخش تمیز و دارای اگزاست فن</li>
+          <li>جریان هوا همیشه <b>از تمیز به سمت کثیف</b></li>
+          <li>جلوگیری از اختلاط هوای دو بخش</li>
+        </ul>
+      </div>
+      <div class="card r">
+        <h3><span class="ico r">⛔</span> ممنوع</h3>
+        <ul>
+          <li><b>چرخش مجدد هوا</b> در رختشویخانه مجاز نیست</li>
+          <li>هوای خروجی هود و هواکش نباید برای مکان‌های مجاور مزاحمت ایجاد کند</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note key anim"><b>چرا فشار منفی؟</b> برای کاهش احتمال آلودگی مجدد رخت‌های شسته‌شده توسط آئروسل‌های آلوده بخش کثیف.</div>
+  </section>
+
+  <!-- 19. SUPPORT -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">🚻 مواد ۳۰ تا ۳۳</span>
+      <h2 class="title">امکانات رفاهی، بهداشتی و پسماند</h2>
+    </div>
+    <div class="grid g3 anim">
+      <div class="card t"><h3><span class="ico t">🚽</span> سرویس بهداشتی</h3>
+        <ul><li>به ازای هر <b>۳۰ نفر</b> یک سرویس (توالت و دستشویی) برای مردان و یکی برای زنان به‌صورت مجزا</li><li>توالت و حمام مجزا از هم، تمیز، سنگ یا سرامیک یا کاشی سالم تا زیر سقف، روشن و قابل شستشو</li></ul>
+      </div>
+      <div class="card g"><h3><span class="ico g">🗄️</span> رختکن و استراحت</h3>
+        <ul><li>رختکن زنان و مردان جدا، با کمد اختصاصی سالم و بدون زنگ‌زدگی</li><li>محل استراحت: شرایط بهداشتی از نظر نور، تهویه، دما، رطوبت و صدا و مجهز به تخت، کمد، جاکفشی</li><li>تسهیلات شستشوی دست: صابون مایع، دستمال کاغذی و سطل زباله پدالدار</li></ul>
+      </div>
+      <div class="card b"><h3><span class="ico b">🚿</span> محل شستشوی ترالی و تی‌شورخانه</h3>
+        <ul><li>محل شستشوی ترالی: آب گرم و سرد، اتصال به فاضلاب، تهویه مناسب، کف و دیوار بهداشتی</li><li>تی‌شورخانه در <b>قسمت کثیف</b></li><li>خیاط‌خانه در <b>مجاورت قسمت تمیز</b></li></ul>
+      </div>
+    </div>
+    <div class="note warn anim"><b>مدیریت پسماند:</b> مطابق ضوابط و روش‌های مدیریت اجرایی پسماندهای پزشکی و پسماندهای وابسته. برای جمع‌آوری و سردرگمی‌ ایمن وسایل تیز و برنده احتمالی باقیمانده در رخت‌ها، <b>Safety Box</b> در واحد رختشویخانه باید موجود باشد.</div>
+  </section>
+
+  <!-- 20. DOCUMENTATION -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">📝 ماده ۳۴</span>
+      <h2 class="title">مستندسازی اقدامات</h2>
+      <p class="lead">آنچه ثبت نشود، در بازرسی و اعتباربخشی قابل اثبات نیست.</p>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card t">
+        <h3><span class="ico t">📒</span> دفاتر روزانه</h3>
+        <ul>
+          <li>ثبت رخت جمع‌آوری‌شده، شسته‌شده و توزیع‌شده به تفکیک هر بخش (جداول پیوست ۱) به‌صورت روزانه</li>
+          <li>نگهداری حداقل برای <b>یک سال</b></li>
+          <li>ثبت مستندات شستشوی روزانه بر اساس تعداد و کیلوگرم به تفکیک هر ماشین</li>
+        </ul>
+      </div>
+      <div class="card g">
+        <h3><span class="ico g">⚖️</span> تطبیق و موجودی</h3>
+        <ul>
+          <li>میزان رخت جمع‌آوری‌شده در هر روز با رخت شسته‌شده از نظر <b>وزن و تعداد</b> باید مطابقت داشته باشد</li>
+          <li>دفتر سرجمع اموال برای تفکیک رخت ذخیره‌شده و رخت در گردش (جداول پیوست ۲)</li>
+          <li>در صورت الکترونیک بودن فرایندها: نگهداری در فایل‌های الکترونیک</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note key anim"><b>مستند دمای شستشو:</b> سوابق دمای شستشو (ماده ۱۰) نیز باید در محل مناسب نگهداری شوند تا در بازرسی قابل ارائه باشند.</div>
+  </section>
+
+  <!-- 21. GOLDEN RULES -->
+  <section class="slide">
+    <div class="anim"><span class="kicker">⭐ جمع‌بندی</span>
+      <h2 class="title">ده نکته طلایی رختشویخانه ایمن</h2>
+    </div>
+    <div class="grid g2 anim">
+      <div class="card g"><h3><span class="ico g">۱</span> تفکیک رنگی</h3><p>رخت آلوده در کیسه زرد غیرقابل نشت با برچسب کامل؛ رخت تمیز در ترالی دردار یا کیسه سفید.</p></div>
+      <div class="card t"><h3><span class="ico t">۲</span> سه‌چهارم</h3><p>کیسه‌های رخت حداکثر تا ۳/۴ پر شوند و هرگز فشرده نشوند.</p></div>
+      <div class="card b"><h3><span class="ico b">۳</span> دما و زمان</h3><p>حداقل ۲۵ دقیقه شستشو با آب حداقل ۷۱ درجه؛ کلر باقیمانده ۵۰ تا ۱۵۰ ppm.</p></div>
+      <div class="card r"><h3><span class="ico r">۴</span> ماشین جداگانه</h3><p>رخت آلوده و کثیف هرگز با هم شسته نشوند؛ حداقل یک ماشین مخصوص رخت عفونی.</p></div>
+      <div class="card gr"><h3><span class="ico gr">۵</span> پرخطر = اتوکلاو</h3><p>اتاق عمل، سوختگی و پیوند: بعد از شستشو؛ آنتراکس: قبل از شستشو.</p></div>
+      <div class="card t"><h3><span class="ico t">۶</span> دست‌ها</h3><p>شستن دست بین رخت استفاده‌شده و رخت تمیز و قبل و بعد از دستکش؛ پس از حدود ۱۰ بار الکل یک نوبت آب و صابون.</p></div>
+      <div class="card g"><h3><span class="ico g">۷</span> جریان هوا</h3><p>فشار منفی در بخش کثیف و جریان هوا از تمیز به کثیف؛ بدون چرخش مجدد هوا.</p></div>
+      <div class="card b"><h3><span class="ico b">۸</span> دو بخش جدا</h3><p>دیوار جداکننده، درهای ورودی و خروجی مستقل و مسیرها با خط قرمز.</p></div>
+      <div class="card r"><h3><span class="ico r">۹</span> کارکنان بیمار</h3><p>اسهال و استفراغ تا ۲۴ ساعت پس از رفع علائم؛ زردی و تب و گلودرد فقط با گواهی پزشک.</p></div>
+      <div class="card gr"><h3><span class="ico gr">۱۰</span> ثبت و تطبیق</h3><p>دفاتر روزانه حداقل یک سال؛ وزن و تعداد رخت جمع‌آوری‌شده و شسته‌شده باید مطابقت داشته باشد.</p></div>
+    </div>
+  </section>
+
+  <!-- 22. CLOSING -->
+  <section class="slide cover">
+    <div class="pulse-ring anim">🛡️</div>
+    <h1 class="anim" style="font-size:2.2rem">رخت تمیز،<br><span>نتیجه یک زنجیره بهداشتی بدون حلقه گم‌شده است</span></h1>
+    <div class="sub anim">از بخش تا بخش: جمع‌آوری ایمن، شستشوی مؤثر، توزیع بهداشتی و مستندسازی دقیق.</div>
+    <div class="org anim" style="margin-top:36px">
+      <b>معاونت درمان دانشگاه علوم پزشکی کردستان</b>
+      اداره نظارت و اعتباربخشی امور درمان
+    </div>
+    <div class="meta anim">
+      <div>منبع: ضوابط بهداشت محیط رختشویخانه بیمارستان‌ها و مراکز جراحی محدود، مرکز سلامت محیط و کار، ۱۳۹۶</div>
+    </div>
+    <div class="prepared anim">Prepared by <b>Jamal Bagheri</b></div>
+  </section>
+
+</div>
+
+<div id="nav">
+  <button id="next" title="اسلاید بعدی">›</button>
+  <span id="counter"></span>
+  <div id="dots"></div>
+  <button id="prev" title="اسلاید قبلی">‹</button>
+  <button id="fs" title="تمام‌صفحه">⛶</button>
+</div>
+
+<script>
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var i=0;
+var dots=document.getElementById('dots');
+slides.forEach(function(s,n){
+  var d=document.createElement('div');
+  d.className='dot';
+  d.onclick=function(){go(n,n<i)};
+  dots.appendChild(d);
+});
+function go(n,back){
+  if(n<0||n>=slides.length) return;
+  slides[i].classList.remove('active','back');
+  i=n;
+  if(back) slides[i].classList.add('back');
+  slides[i].classList.add('active');
+  slides[i].scrollTop=0;
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('counter').textContent=(i+1)+' / '+slides.length;
+  [].slice.call(dots.children).forEach(function(d,k){d.classList.toggle('on',k===i)});
+  document.getElementById('prev').disabled=(i===0);
+  document.getElementById('next').disabled=(i===slides.length-1);
+  document.getElementById('brandbar').style.display=slides[i].classList.contains('cover')?'none':'';
+}
+document.getElementById('next').onclick=function(){go(i+1)};
+document.getElementById('prev').onclick=function(){go(i-1,true)};
+document.getElementById('fs').onclick=function(){
+  try{
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen();}
+    else{document.exitFullscreen();}
+  }catch(e){}
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1);}
+  if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(i-1,true);}
+  if(e.key==='Home') go(0,true);
+  if(e.key==='End') go(slides.length-1);
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX});
+document.addEventListener('touchend',function(e){
+  if(x0===null) return;
+  var dx=e.changedTouches[0].clientX-x0;
+  if(dx>60) go(i-1,true); else if(dx<-60) go(i+1);
+  x0=null;
+});
+go(0);
+</script>
+</body>
+</html>

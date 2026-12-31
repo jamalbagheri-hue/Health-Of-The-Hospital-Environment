@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خلاصه مبانی طراحی بخش استریل مرکزی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#070d1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--tx:#e8eefc;--mut:#9fb0d0;--dirty:#ff7a59;--clean:#38bdf8;--ster:#34d399;--staff:#a78bfa;--gold:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--tx);line-height:2;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 10%,rgba(56,189,248,.15),transparent 40%),radial-gradient(circle at 85% 30%,rgba(52,211,153,.12),transparent 40%),radial-gradient(circle at 50% 90%,rgba(167,139,250,.12),transparent 45%);z-index:-1;animation:bgm 18s ease-in-out infinite alternate}
+@keyframes bgm{to{transform:scale(1.15) translateY(-20px)}}
+#bar{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,var(--clean),var(--ster),var(--gold));z-index:100}
+nav{position:fixed;top:4px;right:0;left:0;z-index:90;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px 10px;background:rgba(7,13,26,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav a{color:var(--mut);text-decoration:none;font-size:13px;padding:2px 12px;border-radius:99px;transition:.3s}
+nav a:hover,nav a.on{background:var(--clean);color:#04131f}
+section{padding:90px 5vw 30px;max-width:1150px;margin:auto}
+h2{font-size:clamp(24px,4vw,38px);font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--clean),var(--ster));color:#04131f;font-size:20px;flex:none}
+h3{font-size:19px;margin:6px 0}
+.sub{color:var(--mut);margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(8px);transition:.35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3);box-shadow:0 15px 40px rgba(0,0,0,.4)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.chip{display:inline-block;padding:2px 14px;margin:4px 0 4px 6px;border-radius:99px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid var(--line);transition:.3s}
+.chip:hover{transform:scale(1.08);background:var(--c,var(--clean));color:#04131f}
+/* hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;max-width:none;padding-top:110px}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.en{font-family:Inter,sans-serif;direction:ltr;letter-spacing:.04em;color:var(--clean);font-size:clamp(13px,2vw,18px)}
+#hero h1{font-size:clamp(34px,7vw,76px);font-weight:800;line-height:1.35;margin:14px 0;background:linear-gradient(100deg,#fff,var(--clean),var(--ster),#fff);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.badge{display:inline-block;padding:4px 18px;border:1px solid var(--line);border-radius:99px;color:var(--mut);margin:4px;font-size:14px;animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.stats{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+.stat{min-width:120px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-size:34px;font-family:Inter;color:var(--gold);line-height:1.3}
+.stat span{font-size:12px;color:var(--mut)}
+.scroll{margin-top:40px;width:26px;height:44px;border:2px solid var(--mut);border-radius:20px;position:relative}
+.scroll:after{content:"";position:absolute;top:8px;left:50%;margin-left:-3px;width:6px;height:8px;border-radius:3px;background:var(--clean);animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translateY(16px);opacity:0}}
+/* timeline */
+.tl{position:relative;padding-right:46px}
+.tl:before{content:"";position:absolute;right:19px;top:0;bottom:0;width:3px;background:var(--line)}
+.tl .fill{position:absolute;right:19px;top:0;width:3px;height:0;background:linear-gradient(var(--clean),var(--ster));box-shadow:0 0 14px var(--clean);transition:height .2s}
+.st{position:relative;margin-bottom:14px;padding:14px 20px}
+.st .n{position:absolute;right:-46px;top:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:Inter;font-weight:600;background:var(--bg);border:2px solid var(--clean);transition:.4s}
+.st:hover .n,.st.in .n{background:var(--clean);color:#04131f;box-shadow:0 0 18px var(--clean)}
+/* tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tab{cursor:pointer;font:inherit;color:var(--tx);padding:8px 22px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:.3s}
+.tab.on{background:var(--c);color:#04131f;font-weight:800;box-shadow:0 0 24px var(--c)}
+.panel{display:none;border-top:4px solid var(--c)}
+.panel.on{display:block;animation:pi .6s}
+@keyframes pi{from{opacity:0;transform:translateX(30px)}}
+.panel ul{margin:8px 22px 8px 0}
+.panel li{margin:6px 0}
+.panel li::marker{color:var(--c)}
+.lbl{font-weight:600;color:var(--c);margin-top:14px}
+/* plan */
+svg text{font-family:Vazirmatn,sans-serif}
+.room{cursor:pointer;transition:.3s;stroke-width:2}
+.room:hover{filter:brightness(1.4)}
+#info{min-height:80px;margin-top:12px;border-right:4px solid var(--gold)}
+.btn{cursor:pointer;font:inherit;color:#04131f;background:var(--gold);border:0;border-radius:12px;padding:6px 18px;margin:8px 0}
+/* standards */
+.num{font-family:Inter;font-size:42px;font-weight:600;line-height:1;background:linear-gradient(var(--staff),var(--clean));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-family:Inter;font-weight:600;font-size:30px;color:var(--gold)}
+/* pressure */
+.pr{display:flex;align-items:flex-end;justify-content:space-around;height:300px;border-bottom:2px solid var(--mut);position:relative;padding:0 10px}
+.pr:before{content:"";position:absolute;left:0;right:0;bottom:90px;border-top:1px dashed var(--mut)}
+.pb{width:17%;min-width:60px;border-radius:12px 12px 0 0;height:0;position:relative;transition:height 1.4s cubic-bezier(.2,1.3,.4,1);text-align:center;font-size:13px}
+.pb em{position:absolute;top:-30px;right:0;left:0;font-style:normal;font-weight:800}
+.pb.neg{transform-origin:top}
+.lg{display:flex;justify-content:space-around;margin-top:6px;font-size:13px;text-align:center}
+.lg span{width:17%;min-width:60px}
+.thermo{display:flex;align-items:center;gap:16px;margin-top:10px}
+.tube{flex:1;height:22px;border-radius:12px;background:linear-gradient(90deg,#38bdf8,#34d399 40%,#fbbf24 70%,#ef4444);position:relative}
+.mark{position:absolute;top:-8px;width:3px;height:38px;background:#fff}
+.mark b{position:absolute;top:40px;transform:translateX(50%);white-space:nowrap;font-size:12px;font-weight:400}
+/* gallery */
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;overflow:hidden;font-size:13px;color:var(--mut);transition:.3s;position:relative;padding:8px}
+.ph:hover{border-color:var(--clean);color:#fff;transform:scale(1.03)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1428}
+.ph b{font-family:Inter;color:var(--gold);font-size:22px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:200;cursor:zoom-out}
+#lb img{max-width:92vw;max-height:90vh;border-radius:12px}
+footer{text-align:center;padding:60px 20px;color:var(--mut);border-top:1px solid var(--line);margin-top:60px}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.flow span.a{color:var(--gold);font-size:22px;animation:ar 1.4s infinite}
+@keyframes ar{50%{transform:translateX(-8px)}}
+@media(max-width:600px){nav a{font-size:11px;padding:0 8px}.pr{height:240px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav">
+<a href="#hero">آغاز</a><a href="#proc">فرآیندها</a><a href="#zones">حوزه‌ها</a><a href="#io">ورودی و خروجی</a><a href="#staff">حوزه کارکنان</a><a href="#dirty">استانداردهای کثیف</a><a href="#cl">تمیز و استریل</a><a href="#air">تهویه</a><a href="#gal">پلان‌ها</a>
+</nav>
+
+<section id="hero">
+<canvas id="cv"></canvas>
+<div class="en">Standards for Planning and Designing of Safe Hospitals</div>
+<h1>خلاصه مبانی طراحی<br>بخش استریل مرکزی</h1>
+<div class="en">Central Sterile Supply Department</div>
+<div style="margin-top:18px"><span class="badge">14 آوریل 2021</span><span class="badge">Summarized by J. Bagheri</span></div>
+<div class="stats">
+<div class="stat"><b data-c="8">0</b><span>فرآیند اصلی بخش</span></div>
+<div class="stat"><b data-c="3">0</b><span>ورودی جداگانه از راهرو</span></div>
+<div class="stat"><b data-c="90">0</b><span>سانتیمتر حداقل عرض خالص در</span></div>
+<div class="stat"><b data-c="270">0</b><span>سانتیمتر حداقل ارتفاع حوزه کارکنان</span></div>
+<div class="stat"><b data-c="27">0</b><span>°C سقف دمای حوزه استریل</span></div>
+</div>
+<div class="scroll"></div>
+</section>
+
+<section id="proc">
+<h2 class="rv"><i>۱</i>کلیه‌ی فرآیندهای بخش استریل مرکزی</h2>
+<p class="sub rv">مسیر هر ابزار از لحظه دریافت تا تحویل مجدد به بخش‌های استفاده‌کننده</p>
+<div class="tl" id="tl"><div class="fill" id="fill"></div>
+<div class="card st rv"><div class="n">1</div>دریافت، تفکیک و مرتب نمودن اقلام، لوازم و ابزارهای آلوده جهت عملیات پاکسازی مناسب</div>
+<div class="card st rv"><div class="n">2</div>پاکسازی اقلام، لوازم و تجهیزات به‌صورت دستی، توسط دستگاه‌های پاک‌کننده فراصوتی، دستگاه‌های شستشو و ضدعفونی</div>
+<div class="card st rv"><div class="n">3</div>بازرسی، چیدمان، بسته‌بندی و برچسب‌زدن بسته‌های اقلام استریل، سینی‌ها و ست‌های لوازم و ابزارها</div>
+<div class="card st rv"><div class="n">4</div>قرارگیری در فرآیند دستگاه‌های استریل</div>
+<div class="card st rv"><div class="n">5</div>استریل نمودن بسته‌های اقلام، سینی‌ها و ست‌های ابزار</div>
+<div class="card st rv"><div class="n">6</div>انبار نمودن اقلام، لوازم و ابزارهای استریل‌شده</div>
+<div class="card st rv"><div class="n">7</div>تحویل اقلام، لوازم و ابزارهای استریل‌شده به بخش‌های استفاده‌کننده</div>
+<div class="card st rv"><div class="n">8</div>کنترل موجودی و تأمین اقلام، لوازم و ابزارهای تحویل داده‌شده</div>
+</div>
+</section>
+
+<section id="zones">
+<h2 class="rv"><i>۲</i>حوزه‌های بخش</h2>
+<p class="sub rv">روی اتاق‌های نقشه شماتیک کلیک کنید و حرکت بسته ابزار را از کثیف تا استریل دنبال کنید.</p>
+<div class="card rv" style="padding:12px">
+<svg viewBox="0 0 900 360" width="100%" id="plan">
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#fbbf24"/></marker></defs>
+<rect class="room" data-k="d" x="20" y="50" width="260" height="190" rx="16" fill="rgba(255,122,89,.18)" stroke="#ff7a59"/>
+<rect class="room" data-k="c" x="320" y="50" width="260" height="190" rx="16" fill="rgba(56,189,248,.18)" stroke="#38bdf8"/>
+<rect class="room" data-k="s" x="620" y="50" width="260" height="190" rx="16" fill="rgba(52,211,153,.18)" stroke="#34d399"/>
+<rect class="room" data-k="f" x="20" y="285" width="860" height="60" rx="16" fill="rgba(167,139,250,.18)" stroke="#a78bfa"/>
+<text x="150" y="80" fill="#ff7a59" text-anchor="middle" font-size="18" font-weight="800">حوزه کثیف</text>
+<text x="150" y="104" fill="#ffd0c2" text-anchor="middle" font-size="12">شستشو و ضدعفونی · فشار منفی</text>
+<text x="450" y="80" fill="#38bdf8" text-anchor="middle" font-size="18" font-weight="800">حوزه تمیز</text>
+<text x="450" y="104" fill="#c5ecff" text-anchor="middle" font-size="12">آماده‌سازی و بسته‌بندی · بیشترین فشار مثبت</text>
+<text x="750" y="80" fill="#34d399" text-anchor="middle" font-size="18" font-weight="800">حوزه استریل</text>
+<text x="750" y="104" fill="#c8f7e4" text-anchor="middle" font-size="12">انبار استریل · فشار مثبت (کمتر از تمیز)</text>
+<text x="450" y="322" fill="#a78bfa" text-anchor="middle" font-size="18" font-weight="800">حوزه کارکنان — ورودی اصلی</text>
+<g fill="#fbbf24" font-size="11" text-anchor="middle">
+<rect x="282" y="125" width="36" height="50" rx="6" fill="#fbbf24"/><text x="300" y="195" fill="#fbbf24">شستشوی دوطرفه</text>
+<rect x="582" y="125" width="36" height="50" rx="6" fill="#fbbf24"/><text x="600" y="195" fill="#fbbf24">استریل دوطرفه</text>
+</g>
+<g fill="#fff" font-size="11" text-anchor="middle">
+<rect x="60" y="236" width="90" height="10" rx="3" fill="#ff7a59"/><text x="105" y="262" fill="#ffd0c2">پیش‌ورودی دریافت کثیف</text>
+<rect x="760" y="236" width="90" height="10" rx="3" fill="#34d399"/><text x="805" y="262" fill="#c8f7e4">پیش‌ورودی تحویل استریل</text>
+<rect x="400" y="236" width="100" height="10" rx="3" fill="#38bdf8"/><text x="450" y="262" fill="#c5ecff">پیش‌ورودی حوزه تمیز</text>
+</g>
+<path id="pth" d="M105 250 L105 150 L300 150 L450 150 L600 150 L750 150 L805 150 L805 250" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1.5s" repeatCount="indefinite"/></path>
+<g><circle r="11" fill="#fbbf24"><animateMotion dur="9s" repeatCount="indefinite" rotate="0"><mpath href="#pth"/></animateMotion><animate attributeName="fill" values="#ff7a59;#ff7a59;#38bdf8;#38bdf8;#34d399;#34d399" dur="9s" repeatCount="indefinite"/></circle></g>
+</svg>
+<div id="info" class="card">روی یکی از حوزه‌ها کلیک کنید.</div>
+</div>
+
+<div class="tabs rv" style="margin-top:28px">
+<button class="tab on" style="--c:#ff7a59" data-t="p1">حوزه‌ی کثیف (شستشو و ضدعفونی)</button>
+<button class="tab" style="--c:#38bdf8" data-t="p2">حوزه‌ی تمیز (آماده‌سازی و بسته‌بندی)</button>
+<button class="tab" style="--c:#34d399" data-t="p3">حوزه‌ی استریل (انبار استریل)</button>
+</div>
+
+<div class="card panel on" id="p1" style="--c:#ff7a59">
+<ul>
+<li>عملکرد اصلی این حوزه، شستشو و ضدعفونی تمام اقلام، لوازم و تجهیزات کثیفی می‌باشد که از بخش‌های استفاده‌کننده جهت انجام فرآیندهای استریل، به‌صورت افقی و یا عمودی وارد این حوزه می‌شوند.</li>
+<li>همه اقلام کثیف پس از تفکیک اولیه، به‌صورت دستی و یا ماشینی و با استفاده از مواد شیمیایی، تحت شستشو و ضدعفونی قرار می‌گیرند تا آماده‌ی قرارگیری در فرآیند استریل‌سازی شوند. حتی در صورت برخورداری از دستگاه شستشو و ضدعفونی، بایستی تمام اقلام پیش از وارد شدن به دستگاه، تحت شستشوی اولیه قرار گیرند تا آلودگی‌های خشک‌شده، به‌راحتی شسته شوند. البته توصیه می‌شود جهت جلوگیری از خشک شدن آلودگی‌ها بر روی اقلام، شستشوی اولیه اقلامی که با خون و سایر ترشحات بدن در تماس هستند، در همان بخش مربوطه و به‌صورت دستی یا ماشینی صورت گرفته و سپس به بخش استریل مرکزی ارسال شوند که در این صورت نیازی به شستشوی مجدد دستی آنها نخواهد بود.</li>
+<li>ارتباط عملکردی این حوزه با حوزه‌ی تمیز به‌واسطه‌ی دستگاه/دستگاه‌های شستشوی دوطرفه (و یا تونلی) تأمین می‌شود که اقلام کثیف از سمت حوزه‌ی کثیف در داخل دستگاه قرار می‌گیرند و پس از شستشو و ضدعفونی، از سمت حوزه‌ی تمیز از دستگاه خارج می‌شوند.</li>
+<li>دسترسی کارکنان از این حوزه به حوزه‌ی تمیز و بالعکس نیز نباید به‌صورت مستقیم صورت گیرد و بایستی به‌واسطه‌ی خروج از حوزه‌ی کثیف به سمت حوزه‌ی کارکنان و ورود به حوزه‌ی تمیز به‌واسطه‌ی گذر از پیش‌ورودی حوزه‌ی تمیز و بالعکس صورت گیرد.</li>
+</ul>
+<div class="lbl">اتاق‌ها و فضاها</div>
+<span class="chip">فضای شستشو و ضدعفونی</span><span class="chip">فضای دستگاه‌های شستشو و بارگذاری</span><span class="chip">اتاق جمع‌آوری زباله</span><span class="chip">فضای پارک ترولی</span><span class="chip">اتاق شستشوی ترولی</span><span class="chip">انبار حوزه‌ی کثیف</span><span class="chip">پیش‌ورودی دریافت کثیف</span><span class="chip">اتاق نظافت</span>
+<div class="lbl">تجهیزات مهم</div>
+<span class="chip">سینک شستشوی دستی</span><span class="chip">تفنگ‌های آب و باد</span><span class="chip">دستگاه‌های شستشو و ضدعفونی</span>
+</div>
+
+<div class="card panel" id="p2" style="--c:#38bdf8">
+<ul>
+<li>عملکرد اصلی این حوزه، آماده‌سازی و بسته‌بندی تمام اقلام و لوازم تمیز می‌باشد که در حوزه‌ی کثیف یا بخش رختشویخانه تحت شستشو و ضدعفونی قرار گرفته و یا به‌صورت نو خریداری شده و در انبار حوزه‌ی تمیز نگهداری شده است.</li>
+<li>ورود کارکنان این حوزه از طریق حوزه‌ی کارکنان و به‌واسطه‌ی گذر از پیش‌ورودی حوزه‌ی تمیز امکان‌پذیر است.</li>
+<li>دسترسی کارکنان از این حوزه به حوزه‌ی استریل و بالعکس نیز به‌واسطه‌ی گذر از پیش‌ورودی حوزه‌ی استریل صورت می‌گیرد.</li>
+<li>ارتباط عملکردی این حوزه با حوزه‌ی استریل به‌واسطه‌ی دستگاه‌های استریل دوطرفه تأمین می‌شود که اقلام بسته‌بندی‌شده از سمت حوزه‌ی تمیز در داخل دستگاه قرار می‌گیرند و پس از تکمیل فرآیند استریل از سمت حوزه‌ی استریل از دستگاه خارج می‌شوند.</li>
+</ul>
+<div class="lbl">اتاق‌ها و فضاها</div>
+<span class="chip">فضای آماده‌سازی و بسته‌بندی</span><span class="chip">اتاق بسته‌بندی اقلام پارچه‌ای</span><span class="chip">اتاق رئیس بخش</span><span class="chip">انبار حوزه‌ی تمیز</span><span class="chip">پیش‌ورودی حوزه‌ی تمیز</span><span class="chip">فضای پارک ترولی</span><span class="chip">اتاق اتیلن اکساید</span>
+<div class="lbl">تجهیزات مهم</div>
+<span class="chip">میز کار استیل (یک‌طرفه یا دوطرفه)</span><span class="chip">دستگاه سیلر حرارتی</span><span class="chip">دستگاه‌های استریل بخار</span><span class="chip">دستگاه استریل کم‌دما</span>
+</div>
+
+<div class="card panel" id="p3" style="--c:#34d399">
+<ul>
+<li>عملکرد اصلی این حوزه، تخلیه بسته‌ها و ست‌های استریل از دستگاه/دستگاه‌های استریل و یا دریافت دستی اقلامی که با دستگاه کم‌دما استریل شده‌اند و قراردادن آنها در قفسه‌های مربوطه در انبار استریل تا زمان توزیع آنها به بخش‌های استفاده‌کننده، می‌باشد.</li>
+<li>به‌طور کلی این حوزه وظیفه نگهداری بسته‌ها و ست‌های استریل و توزیع آنها را بر عهده دارد و تحویل یا توزیع آنها، به‌صورت افقی یا عمودی در این حوزه صورت می‌گیرد. تحویل بسته‌ها و ست‌های استریل به‌واسطه‌ی آسانسور استریل (برای بخش اعمال جراحی) و پیش‌ورودی تحویل استریل (برای سایر بخش‌ها) صورت می‌گیرد.</li>
+</ul>
+<div class="lbl">اتاق‌ها و فضاها</div>
+<span class="chip">فضای انبار استریل</span><span class="chip">پیش‌ورودی حوزه‌ی استریل (از حوزه‌ی تمیز)</span><span class="chip">اتاق نظافت</span><span class="chip">پارک ترولی</span><span class="chip">پیش‌ورودی تحویل استریل</span>
+</div>
+</section>
+
+<section id="io">
+<h2 class="rv"><i>۳</i>ورودی‌ها و خروجی‌های بخش</h2>
+<p class="sub rv">این ورودی‌ها و خروجی‌ها شامل ورودی کارکنان، ورودی اقلام کثیف و خروجی اقلام استریل به‌صورت الزامی و ورودی اقلام پارچه‌ای تمیز به‌صورت توصیه‌شده می‌باشد. لازم به توضیح است تمام ورودی‌های پیش‌بینی‌شده برای بخش استریل مرکزی و هرگونه ورود و خروج بایستی کاملاً تحت کنترل کارکنان مربوطه باشد.</p>
+<div class="grid">
+<div class="card rv" style="border-top:4px solid var(--staff)"><span class="chip" style="--c:#a78bfa">الزامی</span><h3>ورودی کارکنان</h3>با توجه به تردد کارکنان بخش استریل مرکزی به‌واسطه این ورودی، ورودی اصلی بخش محسوب می‌شود. به‌طور کلی ورود و خروج کارکنان و سایر افراد مجاز و ورود اقلام مصرفی تمیز و غیراستریل به‌واسطه‌ی این ورودی صورت می‌گیرد.</div>
+<div class="card rv" style="border-top:4px solid var(--dirty)"><span class="chip" style="--c:#ff7a59">الزامی</span><h3>ورودی اقلام کثیف</h3>از طریق پیش‌ورودی دریافت کثیف به سمت حوزه‌ی کثیف باز می‌شود.</div>
+<div class="card rv" style="border-top:4px solid var(--ster)"><span class="chip" style="--c:#34d399">الزامی</span><h3>خروجی اقلام استریل</h3>کلیه‌ی اقلام و لوازم استریل‌شده در بسته‌ها یا پک‌های مربوطه، از طریق این خروجی که به‌صورت پیش‌ورودی تحویل استریل پیش‌بینی می‌شود، در اختیار کارکنان مربوط به بخش‌های استفاده‌کننده (به‌استثنای بخش اعمال جراحی) قرار می‌گیرند. انتقال اقلام استریل به بخش اعمال جراحی نیز در صورتی که ارتباط افقی داشته باشند، الزاماً به‌واسطه‌ی راهرو و یا پنجره‌ی اختصاصی و در صورتی که ارتباط عمودی داشته باشند، الزاماً به‌واسطه‌ی آسانسور استریل صورت می‌گیرد.</div>
+<div class="card rv" style="border-top:4px solid var(--gold)"><span class="chip" style="--c:#fbbf24">توصیه‌شده</span><h3>ورودی اقلام پارچه‌ای تمیز</h3>ورودی اقلام پارچه‌ای تمیز به‌صورت توصیه‌شده در بخش پیش‌بینی می‌شود.</div>
+</div>
+<h3 class="rv" style="margin-top:36px">دسترسی‌ها</h3>
+<div class="card rv">به‌طور کلی از راهروی بیمارستان به بخش استریل مرکزی، سه ورودی جداگانه پیش‌بینی می‌شود که به ترتیب به سمت:
+<div class="flow" style="margin:14px 0">
+<span class="chip" style="--c:#a78bfa">حوزه‌ی کارکنان (ورودی اصلی)</span><span class="a">←</span>
+<span class="chip" style="--c:#ff7a59">حوزه‌ی کثیف (پیش‌ورودی دریافت کثیف)</span><span class="a">←</span>
+<span class="chip" style="--c:#34d399">حوزه‌ی استریل (پیش‌ورودی تحویل استریل)</span></div>
+باز می‌شوند. این ورودی‌ها بایستی به نحوی پیش‌بینی شوند که به‌خوبی از ترافیک بیمارستان جدا شده و امکان ورود برای افراد غیر مجاز را نداشته باشند.</div>
+</section>
+
+<section id="staff">
+<h2 class="rv"><i>۴</i>استانداردهای فضاهای حوزه‌ی کارکنان</h2>
+<p class="sub rv">هشت الزام طراحی</p>
+<div class="grid">
+<div class="card rv"><div class="num">1</div>این حوزه بایستی به‌صورت فیزیکی از سایر حوزه‌های بخش تفکیک شده باشد.</div>
+<div class="card rv"><div class="num">2</div>ورود و خروج کارکنان بخش استریل مرکزی به‌واسطه این حوزه صورت می‌گیرد. همچنین دسترسی کارکنان به حوزه‌های کثیف و تمیز نیز از طریق این حوزه امکان‌پذیر می‌باشد.</div>
+<div class="card rv"><div class="num">3</div>ورودی کارکنان بایستی امکان باز نمودن از بیرون بخش را نداشته باشد و به این منظور بایستی تجهیزاتی همچون آیفون پیش‌بینی شود.</div>
+<div class="card rv"><div class="num">4</div>این فضا بایستی از نورپردازی مناسب برخوردار باشد.</div>
+<div class="card rv"><div class="num">5</div>مصالح به‌کار رفته برای نازک‌کاری سطوح کف، دیوار و سقف بایستی غیرمتخلخل بوده، قابلیت پاک‌سازی و نظافت دائمی (حداقل هر روز یک بار) داشته و در برابر آب، رطوبت محیط و مواد شیمیایی به‌کار رفته برای شستشو، مقاومت کافی را داشته باشد.</div>
+<div class="card rv"><div class="num">6</div>نازک‌کاری سطوح سقف و دیوار بایستی از مصالحی انتخاب شوند که امکان پوسته‌پوسته شدن نداشته باشند.</div>
+<div class="card rv"><div class="num">7</div>درِ ورودی به حوزه‌ی کارکنان از راهروی بیمارستان (ورودی کارکنان) باید دولنگه به پهنای خالص حداقل <span class="big" data-c="90">0</span> سانتیمتر باشد.</div>
+<div class="card rv"><div class="num">8</div>ارتفاع مناسب این حوزه باید حداقل <span class="big" data-c="270">0</span> سانتیمتر باشد.</div>
+</div>
+<h3 class="rv" style="margin-top:36px">ریز فضاهای حوزه‌ی کارکنان</h3>
+<div class="grid">
+<div class="card rv" style="grid-column:1/-1;border-right:4px solid var(--staff)"><b>۱- رختکن:</b> این فضا به منظور تأمین امکانات و تسهیلات لازم جهت تعویض لباس، استحمام، استفاده از سرویس بهداشتی و نگهداری وسایل شخصی کارکنان پیش‌بینی می‌شود. رختکن کارکنان شامل سرویس بهداشتی، حمام، کابین تعویض لباس و کمدهای اختصاصی کارکنان می‌باشد.
+<p style="margin-top:10px">استفاده از رختکن به این صورت می‌باشد که همه کارکنان وارد رختکن مربوطه شده و پس از تعویض لباس، کارکنان حوزه‌ی کثیف به‌واسطه‌ی درِ داخلی به‌صورت مستقیم وارد حوزه‌ی کثیف می‌شوند و کارکنان حوزه‌های تمیز و استریل از رختکن خارج شده و به‌واسطه‌ی پیش‌ورودی حوزه‌ی تمیز، وارد حوزه‌ی تمیز می‌شوند. لازم به توضیح است کارکنان حوزه‌ی استریل هم به‌واسطه‌ی گذر از حوزه‌ی تمیز، امکان ورود به حوزه‌ی استریل را خواهند داشت.</p>
+<div class="flow" style="margin-top:8px"><span class="chip" style="--c:#a78bfa">رختکن</span><span class="a">←</span><span class="chip" style="--c:#ff7a59">حوزه کثیف (درِ داخلی)</span> &nbsp; | &nbsp; <span class="chip" style="--c:#a78bfa">رختکن</span><span class="a">←</span><span class="chip" style="--c:#38bdf8">پیش‌ورودی تمیز</span><span class="a">←</span><span class="chip" style="--c:#38bdf8">حوزه تمیز</span><span class="a">←</span><span class="chip" style="--c:#34d399">حوزه استریل</span></div></div>
+<div class="card rv"><b>۲- اتاق استراحت کارکنان</b></div>
+<div class="card rv"><b>۳- اتاق نظافت (تی‌شویی و ...)</b></div>
+</div>
+</section>
+
+<section id="dirty">
+<h2 class="rv"><i>۵</i>استانداردهای حوزه‌ی کثیف</h2>
+<div class="card rv" style="border-right:4px solid var(--dirty)">بایستی حداقل یک سینک دولگنه‌ی مجهز به تفنگ‌های آب، هوا و بخار به منظور شستشوی اولیه یا شستشوی اقلام ظریف و حساس در فضای باز حوزه‌ی کثیف در نظر گرفته شود.</div>
+<div class="grid" style="margin-top:16px">
+<div class="card rv"><h3 style="color:var(--dirty)">پیش‌ورودی کثیف</h3></div>
+<div class="card rv"><h3 style="color:var(--dirty)">فضای شستشو و ضدعفونی</h3></div>
+<div class="card rv"><h3 style="color:var(--dirty)">انبار حوزه‌ی کثیف</h3>عملکرد اصلی این انبار، نگهداری وسایل مصرفی، محلول‌ها و فرآورده‌های شیمیایی جهت شستشو و ضدعفونی، مایع دستشویی، کیسه‌ها و غیره بوده و در برخی موارد نگهداری وسایل سرمایه‌ای و نیمه‌سرمایه‌ای همچون صندلی، ترولی، سطل‌های مختلف و غیره نیز ممکن است به‌صورت موقت در این انبار نگهداری شوند.</div>
+<div class="card rv"><h3 style="color:var(--dirty)">دریچه ارتباطی با حوزه‌ی تمیز</h3><span class="big">45×45</span></div>
+<div class="card rv"><h3 style="color:var(--dirty)">اتاق نظافت، جمع‌آوری پسماند و شستشوی ترولی</h3>اتاق نظافت (تی‌شویی و ...)، اتاق جمع‌آوری پسماند (پسماند بخش) و اتاق شستشوی ترولی‌های کثیف بخش‌ها.</div>
+</div>
+<h3 class="rv" style="margin-top:34px">پیش‌ورودی حوزه‌ی کثیف</h3>
+<div class="card rv" style="border-right:4px solid var(--dirty)">
+<ul style="margin-right:22px">
+<li>پیش‌ورودی دریافت کثیف در حد واسط راهروی اصلی بیمارستان و حوزه‌ی کثیف، به منظور ایجاد ارتباط غیرمستقیم راهروی بیمارستان و حوزه‌ی کثیف و تحویل گرفتن اقلام و لوازم کثیف پیش‌بینی می‌شود. این پیش‌ورودی از یک طرف به‌واسطه‌ی در، با راهروی اصلی بیمارستان جهت ورود ترولی‌های اقلام و لوازم کثیف در ارتباط است و از طرف دیگر به‌واسطه‌ی در با حوزه‌ی کثیف جهت ورود کارکنان مربوطه جهت تحویل گرفتن اقلام و لوازم کثیف مذکور در ارتباط می‌باشد. لازم به توضیح است داخل این پیش‌ورودی به‌صورت فیزیکی به دو قسمت تقسیم می‌شود که روند تحویل اقلام کثیف به‌واسطه پنجره داخلی صورت می‌گیرد. علاوه بر پنجره یک در هم با حداقل عرض خالص <b class="big" style="font-size:20px">90</b> سانتیمتر در نظر گرفته می‌شود تا خروج ترولی‌های زباله از بخش استریل مرکزی از طریق این پیش‌ورودی صورت گیرد.</li>
+<li style="margin-top:8px">با توجه به اینکه حوزه‌ی کثیف از فشار منفی برخوردار است، جهت جلوگیری از ایجاد جریان هوا، توصیه می‌شود سیستم بسته‌شدن خودکار در (آرام‌بند) بر روی در نصب گردد.</li>
+</ul></div>
+</section>
+
+<section id="cl">
+<h2 class="rv"><i>۶</i>حوزه‌ی تمیز و حوزه‌ی استریل</h2>
+<h3 class="rv" style="color:var(--clean)">ریز فضاهای حوزه‌ی تمیز</h3>
+<div class="rv"><span class="chip" style="--c:#38bdf8">پیش‌ورودی حوزه‌ی تمیز</span><span class="chip" style="--c:#38bdf8">حوزه تمیز</span><span class="chip" style="--c:#38bdf8">انبار حوزه تمیز</span><span class="chip" style="--c:#38bdf8">اتاق رئیس بخش</span></div>
+<div class="grid" style="margin-top:14px">
+<div class="card rv" style="border-top:4px solid var(--clean)"><h3>پیش‌ورودی حوزه‌ی تمیز</h3>پیش‌ورودی حوزه‌ی تمیز، فضای بسته‌ای است که به‌عنوان یک فیلتر عمل کرده و امکان ورود کارکنان به حوزه‌ی تمیز از حوزه‌ی کارکنان و در شرایط ایمن و بدون ایجاد اخلال در فشار هوای حوزه‌های کارکنان و تمیز را تأمین می‌کند.</div>
+<div class="card rv" style="border-top:4px solid var(--clean)"><h3>اتاق رئیس بخش</h3>موقعیت این اتاق بایستی طوری در حوزه‌ی تمیز تعیین شود که ضمن برخورداری از دسترسی مناسب از پیش‌ورودی حوزه‌ی تمیز، امکان نظارت بر فعالیت‌های کارکنان حوزه‌ی تمیز به‌واسطه‌ی پنجره نیز وجود داشته باشد. در این خصوص توصیه می‌شود این اتاق در حد فاصل حوزه‌های تمیز و کثیف پیش‌بینی شود تا امکان نظارت بر فعالیت‌های کارکنان حوزه‌ی کثیف نیز به‌واسطه‌ی پنجره وجود داشته باشد.</div>
+</div>
+<h3 class="rv" style="color:var(--ster);margin-top:34px">حوزه‌ی استریل</h3>
+<div class="grid">
+<div class="card rv" style="border-top:4px solid var(--ster)"><h3>فشار هوا</h3>فشار هوا در حوزه‌ی استریل به‌صورت مثبت در نظر گرفته می‌شود، اما بایستی توجه نمود فشار آن از فشار هوای حوزه‌ی تمیز که دومثبت می‌باشد، کمتر است.</div>
+<div class="card rv" style="border-top:4px solid var(--ster)"><h3>پیش‌ورودی حوزه‌ی استریل</h3>گذرگاه کارکنان از حوزه‌ی تمیز به حوزه‌ی استریل.</div>
+<div class="card rv" style="border-top:4px solid var(--ster)"><h3>انبار حوزه‌ی استریل</h3>فضای انبار استریل به‌عنوان بخش اصلی از حوزه‌ی استریل محسوب می‌شود که به‌صورت فیزیکی نیز از آن جدا نبوده و به‌صورت باز طراحی می‌شود.</div>
+<div class="card rv" style="border-top:4px solid var(--ster)"><h3>پیش‌ورودی تحویل استریل</h3>به‌طور کلی پیش‌ورودی تحویل اقلام استریل به‌عنوان یک فیلتر، ارتباط غیرمستقیم راهروی بیمارستان و حوزه‌ی استریل را تأمین می‌کند. این پیش‌ورودی در حد فاصل حوزه‌ی استریل و راهروی بیمارستان طوری پیش‌بینی می‌شود که از راهروی بیمارستان، نماینده بخش‌ها و از حوزه‌ی استریل، تکنسین مربوطه امکان ورود به آن و ارتباط با یکدیگر به‌واسطه‌ی پنجره‌ی داخلی جهت تحویل اقلام استریل را داشته باشند.</div>
+</div>
+</section>
+
+<section id="air">
+<h2 class="rv"><i>۷</i>تهویه و شرایط هوا</h2>
+<p class="sub rv">نمودار شماتیک ترتیب فشار هوا (فقط ترتیب نسبی، نه مقدار عددی)</p>
+<div class="card rv">
+<div class="pr" id="pr">
+<div class="pb" data-h="210" style="background:linear-gradient(#38bdf8,#0a5f86)"><em>++</em></div>
+<div class="pb" data-h="150" style="background:linear-gradient(#34d399,#0a6b4c)"><em>+</em></div>
+<div class="pb" data-h="110" style="background:linear-gradient(#a78bfa,#4b3a8e)"><em>کمتر از تمیز</em></div>
+<div class="pb" data-h="40" style="background:linear-gradient(#ff7a59,#8e3418)"><em>منفی</em></div>
+</div>
+<div class="lg"><span>تمیز</span><span>استریل</span><span>کارکنان</span><span>کثیف</span></div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card rv"><b>فشار مثبت حوزه‌ی تمیز:</b> فشار مثبت هوا در حوزه‌ی تمیز نسبت به حوزه‌های کثیف، استریل و کارکنان، باعث خواهد شد تا امکان انتقال هوا از حوزه‌های مذکور به حوزه‌ی تمیز وجود نداشته باشد.</div>
+<div class="card rv"><b>فشار حوزه‌ی استریل:</b> فشار هوا در حوزه‌ی استریل مثبت بوده اما میزان مثبت بودن آن در مقایسه با حوزه‌ی تمیز کمتر در نظر گرفته می‌شود تا امکان جابجایی هوا از حوزه‌ی استریل به حوزه‌ی تمیز وجود نداشته باشد. لازم به توضیح است پیش‌تر، مثبت‌ترین فشار هوا اختصاص به حوزه‌ی استریل داشت که دلیل تغییر نگرش، حساسیت بیشتر حوزه‌ی تمیز به جهت تماس مستقیم دست کارکنان با اقلام تمیز و پیش از بسته‌بندی نسبت به حوزه‌ی استریل می‌باشد که اقلام به‌صورت بسته‌بندی‌شده نگهداری می‌شوند و تماس مستقیم دست وجود ندارد.</div>
+<div class="card rv"><b>گرما و رطوبت:</b> گرما و رطوبت حاصل از دستگاه‌های استریل، بایستی به کمک سیستم‌های تأسیساتی و بدون تأثیرگذاری بر فضاهای بخش، جمع‌آوری و به سمت بیرون تخلیه شوند.</div>
+</div>
+<div class="card rv" style="margin-top:16px">
+<b>دما</b>
+<p>دمای داخلی بخش استریل مرکزی بایستی در حوزه‌ی آسایش یعنی <span class="big" data-c="22">0</span> تا <span class="big" data-c="24">0</span> درجه سانتیگراد حفظ شود. دمای هوا در حوزه‌ی استریل نباید از <span class="big" data-c="27">0</span> درجه سانتیگراد بالاتر رود.</p>
+<div class="thermo" style="padding:10px 0 40px"><span>18°</span><div class="tube"><div class="mark" style="right:40%"><b>22–24 آسایش</b></div><div class="mark" style="right:77%;background:#ef4444"><b>27 سقف حوزه استریل</b></div></div><span>32°</span></div>
+</div>
+</section>
+
+<section id="gal">
+<h2 class="rv"><i>۸</i>پلان‌ها و تصاویر فایل</h2>
+<p class="sub rv">هر کادر معادل یک صفحه‌ی تصویری در PDF است. روی کادر کلیک کنید، تصویر صفحه را انتخاب کنید تا همین‌جا نمایش داده شود؛ با کلیک دوباره، تصویر بزرگ می‌شود.</p>
+<div class="gal" id="gal2"></div>
+<input type="file" id="fi" accept="image/*" hidden>
+</section>
+
+<footer>
+<div class="en">Standards for Planning and Designing of Safe Hospitals · Central Sterile Supply Department</div>
+<p>14 آوریل 2021 · Summarized by J. Bagheri</p>
+</footer>
+<div id="lb"><img id="lbi" alt=""></div>
+
+<script>
+// progress + nav + timeline fill
+const bar=document.getElementById('bar'),fill=document.getElementById('fill'),tl=document.getElementById('tl');
+function onS(){const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+const r=tl.getBoundingClientRect();const p=Math.min(Math.max((innerHeight*.6-r.top)/r.height,0),1);fill.style.height=(p*100)+'%';
+document.querySelectorAll('.st').forEach(s=>{s.classList.toggle('in',s.getBoundingClientRect().top<innerHeight*.6)});
+let cur='';document.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top<200)cur=s.id});
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+cur))}
+addEventListener('scroll',onS);onS();
+// reveal + counters
+function count(el){if(el.dataset.d)return;el.dataset.d=1;const t=+el.dataset.c;let s=null;const f=ts=>{s=s||ts;const p=Math.min((ts-s)/1400,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-c]').forEach(count);if(e.target.hasAttribute('data-c'))count(e.target);}}),{threshold:.15});
+document.querySelectorAll('.rv,.stat,.big[data-c]').forEach(e=>io.observe(e));
+document.querySelectorAll('.stat b').forEach(b=>io.observe(b));
+document.querySelectorAll('.card.rv').forEach((c,i)=>c.style.transitionDelay=(i%3)*0.08+'s');
+// pressure bars
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.pb').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'px',i*250));o.disconnect()}}),{threshold:.4}).observe(document.getElementById('pr'));
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.t).classList.add('on')});
+// plan info
+const inf={d:['حوزه کثیف','شستشو و ضدعفونی اقلام آلوده؛ فشار هوا منفی؛ ورود ترولی‌ها از پیش‌ورودی دریافت کثیف؛ ارتباط با حوزه تمیز فقط از طریق دستگاه شستشوی دوطرفه (یا تونلی) و دریچه 45×45.'],c:['حوزه تمیز','آماده‌سازی، بازرسی و بسته‌بندی؛ فشار مثبت‌ترین در بخش؛ ورود کارکنان فقط از پیش‌ورودی حوزه تمیز؛ ارتباط با حوزه استریل از طریق دستگاه‌های استریل دوطرفه.'],s:['حوزه استریل','انبار باز بسته‌ها و ست‌های استریل؛ فشار مثبت اما کمتر از حوزه تمیز؛ تحویل به سایر بخش‌ها از پیش‌ورودی تحویل استریل و به اتاق عمل از آسانسور استریل یا راهرو/پنجره اختصاصی.'],f:['حوزه کارکنان','ورودی اصلی بخش، جدا از سایر حوزه‌ها؛ رختکن، استراحت و نظافت؛ کارکنان کثیف مستقیم از در داخلی و کارکنان تمیز/استریل از پیش‌ورودی تمیز وارد می‌شوند.']};
+document.querySelectorAll('.room').forEach(r=>r.onclick=()=>{const v=inf[r.dataset.k];document.getElementById('info').innerHTML='<b>'+v[0]+'</b><br>'+v[1]});
+// gallery
+const pages=[[11,'پلان/تصویر پس از ریز فضاهای حوزه کارکنان'],[12,'پلان/تصویر حوزه کارکنان'],[13,'پلان/تصویر حوزه کارکنان'],[15,'اتاق جمع‌آوری پسماند'],[16,'اتاق جمع‌آوری پسماند'],[17,'تصویر حوزه کثیف'],[19,'پیش‌ورودی حوزه‌ی کثیف'],[20,'پلان نمونه انبار حوزه‌ی کثیف'],[22,'حوزه‌ی تمیز'],[23,'انبار حوزه‌ی تمیز'],[27,'پیش‌ورودی حوزه‌ی استریل'],[30,'پیش‌ورودی تحویل استریل'],[32,'آلترناتیوهای طراحی'],[33,'آلترناتیوهای طراحی'],[36,'تصویر پایانی']];
+const g=document.getElementById('gal2'),fi=document.getElementById('fi');let tgt=null;
+pages.forEach(([n,t])=>{const d=document.createElement('div');d.className='ph rv';d.innerHTML='<b>'+n+'</b><div>صفحه '+n+'</div><div style="font-size:11px">'+t+'</div>';
+d.onclick=()=>{const im=d.querySelector('img');if(im){lbi.src=im.src;lb.style.display='grid'}else{tgt=d;fi.click()}};g.appendChild(d);io.observe(d)});
+fi.onchange=()=>{const f=fi.files[0];if(!f||!tgt)return;const r=new FileReader();r.onload=e=>{const im=document.createElement('img');im.src=e.target.result;tgt.appendChild(im)};r.readAsDataURL(f);fi.value=''};
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');lb.onclick=()=>lb.style.display='none';
+// particles
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
+const cols=['#ff7a59','#38bdf8','#34d399','#a78bfa'];
+for(let i=0;i<70;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,vx:(Math.random()-.5)*.5,vy:-Math.random()*.6-.1,c:cols[i%4]});
+(function a(){cx.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c;cx.globalAlpha=.55;cx.fill()});
+cx.globalAlpha=.12;cx.strokeStyle='#8fb4ff';for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y;if(dx*dx+dy*dy<9000){cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}
+requestAnimationFrame(a)})();
+</script>
+</body>
+</html>

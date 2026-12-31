@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بهداشت محیط بیمارستان | الف-۶</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+@page{size:A4 landscape;margin:9mm}
+:root{
+  --navy:#071a33;--blue:#1263d8;--cyan:#0ea5e9;--teal:#0d9488;--green:#16a34a;
+  --orange:#f59e0b;--red:#dc2626;--purple:#6d28d9;--ink:#111827;--muted:#5b6472;
+  --line:#e5e7eb;--glass:rgba(255,255,255,.85);--shadow:0 28px 80px rgba(7,26,51,.18)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);line-height:1.9;overflow-x:hidden;
+  background:radial-gradient(ellipse at 10% 5%,rgba(14,165,233,.18),transparent 30%),
+    radial-gradient(ellipse at 90% 10%,rgba(13,148,136,.16),transparent 28%),
+    radial-gradient(ellipse at 55% 95%,rgba(109,40,217,.12),transparent 30%),
+    linear-gradient(145deg,#f4f9ff,#edf7f5 55%,#f5f2ff)
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:linear-gradient(rgba(7,26,51,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(7,26,51,.03) 1px,transparent 1px);
+  background-size:36px 36px
+}
+#progress{position:fixed;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--purple));width:0;z-index:9999;transition:width .12s}
+#sidenav{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:7px}
+.ndot{width:9px;height:9px;border-radius:999px;background:rgba(7,26,51,.2);border:0;cursor:pointer;transition:.3s;padding:0}
+.ndot.on{height:26px;background:var(--blue)}
+#toolbar{position:fixed;left:16px;bottom:16px;z-index:900;display:flex;gap:9px;flex-wrap:wrap}
+.tbtn{border:0;border-radius:999px;padding:10px 15px;font-family:inherit;font-weight:900;cursor:pointer;transition:.25s;box-shadow:0 10px 28px rgba(7,26,51,.18)}
+.tbtn.p{background:var(--navy);color:#fff}
+.tbtn.s{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.tbtn:hover{transform:translateY(-2px)}
+.deck{max-width:1320px;margin:0 auto;padding:22px}
+.slide{
+  min-height:calc(100vh - 44px);background:var(--glass);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:var(--shadow);
+  padding:32px;margin:0 0 28px;position:relative;overflow:hidden;page-break-after:always;
+  opacity:0;transform:translateY(32px) scale(.984);
+  transition:opacity .78s cubic-bezier(.2,.9,.2,1),transform .78s cubic-bezier(.2,.9,.2,1)
+}
+.slide.vis{opacity:1;transform:translateY(0) scale(1)}
+.slide::before{content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:linear-gradient(135deg,rgba(18,99,216,.07),rgba(13,148,136,.1));z-index:0}
+.slide::after{content:"";position:absolute;right:-80px;top:-100px;width:220px;height:220px;border-radius:50%;background:rgba(109,40,217,.06);z-index:0}
+.slide>*{position:relative;z-index:1}
+.cover{
+  color:#fff;
+  background:linear-gradient(135deg,rgba(7,26,51,.93),rgba(18,99,216,.58)),
+    url("https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1800&q=80") center/cover;
+  display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto 1fr;align-items:end;gap:26px
+}
+.cover::before{background:none}
+.org{grid-column:1/-1;align-self:start;text-align:center;font-weight:900;font-size:27px;line-height:1.7;color:#fff;letter-spacing:-.3px;padding:6px 0 18px;border-bottom:2px solid rgba(255,255,255,.28);text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.org span{display:block}
+.org .l2{font-size:23px;color:rgba(255,255,255,.95)}
+h1{margin:0 0 16px;font-size:46px;line-height:1.32;letter-spacing:-1px;font-weight:900}
+h2{margin:0 0 10px;color:var(--navy);font-size:30px;line-height:1.45;font-weight:900}
+h3{color:var(--blue);font-size:19px;margin:16px 0 7px}
+p{margin:0 0 10px}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:inherit;border-radius:999px;padding:8px 13px;font-weight:900;margin-bottom:12px}
+.badge.dk{background:#eef6ff;color:var(--blue);border-color:#d6ebff}
+.snum{display:inline-flex;background:var(--navy);color:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:900;margin-left:7px}
+.scr{display:inline-flex;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900;margin-right:5px}
+.g2{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:rgba(255,255,255,.92);border:1px solid rgba(229,231,235,.95);border-radius:22px;padding:17px;box-shadow:0 10px 26px rgba(7,26,51,.055);transition:.35s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(7,26,51,.10)}
+.card.b{background:linear-gradient(170deg,#f0f8ff,#fff)}
+.card.g{background:linear-gradient(170deg,#eefaf4,#fff)}
+.card.o{background:linear-gradient(170deg,#fff7e6,#fff)}
+.card.r{background:linear-gradient(170deg,#fff1f1,#fff)}
+.card.pu{background:linear-gradient(170deg,#f5f3ff,#fff)}
+.ct{display:flex;align-items:center;gap:9px;font-weight:900;color:var(--navy);font-size:16.5px;margin-bottom:7px}
+.ico{width:36px;height:36px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:#eaf3ff;color:var(--blue);flex:0 0 auto;font-weight:900;font-size:14px}
+.ph{min-height:300px;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 14px 38px rgba(7,26,51,.15);background:#dbeafe}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .95s cubic-bezier(.2,.9,.2,1),filter .95s}
+.ph:hover img{transform:scale(1.055);filter:saturate(1.1) contrast(1.03)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .95s cubic-bezier(.2,.9,.2,1)}
+.ph:hover svg{transform:scale(1.035)}
+.phcap{position:absolute;right:14px;left:14px;bottom:14px;background:rgba(7,26,51,.82);color:#fff;border-radius:14px;padding:11px 13px;font-size:13.5px}
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:17px;overflow:hidden;font-size:13px;margin-top:11px;border:1px solid var(--line);background:#fff}
+th{background:var(--navy);color:#fff;text-align:right;padding:9px 10px;font-weight:900;vertical-align:top}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f9fbff}
+.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;color:#fff;font-size:11.5px;font-weight:900;white-space:nowrap}
+.tag.g{background:var(--green)}.tag.r{background:var(--red)}.tag.b{background:var(--blue)}.tag.o{background:var(--orange)}.tag.bk{background:#111827}.tag.pu{background:var(--purple)}.tag.t{background:var(--teal)}
+.note{border-right:5px solid var(--orange);background:#fff7e6;border-radius:16px;padding:13px 16px;margin-top:12px}
+.danger{border-right:5px solid var(--red);background:#fff1f1;border-radius:16px;padding:13px 16px;margin-top:12px}
+.success{border-right:5px solid var(--green);background:#eefaf3;border-radius:16px;padding:13px 16px;margin-top:12px}
+.info{border-right:5px solid var(--blue);background:#eff6ff;border-radius:16px;padding:13px 16px;margin-top:12px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
+.stp{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;min-height:118px;position:relative;overflow:hidden}
+.stp::before{content:attr(data-n);position:absolute;top:-14px;left:7px;font-size:54px;color:rgba(18,99,216,.08);font-weight:900}
+.stp b{display:block;color:var(--blue);font-size:15px;margin-bottom:3px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.tbnt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:900;cursor:pointer;color:var(--navy);transition:.25s}
+.tbnt:hover{transform:translateY(-1px)}
+.tbnt.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tpane{display:none}
+.tpane.on{display:block;animation:fadeup .3s ease}
+.acco{display:grid;gap:8px;margin-top:10px}
+.ac{border:1px solid var(--line);border-radius:17px;background:#fff;overflow:hidden}
+.ac button{width:100%;border:0;background:#fff;text-align:right;font-family:inherit;padding:12px 15px;font-weight:900;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.ac .bd{display:none;padding:0 15px 15px;color:var(--muted);font-size:14px}
+.ac.op .bd{display:block;animation:fadeup .25s ease}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:12px}
+.met{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.met b{display:block;color:var(--navy);font-size:25px;line-height:1.25}
+.met span{color:var(--muted);font-size:12px}
+.cvp{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:26px;padding:20px;backdrop-filter:blur(10px)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:20px}
+.mbox{border-radius:17px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:13px}
+.mbox b{display:block;font-size:22px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;color:var(--muted);font-size:12px;font-weight:900}
+.slide-sub{color:var(--muted);font-size:15.5px;max-width:1060px;margin-bottom:14px}
+ul,ol{margin:7px 0 0;padding-right:21px}
+li{margin:4px 0}
+.footer{color:var(--muted);font-size:12.5px;margin-top:14px}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.slide.vis .anim-child{animation:fadeup .6s ease both}
+.pulse{animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}50%{box-shadow:0 0 0 7px rgba(220,38,38,0)}}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:13px}
+.tl::before{content:"";position:absolute;top:30px;right:7%;left:7%;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:0}
+.tli{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.tli b{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:999px;background:var(--blue);color:#fff;margin-bottom:7px;font-size:14px}
+@media print{
+  body{background:#fff;font-size:11px}
+  .deck{max-width:none;padding:0}
+  .slide{min-height:auto;height:188mm;margin:0;border-radius:0;box-shadow:none;border:0;opacity:1!important;transform:none!important;page-break-after:always;break-after:page;backdrop-filter:none}
+  #toolbar,#progress,#sidenav{display:none}
+  .ph{min-height:200px}
+  h1{font-size:33px}h2{font-size:23px}
+  .org{font-size:20px;padding-bottom:10px}.org .l2{font-size:17px}
+  table{font-size:9.2px}
+  .tpane{display:block!important}.tbnt,.tabs{display:none}
+  .card:hover{transform:none;box-shadow:none}
+  .tl::before{display:none}
+  .anim-child{animation:none!important}
+}
+@media(max-width:980px){
+  .slide{padding:20px;border-radius:24px}
+  .cover,.g2,.g3,.g4,.flow,.mets,.tl,.mini{grid-template-columns:1fr}
+  .cover{grid-template-rows:auto}
+  h1{font-size:32px}h2{font-size:24px}
+  .org{font-size:20px}.org .l2{font-size:17px}
+  .ph{min-height:240px}
+  #sidenav{display:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="sidenav"></div>
+<div id="toolbar">
+  <button class="tbtn p" onclick="window.print()">چاپ / PDF</button>
+  <button class="tbtn s" onclick="gotoSlide(0)">ابتدا</button>
+  <button class="tbtn s" onclick="nextSlide()">بعدی ▼</button>
+  <button class="tbtn s" onclick="prevSlide()">قبلی ▲</button>
+</div>
+
+<main class="deck">
+
+<!-- ===== COVER ===== -->
+<section class="slide cover vis">
+  <div class="org">
+    <span>معاونت درمان دانشگاه علوم پزشکی کردستان</span>
+    <span class="l2">اداره نظارت و اعتباربخشی امور درمان</span>
+  </div>
+  <div>
+    <span class="badge">راهنمای جامع استانداردهای اعتباربخشی ملی | ویرایش ششم</span>
+    <h1>بهداشت محیط بیمارستان<br>محور الف-۶</h1>
+    <p style="font-size:19px;max-width:820px;color:rgba(255,255,255,.92)">ارائه آموزشی تعاملی و PDF-ready بر اساس متن مرجع؛ شامل شماره سنجه‌ها، الزامات اجرایی، اعداد کلیدی و چک‌لیست ممیزی داخلی برای کارکنان، سرپرستاران و مدیران بیمارستان.</p>
+    <div class="mini">
+      <div class="mbox"><b>الف-۶</b>بهداشت محیط</div>
+      <div class="mbox"><b>۹ سنجه</b>الف-۶-۱ تا الف-۶-۶</div>
+      <div class="mbox"><b>PDF</b>قابل چاپ A4</div>
+    </div>
+  </div>
+  <div class="cvp">
+    <h3 style="color:#fff;margin-top:0">زیرمحورهای اصلی</h3>
+    <div class="chips" style="margin-top:5px">
+      <span class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">الف-۶-۱ مدیریت اصول بهداشت محیط</span>
+      <span class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">الف-۶-۲ تغذیه و آشپزخانه</span>
+      <span class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">الف-۶-۳ آب و فاضلاب</span>
+      <span class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">الف-۶-۴ پسماند</span>
+      <span class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">الف-۶-۵ رختشویخانه</span>
+      <span class="chip" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.25)">الف-۶-۶ پرتوها</span>
+    </div>
+    <p style="color:rgba(255,255,255,.75);font-size:14px;margin-top:14px">منبع: راهنمای جامع استانداردهای اعتباربخشی ملی بیمارستان‌های ایران — ویرایش ششم | صفحات ۸۹ تا ۹۷</p>
+  </div>
+</section>
+
+<!-- ===== SLIDE 1 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۱</span>
+  <h2>نقشه کامل محور الف-۶ بهداشت محیط</h2>
+  <p class="slide-sub">ساختار این ارائه دقیقاً با شماره‌گذاری سنجه‌ها در مرجع تنظیم شده است.</p>
+  <div class="g3 anim-child">
+    <div class="card b">
+      <div class="ct"><span class="ico">۶-۱</span>مدیریت اصول</div>
+      <ul>
+        <li><b>الف-۶-۱-۱</b> پاکسازی و گندزدایی محیط</li>
+        <li><b>الف-۶-۱-۲</b> ساختار فیزیکی</li>
+        <li><b>الف-۶-۱-۳</b> صلاحیت بهداشتی کارکنان</li>
+        <li><b>الف-۶-۱-۴</b> سرویس بهداشتی و حمام</li>
+        <li><b>الف-۶-۱-۵</b> کنترل حشرات و جانوران موذی</li>
+      </ul>
+    </div>
+    <div class="card g">
+      <div class="ct"><span class="ico">۶-۲</span>تغذیه</div>
+      <ul>
+        <li><b>الف-۶-۲-۱</b> تهیه، نگهداری و انبارش مواد اولیه</li>
+        <li><b>الف-۶-۲-۲</b> آماده‌سازی، طبخ، سرو و ابزار</li>
+      </ul>
+      <div class="ct" style="margin-top:14px"><span class="ico">۶-۳</span>آب و فاضلاب</div>
+      <ul>
+        <li><b>الف-۶-۳-۱</b> کیفیت آب مصرفی و ذخیره</li>
+        <li><b>الف-۶-۳-۲</b> مدیریت فاضلاب و پساب</li>
+      </ul>
+    </div>
+    <div class="card o">
+      <div class="ct"><span class="ico">۶-۴</span>پسماند</div>
+      <ul>
+        <li><b>الف-۶-۴-۱</b> پسماند پزشکی ویژه</li>
+        <li><b>الف-۶-۴-۲</b> پسماند عادی</li>
+        <li><b>الف-۶-۴-۳</b> پسماند عفونی و تیز و برنده</li>
+        <li><b>الف-۶-۴-۴</b> پسماند شیمیایی و دارویی</li>
+        <li><b>الف-۶-۴-۵</b> پسماند رادیواکتیو</li>
+        <li><b>الف-۶-۴-۶</b> نگهداری موقت</li>
+        <li><b>الف-۶-۴-۷</b> اعضا و اندام</li>
+        <li><b>الف-۶-۴-۸</b> بی‌خطرسازی</li>
+      </ul>
+    </div>
+  </div>
+  <div class="g2 anim-child" style="margin-top:14px">
+    <div class="card pu">
+      <div class="ct"><span class="ico">۶-۵</span>رختشویخانه</div>
+      <ul>
+        <li><b>الف-۶-۵-۱</b> البسه کثیف و عفونی</li>
+        <li><b>الف-۶-۵-۲</b> البسه تمیز</li>
+        <li><b>الف-۶-۵-۳</b> تجهیزات و فرایند شست‌وشو</li>
+        <li><b>الف-۶-۵-۴</b> تأمین شبانه‌روزی البسه</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <div class="ct"><span class="ico">۶-۶</span>پرتوها</div>
+      <ul>
+        <li><b>الف-۶-۶-۱</b> تجهیزات مولد پرتو یونساز</li>
+        <li><b>الف-۶-۶-۲</b> منابع غیریونساز (UV، MRI، RF، IR، لیزر)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 2 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۲</span>
+  <h2><span class="snum">الف-۶-۱-۱</span>پاکسازی و گندزدایی محیط <span class="scr">امتیاز ۲</span></h2>
+  <p class="slide-sub">پاکسازی و گندزدایی محیط به منظور رفع آلودگی و پیشگیری از انتقال آن در بیمارستان انجام می‌شود.</p>
+  <div class="g2">
+    <div>
+      <div class="flow">
+        <div class="stp" data-n="1"><b>تدوین راهنما</b>کتابچه یا فایل الکترونیک شامل روش‌های فیزیکی، شیمیایی و نحوه استفاده از مواد گندزدا مطابق دستورالعمل وزارت بهداشت.</div>
+        <div class="stp" data-n="2"><b>تطبیق عملکرد</b>عملکرد کارکنان مرتبط بر اساس راهنمای تدوین‌شده تطبیق داده شود.</div>
+        <div class="stp" data-n="3"><b>نظارت همه شیفت‌ها</b>طبق برنامه زمان‌بندی مدون در تمام شیفت‌ها و شناسایی موارد عدم انطباق.</div>
+        <div class="stp" data-n="4"><b>اقدام اصلاحی</b>طرح‌ریزی، اجرا و ارزیابی اثربخشی اقدامات اصلاحی و برنامه‌های بهبود.</div>
+        <div class="stp" data-n="5"><b>آموزش</b>اولویت آموزش چهره‌به‌چهره؛ کتابچه راهنما در اختیار کارکنان خدمات.</div>
+      </div>
+      <table>
+        <thead><tr><th>الزام کلیدی</th><th>جزئیات مرجع</th></tr></thead>
+        <tbody>
+          <tr><td>محیط‌های حساس</td><td>اتاق عمل، ایزوله عفونی، بیماران با نقص ایمنی و پیوند، ICU بزرگسالان و نوزادان، آزمایشگاه، آمبولانس، سردخانه متوفیان، بخش‌های بستری، تحت‌نظر و واحدهای پشتیبانی.</td></tr>
+          <tr><td>تهیه‌کننده راهنما</td><td>کمیته بهداشت محیط با همکاری کمیته پیشگیری و کنترل عفونت و صاحبان فرایند شامل سرپرستاران، کارشناس بهداشت محیط و کارشناس کنترل عفونت.</td></tr>
+          <tr><td>مواد گندزدا</td><td>مجاز و دارای مجوز از سازمان غذا و دارو؛ از ذکر صرف نام تجاری پرهیز شود؛ برچسب‌گذاری محلول‌های مصرفی طبق دستورالعمل طبقه‌بندی و برچسب‌گذاری مواد شیمیایی.</td></tr>
+          <tr><td>لوازم اتاق بیمار</td><td>ملحفه، روبالشی و روتختی حداقل روزی یک‌بار تعویض شود. توصیه به استفاده از ماشین‌آلات مکانیزه نظافت متناسب با نوع و وسعت فضا.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ph">
+      <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1600&q=80" alt="نظافت بیمارستان">
+      <div class="phcap">نظافت اتاق بیمار باید کف، پنجره‌ها، در، دیوار، سقف و پرده‌ها را شامل شود تا محیط همواره سالم، تمیز و عاری از آلودگی باشد.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 3 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۳</span>
+  <h2><span class="snum">الف-۶-۱-۲</span>ساختار فیزیکی بیمارستان <span class="scr">امتیاز ۱.۵</span></h2>
+  <p class="slide-sub">ساختار فیزیکی بخش‌ها باید مطابق استاندارد برنامه‌ریزی و طراحی بیمارستان ایمن، ضوابط بهداشتی ابلاغی و دستورالعمل‌های مرتبط باشد.</p>
+  <div class="tabs">
+    <button class="tbnt on" onclick="tab(event,'gen')">الزامات عمومی</button>
+    <button class="tbnt" onclick="tab(event,'ort')">اتاق عمل</button>
+    <button class="tbnt" onclick="tab(event,'csd')">CSSD</button>
+    <button class="tbnt" onclick="tab(event,'rwx')">رختشویخانه</button>
+    <button class="tbnt" onclick="tab(event,'wst')">محل پسماند</button>
+  </div>
+  <div id="gen" class="tpane on">
+    <table>
+      <thead><tr><th>جزء</th><th>الزام اصلی</th><th>نکته ارزیابی</th></tr></thead>
+      <tbody>
+        <tr><td>کف</td><td>مصالح مجاز، سالم، بادوام، غیرلغزنده، غیرقابل نفوذ به آب، فاقد ترک، مقاوم در برابر آتش، رطوبت، شوینده، شیمیایی و گندزدا.</td><td>در فضاهای خاص، الزامات کنترل عفونت و ویژگی آنتی‌باکتریال الزامی است.</td></tr>
+        <tr><td>دیوار</td><td>سالم، فاقد شکستگی، ترک و خلل. در فضاهای درمانی، تشخیصی، پشتیبانی ویژه، تمیز، استریل، اتاق کار کثیف و سرویس‌ها حداقل تا ارتفاع ۱.۸ متر پوشش مقاوم، صیقلی و قابل شست‌وشو.</td><td>استفاده از دیوارپوش‌های شکننده یا دارای برآمدگی از سطح دیوار مجاز نیست.</td></tr>
+        <tr><td>سقف</td><td>سالم، بدون درز و شکاف، قابل نظافت و مقاوم.</td><td>سقف کاذب در اتاق عمل، مراقبت ویژه و اتاق ایزوله مجاز نیست.</td></tr>
+        <tr><td>درها</td><td>سالم، مقاوم در برابر رطوبت و شوینده، ابعاد و ارتفاع مناسب.</td><td>درب سرویس بهداشتی اتاق بیماران باید به سمت خارج باز شود.</td></tr>
+        <tr><td>پنجره‌ها</td><td>سالم، مقاوم، توری سالم و قابل شست‌وشو.</td><td>پنجره‌های مشرف به خیابان و محیط پر سر و صدا دوجداره باشند. در فضاهای خاص، الزامات کنترل عفونت رعایت شود.</td></tr>
+        <tr><td>جانمایی و گردش کار</td><td>جلوگیری از تداخل مسیرهای تمیز و کثیف ابزار، لاندری، غذا، بیماران، همراهان و کارکنان.</td><td>تداخل مسیرها می‌تواند موجب عفونت بیمارستانی، مسمومیت غذایی، حوادث شغلی، پرتوگیری غیرمجاز، نارضایتی و اتلاف منابع شود.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="ort" class="tpane">
+    <div class="g2">
+      <div>
+        <div class="card b"><div class="ct">الزامات اختصاصی اتاق عمل علاوه بر الزامات عمومی</div>
+          <ol style="font-size:14px">
+            <li>کف بدون درز و شکاف، غیرقابل نفوذ به آب، قابل شست‌وشو از جنسی که ذرات از آن جدا نشده و در فضا منتشر نگردد. محل اتصال کف و دیوار بدون زاویه باشد.</li>
+            <li>دیوارها تا سقف از جنس مقاوم، روشن، سالم، بدون درز، شکاف و ترک‌خوردگی و مقاوم به شوینده و گندزدا.</li>
+            <li>سقف سالم، روشن، قابل شست‌وشو، فاقد درز، شکاف و ترک.</li>
+            <li>ورودی بخش اتاق عمل (خط قرمز) با حفاظی به ارتفاع حداقل ۲۰ سانتی‌متر از فضاهای مجاور جدا شود.</li>
+            <li>توالت و دستشویی کافی در مجموعه اتاق‌های عمل پیش از خط قرمز (به استثنای اتاق آماده‌سازی بیمار).</li>
+            <li>برای همه کارکنان اتاق عمل کمد لباس اختصاصی در نظر گرفته شود.</li>
+            <li>دمای محیط ۲۰ تا ۲۴ درجه سانتی‌گراد و رطوبت نسبی ۵۰ تا ۶۰ درصد.</li>
+            <li>رختکن پزشکان، پرستاران و تکنسین‌ها دارای کمد انفرادی و دوش.</li>
+            <li>اتاق نگهداری وسایل استریل دریافتی از CSSD با قفسه‌های مناسب.</li>
+            <li>اتاق استراحت کارکنان در محدوده رختکن‌های مجموعه اتاق عمل.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=1600&q=80" alt="اتاق عمل"><div class="phcap">اتاق عمل نیازمند کنترل دقیق ساختار، دما، رطوبت، مسیر و نگهداری وسایل استریل است.</div></div>
+    </div>
+  </div>
+  <div id="csd" class="tpane">
+    <div class="g2">
+      <div class="card g"><div class="ct">الزامات اختصاصی CSSD علاوه بر الزامات عمومی</div>
+        <ol style="font-size:14px">
+          <li>ترجیحاً در مجاورت اتاق عمل جانمایی شود.</li>
+          <li>انبار اقلام استریل‌نشده و استریل کاملاً مجزا و دارای علائم و برچسب مشخص باشند.</li>
+          <li>بخش‌های تمیز و کثیف کاملاً از هم جدا بوده و تردد میان آن‌ها کنترل شود.</li>
+          <li>عرض و ابعاد درب ورودی برای عبور ترالی و برانکارد به سهولت انجام شود (حدود ۲.۲۰ متر).</li>
+          <li>خط قرمز و محدوده استریل به صورت واضح مشخص شده و هشدارهای لازم نصب گردد.</li>
+          <li>در ورودی، فضای رختکن برای تعویض کفش و پوشیدن گان با ظرفیت متناسب.</li>
+          <li>ورود و خروج کارکنان از مسیر مشخص انجام شده و تردد افراد متفرقه کنترل گردد. تحویل وسایل از طریق پنجره یا محل اختصاصی.</li>
+          <li>محل نگهداری وسایل استریل از فضای اصلی CSSD جدا بوده و پس از محل تحویل وسایل استریل قرار گیرد.</li>
+          <li>سیستم تهویه مناسب برقرار بوده و دمای محیط در محدوده ۲۷ تا ۳۷ درجه سانتی‌گراد حفظ شود.</li>
+          <li>در صورت استفاده از اتوکلاوهای گازی نظیر اتیلن اکساید، سیستم تهویه مستقل پیش‌بینی شود.</li>
+        </ol>
+      </div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1600&q=80" alt="CSSD استریلیزاسیون"><div class="phcap">CSSD باید تفکیک کامل تمیز و کثیف، کنترل تردد و تهویه مناسب داشته باشد.</div></div>
+    </div>
+  </div>
+  <div id="rwx" class="tpane">
+    <div class="card o"><div class="ct">الزامات اختصاصی رختشویخانه علاوه بر الزامات عمومی</div>
+      <ol style="font-size:14px">
+        <li>مساحت رختشویخانه متناسب با حجم فعالیت بیمارستان و حداقل ۰.۵ (نیم) مترمربع به ازای هر تخت.</li>
+        <li>در بیمارستان‌های کوچک، حداقل فضای رختشویخانه ۳۸ مترمربع.</li>
+        <li>جانمایی رختشویخانه نباید موجب مزاحمت برای بیماران و مراجعین شود.</li>
+        <li>کف بخش کثیف دارای تعداد کافی کف‌شوی مجهز به شترگلو و توری ریز بوده و شیب‌بندی به سمت کف‌شوی انجام شده باشد.</li>
+        <li>گردش لاندری تمیز، کثیف و عفونی از یکدیگر تفکیک شده باشد.</li>
+      </ol>
+    </div>
+  </div>
+  <div id="wst" class="tpane">
+    <div class="card r"><div class="ct">الزامات اختصاصی محل نگهداری موقت و بی‌خطرسازی پسماند</div>
+      <ol style="font-size:14px">
+        <li>محل نگهداری موقت پسماندها دارای سرویس بهداشتی، دستشویی، حمام و محل استراحت اختصاصی برای کاربر دستگاه بی‌خطرساز باشد.</li>
+        <li>زمان نگهداری پسماندها مطابق ضوابط مدیریت پسماندهای پزشکی:<br>
+          — در شرایط آب‌وهوای معتدل: ۷۲ ساعت در فصل سرد و ۴۸ ساعت در فصل گرم<br>
+          — در شرایط آب‌وهوایی گرم: ۴۸ ساعت در فصل سرد و ۲۴ ساعت در فصل گرم</li>
+        <li>در صورت عدم امکان رعایت زمان‌های فوق، محل نگهداری به سیستم سرمایشی مناسب مجهز شود.</li>
+        <li>پسماندها در ظروف و بین‌های استاندارد، با رعایت کد رنگی و بدون انباشتگی نگهداری شوند.</li>
+        <li>رفع آلودگی و گندزدایی تجهیزات، تسهیلات و ظروف نگهداری پسماند مطابق ضوابط ابلاغی انجام شود.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۴</span>
+  <h2>سنجه‌های الف-۶-۱-۳ تا الف-۶-۱-۵</h2>
+  <div class="g3">
+    <div class="card b">
+      <div class="ct"><span class="snum" style="font-size:11px">الف-۶-۱-۳</span>صلاحیت بهداشتی کارکنان <span class="scr">امتیاز ۱</span></div>
+      <ul>
+        <li>دریافت کارت معاینه پزشکی معتبر از نظر زمان و مرجع صادرکننده برای کارکنان مشمول.</li>
+        <li>وجود گواهینامه معتبر پایان دوره آموزشی بهداشت اصناف برای کارکنان مشمول.</li>
+        <li>وجود گواهینامه دوره ویژه پسماند برای کارکنان خدمات مرتبط با پسماند.</li>
+        <li>عدم به‌کارگیری کارکنان پسماند در مراحل تهیه، توزیع، طبخ، سرو و فروش مواد غذایی و برعکس.</li>
+      </ul>
+      <div class="note" style="font-size:13px"><b>مرجع:</b> تصویر کارت معاینه پزشکی و گواهینامه دوره آموزشی بهداشت اصناف در واحدهای خدمات، تهیه، توزیع، فروش غذا و مدیریت پسماند نصب شده باشد.</div>
+    </div>
+    <div class="card g">
+      <div class="ct"><span class="snum" style="font-size:11px">الف-۶-۱-۴</span>سرویس بهداشتی و حمام <span class="scr">امتیاز ۱</span></div>
+      <ul>
+        <li>اتاق خصوصی: یک سرویس در هر اتاق.</li>
+        <li>بخش با اتاق عمومی: یک سرویس به ازای هر ۸ بیمار.</li>
+        <li>کارکنان: به ازای هر ۳۰ نفر، یک سرویس مردانه و یک سرویس زنانه به صورت مجزا.</li>
+        <li>حداقل ابعاد ۲×۲ متر برای استفاده با ویلچر.</li>
+        <li>فضای خالی بدون مانع هایدرایشکل به قطر ۱۵۰ سانتی‌متر برای چرخش ۱۸۰ درجه.</li>
+        <li>عدم وجود اختلاف ارتفاع در کف سرویس بهداشتی حتی در قسمت ورودی.</li>
+        <li>زنگ احضار یا فراخوان پرستار در داخل سرویس بهداشتی.</li>
+        <li>امکانات بهداشتی حداقل شامل صابون مایع، تجهیزات تشک خشک‌کن دست یا دستمال کاغذی ترجیحاً رولی و سطل دربدار پدالی.</li>
+        <li>نصب توالت‌فرنگی برای بیماران، مراجعین کم‌توان و ناتوان (کاسه توالت‌فرنگی به ارتفاع ۴۵ سانتی‌متر از کف).</li>
+        <li>وجود سرویس بهداشتی در لابی بیمارستان و محوطه فضای سبز.</li>
+      </ul>
+    </div>
+    <div class="card o">
+      <div class="ct"><span class="snum" style="font-size:11px">الف-۶-۱-۵</span>کنترل حشرات و جانوران موذی <span class="scr">امتیاز ۱.۵</span></div>
+      <ul>
+        <li>وجود برنامه مدون برای کنترل حشرات و جانوران موذی با استفاده از روش‌های تلفیقی.</li>
+        <li>آگاهی کارکنان مربوطه از برنامه تدوین‌شده و عمل بر اساس آن.</li>
+        <li>پایش و کنترل اثربخشی برنامه تدوین‌شده و در صورت لزوم اقدامات اصلاحی.</li>
+      </ul>
+      <div class="note" style="font-size:13px"><b>روش‌های تلفیقی:</b> بهسازی محیط، کنترل فیزیکی، ایجاد موانع در راه‌های ورود، استفاده از مصالح مناسب، ترمیم شکاف دیوار، کف و سقف. در سم‌پاشی: فرمولاسیون، نوع ماده مؤثره، غلظت مورد نیاز مصرف، نحوه کاربرد و پادزهر باید مشخص باشد.</div>
+      <div class="success" style="font-size:13px"><b>اولویت‌های پایش:</b> آشپزخانه، رختشویخانه، CSSD، اتاق عمل، انبارها، اتاق بیماران و سرویس‌های بهداشتی.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 5 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۵</span>
+  <h2>سامانه‌های تهویه بیمارستان</h2>
+  <p class="slide-sub">سامانه‌های تهویه باید متناسب با نوع کاربری فضا طراحی، اجرا، پایش، نگهداری و در صورت نیاز اصلاح شوند.</p>
+  <div class="g2">
+    <div>
+      <table>
+        <thead><tr><th>فضا / بخش</th><th>فشار هوا</th><th>تعویض هوا در ساعت</th><th>نکته کنترلی</th></tr></thead>
+        <tbody>
+          <tr><td>اتاق ایزوله تنفسی</td><td><span class="tag r pulse">منفی</span></td><td>حداقل ۱۲</td><td>پایش مستمر فشار؛ نصب نشانگر فشار در ورودی.</td></tr>
+          <tr><td>اتاق ایزوله حفاظتی</td><td><span class="tag g">مثبت</span></td><td>حداقل ۱۲</td><td>هشدار خودکار در تغییر فشار.</td></tr>
+          <tr><td>اتاق عمل</td><td><span class="tag g">مثبت</span></td><td>۱۵ تا ۲۰</td><td>هوای ورودی از سقف بالای تخت عمل با فیلتر HEPA.</td></tr>
+          <tr><td>تریاژ</td><td><span class="tag r">منفی</span></td><td>حداقل ۱۲</td><td>کاهش انتقال آلودگی تنفسی.</td></tr>
+          <tr><td>انتظار اورژانس</td><td>متناسب</td><td>حداقل ۱۲</td><td>مناسب فضاهای پرتردد.</td></tr>
+          <tr><td>داروخانه</td><td><span class="tag g">مثبت</span></td><td>حداقل ۴</td><td>حفاظت از دارو و کاهش آلودگی.</td></tr>
+          <tr><td>آزمایشگاه</td><td><span class="tag r">منفی</span></td><td>بر اساس کاربری</td><td>فضای انتظار آزمایشگاه فشار مثبت داشته باشد.</td></tr>
+          <tr><td>CSSD</td><td>استریل مثبت</td><td>حداقل ۱۰</td><td>جریان هوا از استریل به تمیز و سپس کثیف.</td></tr>
+          <tr><td>اتاق بستری</td><td>متناسب</td><td>حداقل ۴</td><td>هواکش دائمی برای اتاق کار کثیف، پسماند و البسه کثیف.</td></tr>
+          <tr><td>سرویس و حمام</td><td><span class="tag r">منفی</span></td><td>حداقل ۱۰</td><td>هواکش دائمی ضروری است.</td></tr>
+        </tbody>
+      </table>
+      <div class="note">در صورت استفاده از اتوکلاوهای گازی نظیر اتیلن اکساید در CSSD، سیستم تهویه مستقل پیش‌بینی شود. استفاده از هوای برگشتی در اتاق عمل و بخش‌های پرخطر توصیه نمی‌شود.</div>
+    </div>
+    <div class="ph">
+      <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80" alt="بخش بستری بیمارستان">
+      <div class="phcap">تهویه، فشار، تعویض هوا و فیلترها از اجزای کلیدی کنترل عفونت محیطی هستند؛ پایش و مستندسازی آن‌ها شاهد اعتباربخشی است.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۶</span>
+  <h2><span class="snum">الف-۶-۲-۱ و الف-۶-۲-۲</span>بهداشت مواد غذایی و آشپزخانه</h2>
+  <p class="slide-sub">مراحل تهیه، آماده‌سازی، طبخ، توزیع و سرو غذا باید با رعایت اصول بهداشتی انجام شود و زنجیره سرد و گرم حفظ گردد.</p>
+  <div class="g2">
+    <div>
+      <div class="flow">
+        <div class="stp" data-n="1"><b>تهیه</b>مواد غذایی مجاز از مراکز معتبر؛ حمل با وسیله نقلیه دارای مجوز.</div>
+        <div class="stp" data-n="2"><b>انبار و سردخانه</b>ثبت دمای یخچال، فریزر و سردخانه حداقل دو نوبت صبح و عصر؛ نگهداری بالاتر از سطح زمین روی پالت.</div>
+        <div class="stp" data-n="3"><b>آماده‌سازی</b>سالم‌سازی سبزی و میوه: شست‌وشو، انگل‌زدایی، گندزدایی با ماده مجاز، شست‌وشوی نهایی با آب سالم.</div>
+        <div class="stp" data-n="4"><b>طبخ</b>فضای طبخ جدا از آماده‌سازی؛ مسیر یک‌طرفه تمیز به کثیف.</div>
+        <div class="stp" data-n="5"><b>توزیع و سرو</b>حفظ زنجیره گرم؛ مواد فسادپذیر حداکثر ۲ ساعت در محدوده ۵ تا ۶۰ درجه باقی بمانند.</div>
+      </div>
+      <table>
+        <thead><tr><th>الزام</th><th>جزئیات</th></tr></thead>
+        <tbody>
+          <tr><td>نگهداری ایمن</td><td>مواد پخته و خام، شسته و نشسته جداگانه؛ محصولات بسته‌بندی دارای مشخصات، تاریخ تولید، انقضا و شماره مجوز.</td></tr>
+          <tr><td>کنترل تردد</td><td>ورود افراد متفرقه به آشپزخانه، انبار و سردخانه محدود و کنترل شود.</td></tr>
+          <tr><td>جداسازی کارکنان</td><td>در تمامی مراحل تهیه و توزیع مواد غذایی، کارکنان خدمات مرتبط با پسماند به‌کارگیری نشوند و برعکس.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ph">
+      <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1600&q=80" alt="آشپزخانه صنعتی">
+      <div class="phcap">در آشپزخانه بیمارستان توالی فضاها باید مسیر یک‌طرفه از تمیز به کثیف را تضمین کند.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 7 : آب و فاضلاب ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۷</span>
+  <h2><span class="snum">الف-۶-۳-۱ و الف-۶-۳-۲</span>مدیریت آب و فاضلاب بیمارستان</h2>
+  <div class="g2">
+    <div>
+      <h3>الف-۶-۳-۱ | کیفیت آب مصرفی و ذخیره</h3>
+      <table>
+        <thead><tr><th>نوع کنترل</th><th>تناوب / الزام</th><th>شاهد قابل ارائه</th></tr></thead>
+        <tbody>
+          <tr><td>فیزیکی</td><td>کنترل کدورت، رنگ، طعم، بو، pH و دما.</td><td>چک‌لیست پایش و ثبت روزانه.</td></tr>
+          <tr><td>کلرسنجی</td><td>حداقل در سه نقطه به صورت روزانه و متناوب؛ کلرسنجی آب مخزن ذخیره.</td><td>دفتر یا فرم ثبت کلر آزاد باقی‌مانده.</td></tr>
+          <tr><td>شیمیایی</td><td>در صورت استفاده از شبکه آب آشامیدنی: سالی یک‌بار؛ در غیر این صورت طبق تواتر نمونه‌برداری.</td><td>نتایج آزمایش معتبر.</td></tr>
+          <tr><td>میکروبی</td><td>حداقل هر ماه یک‌بار؛ برای جمعیت کمتر از ۵۰۰۰ نفر حداقل ۱۲ نمونه در سال.</td><td>سوابق آزمایش همه ماه‌های سال.</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:16px">الف-۶-۳-۲ | مدیریت فاضلاب</h3>
+      <ul>
+        <li>وجود تصفیه‌خانه فعال متناسب با تعداد تخت یا اتصال معتبر به شبکه جمع‌آوری فاضلاب شهری.</li>
+        <li>آگاهی کارکنان از ممنوعیت تخلیه مواد شیمیایی خطرناک، داروهای خطرناک و مواد رادیواکتیو در فاضلاب.</li>
+        <li>تطابق نتایج آزمایش پساب خروجی با استانداردهای سازمان حفاظت محیط زیست.</li>
+        <li>سیستم جمع‌آوری، تصفیه و دفع نباید بدبو، بدمنظره یا عامل جذب حشرات و جانوران موذی باشد.</li>
+        <li>در صورت استفاده از پساب برای آبیاری: مستندات BOD، TSS، کدورت، کلیفرم مقاوم به دما و انگل‌های روده‌ای موجود باشد.</li>
+      </ul>
+    </div>
+    <div class="ph">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="مخزن آب بیمارستان، لوله‌کشی و تصفیه‌خانه فاضلاب">
+        <defs>
+          <linearGradient id="wSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#f1f9ff"/></linearGradient>
+          <linearGradient id="wWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#1263d8"/></linearGradient>
+          <linearGradient id="wDirty" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8935f"/><stop offset="1" stop-color="#6b5a34"/></linearGradient>
+          <clipPath id="tankClip"><rect x="0" y="0" width="150" height="100" rx="8"/></clipPath>
+        </defs>
+        <rect width="800" height="600" fill="url(#wSky)"/>
+        <circle cx="690" cy="90" r="42" fill="#fde68a" opacity=".85"/>
+        <ellipse cx="170" cy="110" rx="70" ry="22" fill="#fff" opacity=".9"/><ellipse cx="220" cy="98" rx="50" ry="20" fill="#fff" opacity=".9"/>
+        <rect y="470" width="800" height="130" fill="#b8c7d9"/>
+        <rect y="470" width="800" height="10" fill="#94a3b8"/>
+        <rect x="40" y="210" width="210" height="260" rx="6" fill="#fff" stroke="#9fb4cc" stroke-width="3"/>
+        <rect x="100" y="170" width="90" height="46" rx="4" fill="#e8f1fb" stroke="#9fb4cc" stroke-width="3"/>
+        <rect x="136" y="178" width="18" height="32" fill="#dc2626"/><rect x="129" y="185" width="32" height="18" fill="#dc2626"/>
+        <g fill="#bfdbfe" stroke="#9fb4cc" stroke-width="2">
+          <rect x="62" y="236" width="36" height="34"/><rect x="107" y="236" width="36" height="34"/><rect x="152" y="236" width="36" height="34"/><rect x="197" y="236" width="36" height="34"/>
+          <rect x="62" y="294" width="36" height="34"/><rect x="107" y="294" width="36" height="34"/><rect x="152" y="294" width="36" height="34"/><rect x="197" y="294" width="36" height="34"/>
+          <rect x="62" y="352" width="36" height="34"/><rect x="107" y="352" width="36" height="34"/><rect x="152" y="352" width="36" height="34"/><rect x="197" y="352" width="36" height="34"/>
+        </g>
+        <rect x="128" y="414" width="44" height="56" rx="4" fill="#1263d8"/>
+        <g>
+          <rect x="330" y="120" width="140" height="100" rx="14" fill="url(#wWater)" stroke="#0b4aa8" stroke-width="4"/>
+          <rect x="330" y="150" width="140" height="6" fill="#fff" opacity=".35"/>
+          <text x="400" y="190" text-anchor="middle" font-family="Tahoma,Arial" font-size="28" font-weight="900" fill="#fff">Cl</text>
+          <line x1="350" y1="220" x2="340" y2="470" stroke="#475569" stroke-width="8"/>
+          <line x1="450" y1="220" x2="460" y2="470" stroke="#475569" stroke-width="8"/>
+          <line x1="345" y1="330" x2="455" y2="400" stroke="#64748b" stroke-width="5"/><line x1="455" y1="330" x2="345" y2="400" stroke="#64748b" stroke-width="5"/>
+        </g>
+        <path d="M330 190 H290 V440 H250" fill="none" stroke="#0ea5e9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M330 190 H290 V440 H250" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-dasharray="14 18" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.6s" repeatCount="indefinite"/></path>
+        <g fill="#38bdf8">
+          <path d="M400 230 q-8 14 0 20 q8 -6 0 -20z"><animateTransform attributeName="transform" type="translate" values="0 0;0 120" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.8s" repeatCount="indefinite"/></path>
+          <path d="M425 240 q-8 14 0 20 q8 -6 0 -20z"><animateTransform attributeName="transform" type="translate" values="0 0;0 110" dur="1.8s" begin=".6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.8s" begin=".6s" repeatCount="indefinite"/></path>
+        </g>
+        <path d="M250 455 H520" fill="none" stroke="#7c6a3c" stroke-width="12" stroke-linecap="round"/>
+        <path d="M250 455 H520" fill="none" stroke="#d6c28a" stroke-width="4" stroke-dasharray="12 16" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-56" dur="1.8s" repeatCount="indefinite"/></path>
+        <g transform="translate(520,350)">
+          <rect x="-4" y="-4" width="158" height="108" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+          <g clip-path="url(#tankClip)"><rect x="0" y="30" width="150" height="80" fill="url(#wDirty)"/>
+            <path d="M-100 30 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 v14 h-300z" fill="#8b7a47"><animateTransform attributeName="transform" type="translate" from="0 0" to="100 0" dur="2.4s" repeatCount="indefinite"/></path></g>
+        </g>
+        <g transform="translate(560,240) scale(.9)">
+          <rect x="-4" y="-4" width="158" height="108" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+          <g clip-path="url(#tankClip)"><rect x="0" y="30" width="150" height="80" fill="#7dd3fc"/>
+            <path d="M-100 30 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 v14 h-300z" fill="#38bdf8"><animateTransform attributeName="transform" type="translate" from="0 0" to="100 0" dur="2s" repeatCount="indefinite"/></path></g>
+        </g>
+        <path d="M595 350 V335" stroke="#64748b" stroke-width="8"/>
+        <g transform="translate(655,360)">
+          <rect x="0" y="0" width="120" height="110" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+          <g clip-path="url(#tankClip)"><rect x="0" y="26" width="150" height="90" fill="#bae6fd"/>
+            <path d="M-100 26 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 v14 h-300z" fill="#7dd3fc"><animateTransform attributeName="transform" type="translate" from="0 0" to="100 0" dur="2.8s" repeatCount="indefinite"/></path></g>
+        </g>
+        <g transform="translate(610,150)"><circle r="34" fill="#fff" stroke="#0b4aa8" stroke-width="5"/><path d="M-18 14 A24 24 0 1 1 18 14" fill="none" stroke="#e2e8f0" stroke-width="6"/><line x1="0" y1="0" x2="14" y2="-14" stroke="#16a34a" stroke-width="5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-18 0 0;18 0 0;-18 0 0" dur="4s" repeatCount="indefinite"/></line><circle r="5" fill="#0b4aa8"/><text y="26" text-anchor="middle" font-family="Tahoma,Arial" font-size="12" font-weight="900" fill="#0b4aa8">pH</text></g>
+      </svg>
+      <div class="phcap">آب سالم از مخزن ذخیره با کلرسنجی روزانه به بیمارستان می‌رسد و فاضلاب پیش از دفع در تصفیه‌خانه، با پایش پساب، تصفیه می‌شود.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 8 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۸</span>
+  <h2><span class="snum">الف-۶-۴-۱ تا الف-۶-۴-۵</span>انواع پسماند بیمارستانی</h2>
+  <p class="slide-sub">تفکیک در مبدأ، کدبندی رنگی، برچسب‌گذاری، جمع‌آوری ایمن و دفع اختصاصی برای هر نوع پسماند الزامی است. بازیافت پسماند پزشکی ویژه در بیمارستان ممنوع است.</p>
+  <table>
+    <thead><tr><th>سنجه</th><th>نوع پسماند</th><th>تعریف و مثال</th><th>کد رنگی و ظرف</th><th>الزامات کلیدی</th></tr></thead>
+    <tbody>
+      <tr><td>الف-۶-۴-۱</td><td>پزشکی ویژه</td><td>پسماند دارای خطر عفونت، سمیت، تیزی یا خطر شیمیایی و دارویی.</td><td>طبق نوع</td><td>بازیافت هرگونه پسماند پزشکی ویژه در بیمارستان ممنوع است.</td></tr>
+      <tr><td>الف-۶-۴-۲</td><td>عادی</td><td>پسماند آشپزخانه، آبدارخانه، اداری، مالی، باغبانی و پسماند بی‌خطرشده.</td><td><span class="tag bk">کیسه مشکی</span></td><td>در صورت مخلوط شدن با پسماند عفونی، شیمیایی یا رادیواکتیو، غیرعادی محسوب می‌شود.</td></tr>
+      <tr><td>الف-۶-۴-۳</td><td>عفونی و تیز و برنده</td><td>پسماند حاوی عوامل بیماری‌زا، اتاق عمل، ایزوله، دیالیز، اورژانس؛ سرسوزن، تیغ جراحی، لام، لامل، شیشه شکسته.</td><td><span class="tag o">ظرف مقاوم زرد با در قرمز</span></td><td>ظرف پس از پر شدن سه‌چهارم جمع‌آوری شود؛ سرسوزن دوباره درپوش‌گذاری نشود.</td></tr>
+      <tr><td>الف-۶-۴-۴</td><td>شیمیایی، دارویی، سایتوتوکسیک</td><td>داروهای تاریخ‌گذشته، ظروف آلوده به دارو، باتری، ترمومتر شکسته، وسایل حاوی جیوه.</td><td><span class="tag b">سفید یا قهوه‌ای</span></td><td>دفع توسط شرکت و سایت دارای مجوز.</td></tr>
+      <tr><td>الف-۶-۴-۵</td><td>رادیواکتیو / پرتوزا</td><td>داروهای پرتوزا و پسماند اقدامات تشخیصی و درمانی پرتویی.</td><td><span class="tag pu">طبق ضوابط پرتویی</span></td><td>طبق دستورالعمل سازمان انرژی اتمی و وزارت بهداشت.</td></tr>
+    </tbody>
+  </table>
+  <div class="g4">
+    <div class="met"><b>¾</b><span>حداکثر پر شدن ظرف تیز و برنده</span></div>
+    <div class="met"><b>مشکی</b><span>پسماند عادی</span></div>
+    <div class="met"><b>زرد</b><span>پسماند عفونی</span></div>
+    <div class="met"><b>ممنوع</b><span>بازیافت پسماند پزشکی ویژه</span></div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 9 : پسماند ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۹</span>
+  <h2><span class="snum">الف-۶-۴-۶ تا الف-۶-۴-۸</span>نگهداری موقت، امحا و بی‌خطرسازی پسماند</h2>
+  <div class="g2">
+    <div>
+      <div class="acco">
+        <div class="ac op">
+          <button onclick="acc(this)">الف-۶-۴-۶ | شرایط نگهداری پسماند در جایگاه موقت <span>▾</span></button>
+          <div class="bd">
+            <ul>
+              <li>محل دارای سرویس بهداشتی، دستشویی، حمام و محل استراحت اختصاصی برای کاربر دستگاه بی‌خطرساز باشد.</li>
+              <li>پسماندها در ظروف و بین‌های استاندارد، با رعایت کد رنگی و بدون انباشتگی نگهداری شوند.</li>
+              <li>رفع آلودگی و گندزدایی تجهیزات، تسهیلات و ظروف نگهداری پسماند مطابق ضوابط ابلاغی.</li>
+            </ul>
+            <table>
+              <thead><tr><th>آب‌وهوا</th><th>فصل سرد</th><th>فصل گرم</th></tr></thead>
+              <tbody>
+                <tr><td>معتدل</td><td>۷۲ ساعت</td><td>۴۸ ساعت</td></tr>
+                <tr><td>گرم</td><td>۴۸ ساعت</td><td>۲۴ ساعت</td></tr>
+              </tbody>
+            </table>
+            <div class="note">در صورت عدم امکان رعایت زمان‌های فوق، محل نگهداری به سیستم سرمایشی مناسب مجهز شود.</div>
+          </div>
+        </div>
+        <div class="ac">
+          <button onclick="acc(this)">الف-۶-۴-۷ | اعضا، اندام، جفت، جنین و تجهیزات کاشتنی <span>▾</span></button>
+          <div class="bd">
+            <ul>
+              <li>اعضا، اندام، جفت و جنین مرده جداگانه جمع‌آوری، بسته‌بندی و برای دفع با رعایت احکام شرعی به آرامستان حمل می‌شوند.</li>
+              <li>تجهیزات کاشتنی خارج‌شده باید بلافاصله جمع‌آوری، ضدعفونی، نابودسازی و کاملاً ثبت شوند.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ac">
+          <button onclick="acc(this)">الف-۶-۴-۸ | دستگاه‌های بی‌خطرسازی پسماند <span>▾</span></button>
+          <div class="bd">
+            <ul>
+              <li>استفاده از دستگاه‌های غیرسوز برای بی‌خطرسازی پسماند.</li>
+              <li>بازدید روزانه از عملکرد دستگاه بی‌خطرساز.</li>
+              <li>پایش میکروبی، شیمیایی و مکانیکی دستگاه‌ها.</li>
+              <li>نگهداری مستندات کالیبراسیون دستگاه.</li>
+              <li>تکمیل اظهارنامه بی‌خطرسازی پسماند عفونی و تیز و برنده همراه با نتایج میکروبی ماهانه.</li>
+              <li>فرم شماره ۱ اظهارنامه توسط بیمارستان با امضای کارشناس بهداشت محیط، کارشناس تجهیزات پزشکی و رئیس بیمارستان تکمیل و ماهانه به مرکز بهداشت ارسال می‌شود.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="danger"><b>هشدار:</b> سرسوزن هرگز دوباره درپوش‌گذاری نشود و با دستکاری وارد ظرف تیز و برنده نگردد.</div>
+    </div>
+    <div class="ph">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="سطل‌های کدرنگی پسماند بیمارستانی و ظرف تیز و برنده">
+        <defs>
+          <linearGradient id="pWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f2fc"/><stop offset="1" stop-color="#f7fbff"/></linearGradient>
+          <g id="bioSym"><circle r="20" fill="none" stroke="#111827" stroke-width="4"/><circle cx="0" cy="-17" r="11" fill="none" stroke="#111827" stroke-width="4"/><circle cx="15" cy="9" r="11" fill="none" stroke="#111827" stroke-width="4"/><circle cx="-15" cy="9" r="11" fill="none" stroke="#111827" stroke-width="4"/><circle r="5" fill="#111827"/></g>
+        </defs>
+        <rect width="800" height="600" fill="url(#pWall)"/>
+        <rect y="440" width="800" height="160" fill="#cbd5e1"/><rect y="436" width="800" height="8" fill="#94a3b8"/>
+        <rect x="0" y="120" width="800" height="12" fill="#dbe7f5"/>
+        <rect x="320" y="40" width="160" height="56" rx="10" fill="#fff" stroke="#9fb4cc" stroke-width="3"/>
+        <use href="#bioSym" transform="translate(360 68) scale(.8)"/>
+        <rect x="392" y="56" width="70" height="8" rx="4" fill="#cbd5e1"/><rect x="392" y="72" width="50" height="8" rx="4" fill="#cbd5e1"/>
+        <g transform="translate(40 230)">
+          <ellipse cx="60" cy="40" rx="48" ry="40" fill="#1f2937"/><path d="M50 8 q10 -20 20 0z" fill="#111827"/>
+          <path d="M8 60 h104 l-10 150 h-84z" fill="#374151" stroke="#111827" stroke-width="3"/>
+          <rect x="2" y="50" width="116" height="16" rx="6" fill="#111827"/>
+          <rect x="44" y="110" width="32" height="40" rx="6" fill="#e5e7eb"/><rect x="52" y="120" width="16" height="3" fill="#374151"/><rect x="52" y="130" width="16" height="3" fill="#374151"/>
+        </g>
+        <g transform="translate(200 215)">
+          <ellipse cx="60" cy="40" rx="50" ry="42" fill="#facc15"/><path d="M50 6 q10 -22 20 0z" fill="#eab308"/>
+          <path d="M8 66 h104 l-10 160 h-84z" fill="#f5b301" stroke="#b45309" stroke-width="3"/>
+          <rect x="2" y="56" width="116" height="16" rx="6" fill="#b45309"/>
+          <g transform="translate(60 150) scale(1.1)"><use href="#bioSym"/></g>
+          <animateTransform attributeName="transform" type="translate" values="200 215;200 209;200 215" dur="3s" repeatCount="indefinite"/>
+        </g>
+        <g transform="translate(360 235)">
+          <ellipse cx="60" cy="38" rx="46" ry="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><path d="M50 6 q10 -20 20 0z" fill="#e2e8f0"/>
+          <path d="M8 58 h104 l-10 152 h-84z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/>
+          <rect x="2" y="48" width="116" height="16" rx="6" fill="#94a3b8"/>
+          <path d="M44 100 h32 v14 l12 36 q4 14 -10 14 h-36 q-14 0 -10 -14 l12 -36z" fill="#fff" stroke="#0ea5e9" stroke-width="4"/>
+          <rect x="48" y="86" width="24" height="14" rx="3" fill="#0ea5e9"/><path d="M48 140 h24" stroke="#0ea5e9" stroke-width="4"/>
+        </g>
+        <g transform="translate(520 235)">
+          <ellipse cx="60" cy="38" rx="46" ry="38" fill="#a16207"/><path d="M50 6 q10 -20 20 0z" fill="#854d0e"/>
+          <path d="M8 58 h104 l-10 152 h-84z" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+          <rect x="2" y="48" width="116" height="16" rx="6" fill="#451a03"/>
+          <rect x="38" y="110" width="44" height="22" rx="11" fill="#fff"/><rect x="60" y="110" width="22" height="22" rx="11" fill="#f59e0b"/>
+        </g>
+        <g transform="translate(675 330)">
+          <path d="M6 24 h78 l-6 86 h-66z" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+          <rect x="0" y="6" width="90" height="22" rx="6" fill="#dc2626"/><rect x="28" y="12" width="34" height="6" rx="3" fill="#7f1d1d"/>
+          <g transform="translate(45 72) scale(.7)"><use href="#bioSym"/></g>
+          <g stroke="#475569" stroke-width="3" stroke-linecap="round"><line x1="40" y1="-14" x2="48" y2="6"/><line x1="52" y1="-18" x2="52" y2="6"/></g>
+        </g>
+        <rect x="30" y="500" width="740" height="6" rx="3" fill="#facc15" opacity=".85"/>
+      </svg>
+      <div class="phcap">تفکیک در مبدأ با کد رنگی: مشکی برای عادی، زرد برای عفونی، سفید یا قهوه‌ای برای شیمیایی و دارویی، و ظرف مقاوم تیز و برنده با در قرمز.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 10 : رختشویخانه ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۱۰</span>
+  <h2><span class="snum">الف-۶-۵-۱ تا الف-۶-۵-۴</span>رختشویخانه و مدیریت البسه</h2>
+  <div class="g2">
+    <div class="ph">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رختشویخانه بیمارستان: ماشین لباسشویی صنعتی، ترالی کیسه‌های البسه و قفسه البسه تمیز">
+        <defs>
+          <linearGradient id="lWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f3fb"/><stop offset="1" stop-color="#f8fcff"/></linearGradient>
+          <linearGradient id="lGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#lWall)"/>
+        <rect y="450" width="800" height="150" fill="#cbd5e1"/><rect y="446" width="800" height="8" fill="#94a3b8"/>
+        <g stroke="#b6c6d8" stroke-width="2" opacity=".7"><line x1="0" y1="520" x2="800" y2="520"/><line x1="0" y1="570" x2="800" y2="570"/></g>
+        <g transform="translate(30 190)">
+          <rect width="190" height="260" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
+          <rect x="14" y="14" width="162" height="34" rx="8" fill="#1263d8"/>
+          <circle cx="40" cy="31" r="8" fill="#fff"/><circle cx="70" cy="31" r="8" fill="#bae6fd"/><rect x="110" y="24" width="52" height="14" rx="7" fill="#fff"/>
+          <circle cx="95" cy="152" r="68" fill="#e2e8f0" stroke="#64748b" stroke-width="6"/>
+          <circle cx="95" cy="152" r="54" fill="url(#lGlass)"/>
+          <g><path d="M95 152 m-50 0 a50 50 0 0 1 50 -50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/><path d="M95 152 m50 0 a50 50 0 0 1 -50 50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+            <animateTransform attributeName="transform" type="rotate" from="0 95 152" to="360 95 152" dur="3.2s" repeatCount="indefinite"/></g>
+          <rect x="10" y="236" width="170" height="10" rx="5" fill="#cbd5e1"/>
+        </g>
+        <g transform="translate(240 190)">
+          <rect width="190" height="260" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/>
+          <rect x="14" y="14" width="162" height="34" rx="8" fill="#0d9488"/>
+          <circle cx="40" cy="31" r="8" fill="#fff"/><circle cx="70" cy="31" r="8" fill="#99f6e4"/><rect x="110" y="24" width="52" height="14" rx="7" fill="#fff"/>
+          <circle cx="95" cy="152" r="68" fill="#e2e8f0" stroke="#64748b" stroke-width="6"/>
+          <circle cx="95" cy="152" r="54" fill="url(#lGlass)"/>
+          <g><path d="M95 152 m-50 0 a50 50 0 0 1 50 -50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/><path d="M95 152 m50 0 a50 50 0 0 1 -50 50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+            <animateTransform attributeName="transform" type="rotate" from="360 95 152" to="0 95 152" dur="4s" repeatCount="indefinite"/></g>
+          <rect x="10" y="236" width="170" height="10" rx="5" fill="#cbd5e1"/>
+        </g>
+        <g transform="translate(470 120)">
+          <rect x="0" y="0" width="300" height="12" rx="4" fill="#94a3b8"/><rect x="0" y="120" width="300" height="12" rx="4" fill="#94a3b8"/><rect x="0" y="240" width="300" height="12" rx="4" fill="#94a3b8"/>
+          <rect x="6" y="0" width="10" height="252" fill="#94a3b8"/><rect x="284" y="0" width="10" height="252" fill="#94a3b8"/>
+          <g>
+            <rect x="26" y="78" width="80" height="14" rx="3" fill="#fff" stroke="#cbd5e1"/><rect x="26" y="62" width="80" height="14" rx="3" fill="#bfdbfe" stroke="#93c5fd"/><rect x="26" y="46" width="80" height="14" rx="3" fill="#fff" stroke="#cbd5e1"/><rect x="26" y="30" width="80" height="14" rx="3" fill="#bfdbfe" stroke="#93c5fd"/><rect x="26" y="94" width="80" height="24" rx="3" fill="#fff" stroke="#cbd5e1"/>
+            <rect x="126" y="62" width="70" height="14" rx="3" fill="#99f6e4" stroke="#5eead4"/><rect x="126" y="78" width="70" height="14" rx="3" fill="#fff" stroke="#cbd5e1"/><rect x="126" y="94" width="70" height="24" rx="3" fill="#99f6e4" stroke="#5eead4"/><rect x="126" y="46" width="70" height="14" rx="3" fill="#fff" stroke="#cbd5e1"/>
+            <rect x="214" y="46" width="60" height="14" rx="3" fill="#fff" stroke="#cbd5e1"/><rect x="214" y="62" width="60" height="14" rx="3" fill="#bfdbfe" stroke="#93c5fd"/><rect x="214" y="78" width="60" height="40" rx="3" fill="#fff" stroke="#cbd5e1"/>
+          </g>
+          <g>
+            <rect x="26" y="206" width="90" height="32" rx="4" fill="#e0f2fe" stroke="#93c5fd"/><rect x="26" y="176" width="90" height="28" rx="4" fill="#fff" stroke="#cbd5e1"/><rect x="26" y="150" width="90" height="24" rx="4" fill="#e0f2fe" stroke="#93c5fd"/>
+            <rect x="140" y="196" width="120" height="42" rx="4" fill="#99f6e4" stroke="#5eead4"/><rect x="140" y="160" width="120" height="34" rx="4" fill="#fff" stroke="#cbd5e1"/><rect x="140" y="136" width="120" height="22" rx="4" fill="#99f6e4" stroke="#5eead4"/>
+          </g>
+        </g>
+        <g transform="translate(500 372)">
+          <animateTransform attributeName="transform" type="translate" values="500 372;512 372;500 372" dur="4s" repeatCount="indefinite"/>
+          <path d="M10 6 q-6 38 6 50 h56 q12 -12 6 -50 q-18 -10 -36 -4 q-18 -6 -32 4z" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+          <path d="M34 -2 q8 -10 16 0 l-4 10 h-8z" fill="#eab308" stroke="#b45309" stroke-width="2"/>
+          <path d="M104 12 q-6 32 6 44 h56 q12 -12 6 -44 q-18 -10 -34 -4 q-16 -6 -34 4z" fill="#fff" stroke="#94a3b8" stroke-width="3"/>
+          <path d="M126 4 q8 -10 16 0 l-4 10 h-8z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="0" y="56" width="190" height="10" rx="5" fill="#64748b"/>
+          <line x1="6" y1="66" x2="6" y2="74" stroke="#475569" stroke-width="4"/><line x1="184" y1="66" x2="184" y2="74" stroke="#475569" stroke-width="4"/>
+          <circle cx="14" cy="74" r="8" fill="#1f2937"/><circle cx="176" cy="74" r="8" fill="#1f2937"/>
+        </g>
+        <g fill="#fff" opacity=".7">
+          <circle cx="125" cy="170" r="9"><animate attributeName="cy" values="175;120" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3s" repeatCount="indefinite"/></circle>
+          <circle cx="335" cy="170" r="9"><animate attributeName="cy" values="175;120" dur="3.6s" begin=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3.6s" begin=".8s" repeatCount="indefinite"/></circle>
+        </g>
+        <g transform="translate(30 90)"><rect width="400" height="40" rx="20" fill="#071a33" opacity=".88"/><text x="200" y="27" text-anchor="middle" font-family="Tahoma,Arial" font-size="18" font-weight="900" fill="#fff">کثیف / عفونی  →  شست‌وشو  →  تمیز</text></g>
+      </svg>
+      <div class="phcap">تفکیک البسه تمیز، کثیف و عفونی، کیسه زرد برای البسه عفونی، کیسه سفید یا ترالی دردار برای البسه تمیز و شست‌وشو در ماشین‌های صنعتی.</div>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>سنجه</th><th>الزامات کلیدی</th></tr></thead>
+        <tbody>
+          <tr><td><b>الف-۶-۵-۱</b> البسه کثیف و عفونی</td><td>
+            <ul style="margin:0;padding-right:18px">             <li>اطمینان از نبود وسایل نوک‌تیز داخل البسه قبل از جمع‌آوری.</li>
+              <li>انتقال حداقل در پایان هر نوبت کاری.</li>
+              <li>انتقال ترجیحاً در ساعات کم‌تردد.</li>
+              <li>تکان دادن شدید البسه ممنوع است (تولید آئروسل).</li>
+              <li>آبکشی یا دسته‌بندی البسه در محل آلودگی (بخش‌ها) ممنوع است.</li>
+              <li>البسه عفونی: کیسه زرد غیرقابل نشت، گره‌خورده و برچسب‌دار.</li>
+              <li>اتاق ایزوله: ملحفه عفونی داخل دو کیسه قرار گیرد.</li>
+              <li>حداکثر سه‌چهارم ظرفیت کیسه پر شود؛ فشردن کیسه ممنوع.</li>
+            </ul>
+          </td></tr>
+          <tr><td><b>الف-۶-۵-۲</b> البسه تمیز</td><td>حمل در ترالی دردار یا کیسه سفید بسته‌بندی‌شده؛ ذخیره کاملاً جدا از البسه کثیف.</td></tr>
+          <tr><td><b>الف-۶-۵-۳</b> تجهیزات و شست‌وشو</td><td>حداقل دو دستگاه لباسشویی صنعتی؛ مواد شوینده و گندزدا دارای مجوز؛ آبکشی با آب داغ حداقل ۲۵ دقیقه؛ کلر باقی‌مانده ۵۰ تا ۱۵۰ ppm؛ اگر دما به ۷۱ درجه نرسد، از محلول گندزدای مجاز استفاده شود.</td></tr>
+          <tr><td><b>الف-۶-۵-۴</b> تأمین شبانه‌روزی</td><td>دسترسی شبانه‌روزی و در تعطیلات؛ ثبت روزانه رخت جمع‌آوری، شسته و توزیع‌شده به تفکیک بخش؛ نگهداری سوابق حداقل یک سال.</td></tr>
+        </tbody>
+      </table>
+      <div class="g3" style="margin-top:12px">
+        <div class="card b"><div class="ct" style="font-size:14px">بیماری‌های خاص</div><p style="font-size:13px">البسه اتاق عمل و بخش‌های پرخطر مانند سوختگی و پیوند پس از شست‌وشو اتوکلاو شود؛ برای آنتراکس، ایدز و تیفوئید ترجیحاً از ملحفه یکبارمصرف استفاده شود.</p></div>
+        <div class="card g"><div class="ct" style="font-size:14px">دمای شست‌وشو</div><p style="font-size:13px">حداقل ۷۱ درجه سانتی‌گراد. در صورت عدم دستیابی به دما از محلول گندزدای مناسب استفاده شود.</p></div>
+        <div class="card o"><div class="ct" style="font-size:14px">کلر باقی‌مانده</div><p style="font-size:13px">۵۰ تا ۱۵۰ ppm در محلول شست‌وشو.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 11 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۱۱</span>
+  <h2><span class="snum">الف-۶-۶-۱ و الف-۶-۶-۲</span>حفاظت در برابر پرتوها</h2>
+  <div class="g2">
+    <div class="card b">
+      <div class="ct">الف-۶-۶-۱ | پرتوهای یونساز</div>
+      <ul>
+        <li>اخذ مجوز کار با اشعه از سازمان انرژی اتمی.</li>
+        <li>وجود شناسنامه منابع مولد اشعه شامل دستگاه‌ها و چشمه‌ها.</li>
+        <li>گواهینامه کنترل کیفی معتبر برای تمام منابع مولد اشعه مشمول.</li>
+        <li>پرونده بهداشتی و حفاظتی پرتوکاران شامل سوابق دزیمتری.</li>
+        <li>نتایج بازدیدها و دزیمتری‌های دوره‌ای و مستمر.</li>
+        <li>تجهیزات حفاظت فردی متناسب با کاربری دستگاه برای پرتوکاران و بیماران.</li>
+        <li>تابلوهای راهنما و علائم هشداردهنده استاندارد.</li>
+        <li>دستورالعمل پیشگیری و مقابله با اتفاقات و سوانح پرتویی.</li>
+        <li>مسئول فیزیک بهداشت از شرح وظایف قانونی آگاه باشد.</li>
+        <li>نقشه‌های مصوب با جانمایی منابع مولد اشعه منطبق باشد.</li>
+      </ul>
+    </div>
+    <div class="card pu">
+      <div class="ct">الف-۶-۶-۲ | پرتوهای غیریونساز</div>
+      <ul>
+        <li><b>اشعه UV:</b> رعایت اصول حفاظت در کاربردهای پزشکی مانند فتوتراپی نوزادان، لیزرهای جراحی، لامپ‌های میکروب‌کش.</li>
+        <li><b>MRI:</b> رعایت نکات حفاظتی میدان مغناطیسی.</li>
+        <li><b>RF (رادیوفرکوانسی):</b> رعایت اصول حفاظت در کاربردهای پزشکی.</li>
+        <li><b>IR (مادون قرمز):</b> رعایت ملاحظات ایمنی در فیزیوتراپی و لامپ حرارتی.</li>
+        <li><b>لیزر:</b> حفاظت چشم و پوست به‌ویژه در لیزرهای کلاس 3B.</li>
+      </ul>
+      <div class="note" style="font-size:13px"><b>چک سریع بخش‌های پرتویی:</b> مجوز کار با اشعه معتبر باشد؛ فیلم‌بج اختصاصی استفاده شود؛ درب‌ها، شیشه‌های سربی و دیوارها شرایط حفاظتی مناسب داشته باشند؛ کارکنان از دستورالعمل سوانح پرتویی آگاه باشند.</div>
+    </div>
+  </div>
+  <div class="ph" style="min-height:200px;margin-top:16px">
+    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1600&q=80" alt="تجهیزات تصویربرداری بیمارستان">
+    <div class="phcap">در بخش‌های تصویربرداری و پرتوپزشکی، مجوز، کنترل کیفی، دزیمتری و تجهیزات حفاظتی شواهد اصلی ارزیابی هستند.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 12 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۱۲</span>
+  <h2>چک‌لیست ممیزی داخلی بر اساس شماره سنجه‌ها</h2>
+  <table>
+    <thead><tr><th>سنجه</th><th>سؤال ممیزی</th><th>شاهد مورد انتظار</th><th>ریسک عدم انطباق</th></tr></thead>
+    <tbody>
+      <tr><td>الف-۶-۱-۱</td><td>آیا راهنمای پاکسازی برای محیط‌های حساس تدوین، ابلاغ، آموزش و در همه شیفت‌ها پایش شده است؟</td><td>راهنما، برنامه نظافت، لیست آموزش، چک‌لیست پایش، گزارش اقدام اصلاحی.</td><td>انتقال آلودگی و عفونت بیمارستانی.</td></tr>
+      <tr><td>الف-۶-۱-۲</td><td>آیا کف، دیوار، سقف، پنجره، در و مسیرهای تمیز و کثیف مطابق ضوابط هستند؟</td><td>چک‌لیست بازدید، عکس، نقشه مصوب، برنامه اصلاحی.</td><td>تجمع آلودگی و تداخل مسیرها.</td></tr>
+      <tr><td>الف-۶-۱-۳</td><td>آیا کارکنان مشمول کارت معاینه، گواهی بهداشت اصناف و آموزش پسماند دارند؟</td><td>کپی مدارک معتبر نصب‌شده در محل کار.</td><td>فاقد صلاحیت بهداشتی قانونی.</td></tr>
+      <tr><td>الف-۶-۱-۴</td><td>آیا تعداد، تجهیزات و قابلیت دسترسی سرویس‌های بهداشتی مطابق استاندارد است؟</td><td>چک‌لیست بازدید، شمارش سرویس‌ها، مستندات تعمیرات.</td><td>کاهش رضایت بیمار، افزایش خطر زمین خوردن.</td></tr>
+      <tr><td>الف-۶-۱-۵</td><td>آیا برنامه کنترل آفات مدون، اجرا و پایش شده است؟</td><td>برنامه مدون، قرارداد شرکت مجاز، گزارش پایش اثربخشی.</td><td>آلودگی زیستی و خطر انتقال بیماری.</td></tr>
+      <tr><td>الف-۶-۲</td><td>آیا زنجیره سرد و گرم، تفکیک کارکنان، دما و سالم‌سازی غذا کنترل می‌شود؟</td><td>مجوز تامین‌کننده، ثبت دما، چک‌لیست آشپزخانه، آموزش کارکنان.</td><td>مسمومیت غذایی و آلودگی متقاطع.</td></tr>
+      <tr><td>الف-۶-۳-۱</td><td>آیا کلرسنجی روزانه، آزمایش‌های میکروبی ماهانه و شیمیایی سالانه انجام و مستند شده‌اند؟</td><td>فرم کلرسنجی، نتایج آزمایش، اقدام اصلاحی.</td><td>آلودگی آب مصرفی بیمارستان.</td></tr>
+      <tr><td>الف-۶-۴</td><td>آیا تفکیک، کد رنگی، حمل، نگهداری، بی‌خطرسازی و دفع مستند است؟</td><td>برچسب‌ها، قراردادها، اظهارنامه ماهانه، نتایج میکروبی.</td><td>خطر زیستی، شیمیایی و قانونی.</td></tr>
+      <tr><td>الف-۶-۵</td><td>آیا مسیر عفونی/کثیف/تمیز جداست، شست‌وشو مستند و البسه تمیز شبانه‌روز در دسترس است؟</td><td>فرم ثبت رخت، برنامه شست‌وشو، ثبت دما و کلر، چک‌لیست حمل.</td><td>انتقال آلودگی از مسیر لاندری.</td></tr>
+      <tr><td>الف-۶-۶</td><td>آیا مجوز، کنترل کیفی، دزیمتری و تجهیزات حفاظتی موجود و معتبر است؟</td><td>مجوز کار با اشعه، پرونده پرتوکار، علائم هشدار، دستورالعمل سوانح.</td><td>مواجهه غیرمجاز با پرتو.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== SLIDE 13 ===== -->
+<section class="slide">
+  <span class="badge dk">اسلاید ۱۳</span>
+  <h2>جمع‌بندی و اقدامات پس از آموزش</h2>
+  <div class="g2">
+    <div>
+      <div class="tl">
+        <div class="tli"><b>۱</b><h3>بازنگری</h3><p>بازنگری و به‌روزرسانی کلیه راهنماها، دستورالعمل‌ها و چک‌لیست‌های محور الف-۶ بر اساس ویرایش ششم.</p></div>
+        <div class="tli"><b>۲</b><h3>آموزش</h3><p>اجرای آموزش چهره‌به‌چهره برای نیروهای خدمات، پسماند، رختشویخانه، آشپزخانه و تاسیسات.</p></div>
+        <div class="tli"><b>۳</b><h3>ممیزی</h3><p>اجرای چک‌لیست ممیزی داخلی در تمام بخش‌ها با شماره سنجه‌ها و ثبت عدم انطباق‌ها.</p></div>
+        <div class="tli"><b>۴</b><h3>مستندسازی</h3><p>جمع‌آوری شواهد در پوشه الکترونیک: دستورالعمل، فرم، عکس، گزارش آزمایش، اظهارنامه و اقدام اصلاحی.</p></div>
+      </div>
+      <div class="success" style="margin-top:16px"><b>اصل کلیدی ارزیابی اعتباربخشی:</b> ارزیاب فقط وجود دستورالعمل را نمی‌سنجد؛ انطباق عملکرد کارکنان، مستندات پایش، شناسایی عدم انطباق و اثربخشی اقدام اصلاحی را بررسی می‌کند.</div>
+      <div class="mets" style="margin-top:14px">
+        <div class="met"><b>حداکثر ۳ ماه</b><span>فاصله گزارش‌دهی کمیته بهداشت محیط به تیم رهبری</span></div>
+        <div class="met"><b>۱۲ نمونه</b><span>حداقل آزمایش میکروبی آب در سال</span></div>
+        <div class="met"><b>۷۲ ساعت</b><span>حداکثر نگهداری پسماند در فصل سرد معتدل</span></div>
+        <div class="met"><b>۱.۸ متر</b><span>ارتفاع حداقل پوشش مقاوم دیوار در فضاهای درمانی</span></div>
+      </div>
+    </div>
+    <div class="ph">
+      <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1600&q=80" alt="تیم درمانی بیمارستان">
+      <div class="phcap">بهبود بهداشت محیط نیازمند همکاری بهداشت محیط، کنترل عفونت، پرستاری، خدمات، تاسیسات، تغذیه و مدیریت بیمارستان است.</div>
+    </div>
+  </div>
+  <div class="footer">منبع: راهنمای جامع استانداردهای اعتباربخشی ملی بیمارستان‌های ایران — ویرایش ششم | محور الف-۶ بهداشت محیط | صفحات ۸۹ تا ۹۷</div>
+</section>
+
+</main>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const prog=document.getElementById('progress');
+const nav=document.getElementById('sidenav');
+
+slides.forEach((_,i)=>{
+  const d=document.createElement('button');
+  d.className='ndot';
+  d.title='اسلاید '+i;
+  d.onclick=()=>gotoSlide(i);
+  nav.appendChild(d);
+});
+
+function updateDots(){
+  const dots=[...nav.querySelectorAll('.ndot')];
+  const y=window.scrollY+window.innerHeight/2;
+  let active=0;
+  slides.forEach((s,i)=>{if(s.offsetTop<=y)active=i});
+  dots.forEach((d,i)=>d.classList.toggle('on',i===active));
+}
+
+function reveal(){
+  slides.forEach(s=>{
+    const r=s.getBoundingClientRect();
+    if(r.top<window.innerHeight*.84) s.classList.add('vis');
+  });
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+  updateDots();
+}
+
+function gotoSlide(i){
+  if(slides[i]) slides[i].scrollIntoView({behavior:'smooth'});
+}
+function nextSlide(){
+  const y=window.scrollY;
+  const nxt=slides.find(s=>s.offsetTop>y+50);
+  if(nxt) nxt.scrollIntoView({behavior:'smooth'});
+}
+function prevSlide(){
+  const y=window.scrollY;
+  const prv=[...slides].reverse().find(s=>s.offsetTop<y-50);
+  if(prv) prv.scrollIntoView({behavior:'smooth'});
+}
+
+function tab(e,id){
+  const slide=e.target.closest('.slide');
+  slide.querySelectorAll('.tbnt').forEach(b=>b.classList.remove('on'));
+  slide.querySelectorAll('.tpane').forEach(p=>p.classList.remove('on'));
+  e.target.classList.add('on');
+  const pane=document.getElementById(id);
+  if(pane) pane.classList.add('on');
+}
+
+function acc(btn){
+  btn.closest('.ac').classList.toggle('op');
+}
+
+window.addEventListener('scroll',reveal,{passive:true});
+window.addEventListener('load',reveal);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();nextSlide();}
+  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();prevSlide();}
+  if(e.key==='Home'){e.preventDefault();gotoSlide(0);}
+});
+</script>
+</body>
+</html>

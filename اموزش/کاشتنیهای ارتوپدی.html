@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دستورالعمل امحای کاشتنی‌های ارتوپدی | IN-WI-09</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f4f7fb;--card:#ffffffcc;--text:#1b2433;--muted:#5d6b82;--p1:#3b82f6;--p2:#8b5cf6;--ok:#16a34a;--warn:#f59e0b;--bad:#dc2626;--bd:#e3e9f3;--sh:0 10px 30px rgba(40,60,110,.12)}
+body.dark{--bg:#0b1020;--card:#151c33cc;--text:#e8edf9;--muted:#9aa8c7;--bd:#252f50;--sh:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:2;transition:background .4s,color .4s;overflow-x:hidden}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:float 18s ease-in-out infinite}
+.blobs i:nth-child(1){width:420px;height:420px;background:var(--p1);top:-100px;right:-80px}
+.blobs i:nth-child(2){width:380px;height:380px;background:var(--p2);bottom:-100px;left:-60px;animation-delay:-6s}
+.blobs i:nth-child(3){width:300px;height:300px;background:#06b6d4;top:40%;left:40%;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.15)}66%{transform:translate(-50px,50px) scale(.9)}}
+#bar{position:fixed;top:0;right:0;height:5px;width:0;background:linear-gradient(90deg,var(--p1),var(--p2),#06b6d4);z-index:100;box-shadow:0 0 12px var(--p2)}
+.org{position:relative;text-align:center;padding:18px 16px 16px;color:#fff;background:linear-gradient(120deg,#1e3a8a,#5b21b6,#0e7490,#1e3a8a);background-size:300% auto;animation:shine 12s linear infinite;box-shadow:0 6px 24px rgba(30,58,138,.35)}
+.org::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#fde047,transparent)}
+.org strong{display:block;font-size:clamp(1rem,2.6vw,1.35rem);font-weight:800;line-height:1.8}
+.org span{display:block;font-size:clamp(.85rem,2vw,1.05rem);font-weight:400;opacity:.92;line-height:1.8}
+header.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1100px;margin:0 auto;padding:40px 20px}
+.hero .txt{text-align:right}
+.hero h1{font-size:clamp(1.5rem,4.4vw,2.5rem);font-weight:800;line-height:1.7;background:linear-gradient(120deg,var(--p1),var(--p2),#06b6d4,var(--p1));background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% center}}
+.hero p{color:var(--muted);margin-top:8px;font-size:1rem}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:.8rem;padding:5px 14px;border-radius:30px;border:1px solid var(--bd);background:var(--card);color:var(--muted)}
+.visw{display:flex;flex-direction:column;align-items:center;gap:10px;animation:floaty 6s ease-in-out infinite;perspective:900px}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+.vis{position:relative;width:100%;max-width:400px;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#0a1530;box-shadow:0 0 0 1px #3b82f666,0 20px 60px #2563eb66,inset 0 0 40px #38bdf833;transition:transform .15s ease-out;transform-style:preserve-3d}
+.vis img,.vis svg.fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,2%)}}
+.vis .grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#38bdf81a 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#38bdf81a 0 1px,transparent 1px 22px);mix-blend-mode:screen;animation:gridmove 8s linear infinite}
+@keyframes gridmove{to{background-position:0 22px,22px 0}}
+.scan{position:absolute;left:0;right:0;height:70px;top:-70px;background:linear-gradient(transparent,#38bdf877,transparent);border-bottom:2px solid #7dd3fc;mix-blend-mode:screen;animation:scan 4s linear infinite}
+@keyframes scan{to{top:100%}}
+.hot{position:absolute;left:56%;top:36%;width:0;height:0}
+.hot i{position:absolute;left:0;top:0;width:34px;height:34px;border:2px solid #fb923c;border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:ring 2.8s ease-out infinite}
+.hot i:nth-child(2){animation-delay:.9s}
+.hot i:nth-child(3){animation-delay:1.8s}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(4.2);opacity:0}}
+.hot b{position:absolute;left:0;top:0;width:110px;height:110px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fb923ccc,#f59e0b44 45%,transparent 70%);mix-blend-mode:screen;animation:heart 1.6s ease-in-out infinite}
+@keyframes heart{0%,100%{transform:translate(-50%,-50%) scale(.8);opacity:.6}50%{transform:translate(-50%,-50%) scale(1.25);opacity:1}}
+.pt{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#7dd3fc;box-shadow:0 0 8px #38bdf8;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-420px);opacity:0}}
+.vis .br{position:absolute;width:26px;height:26px;border:3px solid #7dd3fc;opacity:.9}
+.br.a{top:10px;right:10px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.br.b{top:10px;left:10px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.br.c{bottom:10px;right:10px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.br.d{bottom:10px;left:10px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.live{position:absolute;top:16px;right:46px;display:flex;align-items:center;gap:6px;font-size:.72rem;color:#bae6fd;background:#0a153099;padding:2px 10px;border-radius:20px;backdrop-filter:blur(4px)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#f97316;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.up{font-size:.78rem;padding:5px 14px;cursor:pointer}
+.up input{display:none}
+.tools{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--bd)}
+.tools input{flex:1;min-width:180px;max-width:360px;padding:9px 16px;border-radius:30px;border:1px solid var(--bd);background:transparent;color:var(--text);font:inherit;outline:none}
+.tools input:focus{border-color:var(--p1);box-shadow:0 0 0 3px #3b82f633}
+.btn{padding:8px 18px;border:0;border-radius:30px;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2));transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px #8b5cf655}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--bd)}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:24px;max-width:1150px;margin:24px auto;padding:0 16px}
+nav#toc{position:sticky;top:80px;align-self:start;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:var(--sh);max-height:75vh;overflow:auto}
+nav#toc h4{margin-bottom:8px;font-size:.95rem}
+nav#toc a{display:block;padding:6px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.85rem;transition:.25s;border-right:3px solid transparent}
+nav#toc a:hover,nav#toc a.on{background:#3b82f61a;color:var(--p1);border-right-color:var(--p1);transform:translateX(-4px)}
+section.sec{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:26px;margin-bottom:26px;box-shadow:var(--sh);backdrop-filter:blur(10px)}
+section.sec>h2{font-size:1.25rem;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+section.sec>h2 b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;font-size:1rem;flex-shrink:0}
+.note{font-size:.92rem;color:var(--muted);background:#3b82f60d;border-radius:14px;padding:12px 16px;margin-bottom:14px;border:1px dashed #3b82f655}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.kp{border:1px solid var(--bd);border-radius:16px;margin-bottom:10px;overflow:hidden;transition:.3s;background:linear-gradient(135deg,#3b82f60d,#8b5cf60d)}
+.kp:hover{transform:translateY(-3px);box-shadow:0 8px 20px #3b82f629}
+.kp button{all:unset;box-sizing:border-box;width:100%;padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600}
+.kp button::before{content:"⭐";animation:pulse 2.4s infinite}
+.kp button::after{content:"▾";margin-right:auto;transition:transform .3s;color:var(--p1)}
+.kp.open button::after{transform:rotate(180deg)}
+.kp .d{max-height:0;overflow:hidden;transition:max-height .45s ease,padding .3s;padding:0 16px;color:var(--muted);font-size:.93rem}
+.kp.open .d{max-height:400px;padding:0 16px 14px}
+@keyframes pulse{50%{transform:scale(1.25) rotate(15deg)}}
+.warn{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:12px 0;border-radius:16px;border:1px solid #f59e0b66;background:#f59e0b1a;animation:glow 2.6s infinite;font-size:.93rem}
+.warn::before{content:"⚠️";font-size:1.4rem;flex-shrink:0}
+@keyframes glow{50%{box-shadow:0 0 0 6px #f59e0b22}}
+.steps{list-style:none;position:relative;margin:14px 0;padding-right:8px;counter-reset:s}
+.steps::before{content:"";position:absolute;right:21px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--p1),var(--p2));border-radius:3px}
+.steps li{position:relative;padding:6px 52px 6px 0;margin-bottom:8px;counter-increment:s;font-size:.93rem}
+.steps li::before{content:counter(s);position:absolute;right:6px;top:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:3px solid var(--p2);font-size:.85rem;font-weight:700}
+mark{background:#fde047;color:#000;border-radius:4px;padding:0 3px}
+.hide{display:none!important}
+.tblwrap{overflow-x:auto;margin-top:8px;border-radius:14px;border:1px solid var(--bd)}
+table.doc{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+table.doc th{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;padding:10px 12px;text-align:center}
+table.doc td{padding:10px 12px;border-top:1px solid var(--bd);vertical-align:top}
+table.doc tr:nth-child(even){background:#3b82f60a}
+table.doc td:first-child{text-align:center;font-weight:700;color:var(--p1);width:50px}
+footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:.85rem}
+#top{position:fixed;bottom:20px;left:20px;width:46px;height:46px;border-radius:50%;opacity:0;pointer-events:none;transition:.3s;font-size:1.2rem;border:0;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;cursor:pointer}
+#top.on{opacity:1;pointer-events:auto}
+@media(max-width:820px){.layout{grid-template-columns:1fr}nav#toc{display:none}header.hero{grid-template-columns:1fr;padding:28px 16px}.visw{order:2}.vis{max-width:320px}}
+@media(prefers-reduced-motion:reduce){.vis img,.vis svg.fb,.scan,.pt,.hot i,.hot b,.visw,.grid{animation:none}}
+@media print{.tools,#toc,.blobs,#bar,#top,.up{display:none!important}.reveal{opacity:1;transform:none}.kp .d{max-height:none;padding:0 16px 14px}.org{background:#1e3a8a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i></div>
+<div id="bar"></div>
+
+<div class="org">
+  <strong>معاونت درمان دانشگاه علوم پزشکی کردستان</strong>
+  <span>مدیریت نظارت و اعتباربخشی امور درمان</span>
+</div>
+
+<header class="hero">
+  <div class="txt">
+    <h1>دستورالعمل امحای کاشتنی‌های ارتوپدی</h1>
+    <p>سازمان غذا و دارو | اداره کل نظارت و ارزیابی تجهیزات و ملزومات پزشکی</p>
+    <div class="meta">
+      <span class="chip">شماره سند: IN-WI-09</span>
+      <span class="chip">بازنگری: ۲</span>
+      <span class="chip">نوع: دستورالعمل اجرایی</span>
+    </div>
+  </div>
+  <div class="visw">
+    <div class="vis" id="vis">
+      <img id="heroImg" alt="تصویر شفاف اسکلت و مفصل ران" style="display:none">
+      <svg class="fb" id="fb" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="g1" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1e4fa8"/><stop offset="1" stop-color="#081028"/></radialGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa" stop-opacity=".55"/><stop offset="1" stop-color="#1d4ed8" stop-opacity=".15"/></linearGradient>
+          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#g1)"/>
+        <path d="M120 0 C95 90 110 170 125 240 C140 320 135 360 130 400 L270 400 C262 350 270 300 280 240 C292 170 300 90 280 0Z" fill="url(#g2)" stroke="#7dd3fc" stroke-opacity=".6" stroke-width="2"/>
+        <g fill="none" stroke="#bae6fd" stroke-opacity=".85" stroke-width="3">
+          <path d="M205 20 C200 70 205 120 215 160"/>
+          <ellipse cx="170" cy="190" rx="52" ry="34"/>
+          <ellipse cx="240" cy="180" rx="40" ry="30"/>
+          <path d="M255 210 C245 260 230 320 215 395" stroke-width="12" stroke-linecap="round"/>
+        </g>
+        <g fill="#7dd3fc" fill-opacity=".8"><circle cx="205" cy="35" r="7"/><circle cx="204" cy="60" r="8"/><circle cx="205" cy="86" r="8"/><circle cx="208" cy="112" r="9"/><circle cx="211" cy="138" r="9"/></g>
+        <circle cx="258" cy="200" r="22" fill="url(#g3)" opacity=".9"/>
+        <path d="M258 222 C248 270 232 330 218 392" stroke="url(#g3)" stroke-width="10" stroke-linecap="round" fill="none" opacity=".85"/>
+      </svg>
+      <div class="grid"></div>
+      <div class="hot"><b></b><i></i><i></i><i></i></div>
+      <div class="scan"></div>
+      <span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span>
+      <span class="live">اسکن زنده</span>
+    </div>
+    <label class="btn ghost up">انتخاب تصویر از دستگاه<input type="file" id="file" accept="image/*"></label>
+  </div>
+</header>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="🔍 جست‌وجو در متن دستورالعمل...">
+  <button class="btn" id="openAll">باز کردن همه نکات</button>
+  <button class="btn ghost" id="theme">🌙 حالت شب</button>
+  <button class="btn ghost" onclick="window.print()">🖨️ چاپ</button>
+</div>
+
+<div class="layout">
+  <nav id="toc"><h4>📑 فهرست فصول</h4></nav>
+  <main id="main"></main>
+</div>
+<button id="top" onclick="scrollTo({top:0})">↑</button>
+<footer>مرجع رسمی و لازم‌الاجرا، متن اصلی دستورالعمل IN-WI-09 (سازمان غذا و دارو) است. این صفحه صرفاً جهت مطالعه و آموزش تهیه شده است.</footer>
+
+<script>
+const IMG_URL=""; // اگر تصویر را روی یک آدرس اینترنتی (https) بارگذاری کردید، آدرس آن را اینجا بگذارید
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+const DOC={sections:[
+ {title:"فصل اول: اهداف (ماده ۱)",
+  note:"این دستورالعمل برای مؤسسات پزشکی تولیدکننده، تأمین‌کننده‌ها و نمایندگی‌های مجاز که نیاز به امحای کاشتنی‌های ارتوپدی دارند تدوین شده است.",
+  points:[
+   {t:"حفظ سلامت عمومی و محیط‌زیست",d:"جلوگیری از استفاده مجدد کاشتنی‌های ارتوپدی و حفظ سلامت عمومی و محیط زیست."},
+   {t:"مدیریت اجرایی ضابطه‌مند پسماند",d:"اطمینان از مدیریت اجرایی مناسب و ضابطه‌مند پسماندهای پزشکی (کاشتنی‌های ارتوپدی)."},
+   {t:"رویه نگهداری، حمل و امحاء",d:"ایجاد رویه‌ای مناسب و ضابطه‌مند برای نگهداری، حمل و امحای کاشتنی‌های ارتوپدی."}
+  ]},
+ {title:"فصل دوم: تعاریف و کلیات (ماده ۲)",
+  points:[
+   {t:"وزارت",d:"وزارت بهداشت، درمان و آموزش پزشکی."},
+   {t:"سازمان",d:"سازمان غذا و دارو."},
+   {t:"اداره کل",d:"اداره کل نظارت و ارزیابی تجهیزات و ملزومات پزشکی."},
+   {t:"مؤسسه پزشکی",d:"کلیه مراکز درمانی و واحدهای پزشکی، درمانی و دارویی مصرح در ماده یک قانون مربوط به مقررات امور پزشکی."},
+   {t:"قانون مدیریت پسماندهای پزشکی",d:"ضوابط و روش‌های مدیریت اجرایی پسماندهای پزشکی و پسماندهای وابسته، مصوب شماره ۱۹۰۱/۵۶۰۶۱ مورخ ۱۳۸۶/۴/۲۴."},
+   {t:"پسماندهای پزشکی",d:"به دو دسته عادی (شبه‌خانگی) و ویژه تقسیم می‌شود."},
+   {t:"پسماندهای پزشکی ویژه",d:"پسماندهای عفونی و زیان‌آور بیمارستان‌ها، مراکز بهداشتی-درمانی و آزمایشگاه‌های تشخیص طبی که به دلیل بالا بودن خواص خطرناک (سمیت، بیماری‌زایی، انفجار، اشتعال، خورندگی) به مراقبت و مدیریت خاص نیاز دارند."}
+  ]},
+ {title:"فصل سوم: دامنه کاربرد (ماده ۳)",
+  note:"این فهرست جامع نیست و دامنه کاربرد به موارد زیر محدود نمی‌شود.",
+  table:{head:["رسته","تجهیزات / زیررسته"],rows:[
+   ["۱","پین، وایر، پیچ‌ها، واشر، پلاک‌های ارتوپدی داخلی و خارجی، نیل‌های ریجید و الاستیک"],
+   ["۲","پین، پلاک‌ها، مش‌ها، پلاک‌ها و وایرهای ماگزیلوفاسیال"],
+   ["۳","پروتز"],
+   ["۴","پروتزهای لگن، زانو، مچ پا، مچ دست، انگشت و مهره"],
+   ["۵","سیستم‌های فیوژن، فیکسیشن و کیج‌ها"],
+   ["۶","جایگزین‌های استخوان، سیمان‌ها، ژل‌ها"],
+   ["-","موارد خاص"],
+   ["-","آلوگرافت، زنوگرافت و سایر"]
+  ]}},
+ {title:"فصل چهارم: حدود و اختیارات (ماده ۴ تا ۶)",
+  points:[
+   {t:"ماده ۴ — الزام‌آوری اجرا",d:"اجرای این دستورالعمل برای تمام اشخاص حقیقی و حقوقی که کاشتنی‌های ارتوپدی را تولید، تفکیک، جداسازی، جمع‌آوری، دریافت، ذخیره، حمل، تصفیه، دفع یا مدیریت می‌کنند الزامی است."},
+   {t:"ماده ۵ — تضمین سلامت و ایمنی",d:"مدیریت‌های اجرایی پسماند موظف‌اند بر اساس معیارها و ضوابط وزارت، سلامت، بهداشت و ایمنی عوامل اجرایی تحت نظارت خود را تأمین و تضمین کنند."}
+  ],
+  warn:["ماده ۶ — کاشتنی‌های ارتوپدی خارج‌شده از بدن، تا قبل از تبدیل‌شدن به پسماند عادی، به‌عنوان پسماند ویژه محسوب می‌شوند."]},
+ {title:"فصل پنجم: علل خارج‌سازی و در صورت نیاز امحای کاشتنی‌ها (ماده ۷)",
+  steps:[
+   "کاشتنی در بدن به پایان طول عمر خود رسیده و نیاز است به روش مناسبی خارج و امحاء شود.",
+   "تاریخ انقضای سرویس کاشتنی (Shelf life) سررسید شده باشد.",
+   "کاشتنی به علت رویداد ناخواسته یا عدم قطعیت درباره‌ی کارایی نیاز به بررسی و در نهایت امحاء دارد.",
+   "کاشتنی برای تشخیص علت مرگ نیاز به بررسی‌های بیشتر و در نهایت امحاء دارد.",
+   "به علت اثبات وجود عیب در طول پروسه ساخت، کاشتنی نیاز به بررسی و در نهایت امحاء دارد.",
+   "احراز عدم انطباق زیست‌سازگاری مواد کاشتنی.",
+   "عدم کارآمدی کاشتنی در پروسه ترمیم استخوان.",
+   "موارد پیش‌بینی‌نشده که کاشتنی طبق نظر تیم پزشکی از بدن خارج شده است."
+  ]},
+ {title:"فصل ششم: روش اجرایی امحاء (ماده ۸ و ۹)",
+  points:[
+   {t:"فاز پیش‌امحاء (الف)",d:"شامل اقدامات پیشگیری از انتقال عفونت، خنثی‌سازی و پیشگیری از مصرف مجدد است."},
+   {t:"فاز امحای فیزیکی (ب)",d:"طبق قانون مدیریت پسماندهای پزشکی، با روش اجرای «دفن بهداشتی» صورت می‌گیرد."}
+  ],
+  steps:["مرحله شستشو، ضدعفونی و استریل","مرحله اقدامات پیشگیرانه از مصرف مجدد (طبق جدول پیوست ۱)","دفن بهداشتی (فاز امحای فیزیکی)"],
+  warn:[
+   "تبصره: کاشتنی‌های خارج‌شده که نیاز به بررسی بیشتر دارند (بندهای ۳، ۴، ۶ و ۷ ماده ۷) باید پس از مرحله اول پیش‌امحاء و تکمیل فرم پیوست ۲، بدون ایجاد تغییر شکل مکانیکی به‌عنوان مستندات حفظ و در صورت لزوم برای بررسی به مراجع ذی‌ربط ارسال شوند.",
+   "ماده ۹: تفکیک، بسته‌بندی، جمع‌آوری، نگهداری و حمل‌ونقل این وسایل باید مطابق ضوابط مدیریت پسماندهای پزشکی انجام شود."
+  ]},
+ {title:"فصل هفتم: ملاحظات ویژه (ماده ۱۰ و ۱۱)",
+  warn:["ماده ۱۰: کاشتنی‌های خارج‌شده به هیچ عنوان نباید در اختیار بیمار قرار داده شود."],
+  points:[{t:"ماده ۱۱ — قرارداد با مؤسسات دیگر",d:"مؤسسات پزشکی که وسایل لازم برای انجام فاز پیش‌امحاء را ندارند، باید با مؤسسات دیگر قراردادی برای انجام این فاز منعقد کنند."}]},
+ {title:"پیوست ۱: اقدامات پیشگیرانه از بازمصرف (Deformity)",
+  note:"در مورد کاشتنی‌های ارتوپدی، اقدامات پیشگیرانه از بازمصرف به‌صورت ایجاد تغییرشکل غیرقابل‌بازگشت تعیین شده است.",
+  table:{head:["رسته","زیررسته","نحوه Deformity"],rows:[
+   ["۱","پین و وایر","وایر: بریدن به قطعات ۳ تا ۵ سانتی‌متر | پین: خم ۹۰ درجه (حداقل)"],
+   ["۲","انواع پیچ (کنسلوس، کورتیکال، کانوله و ساده)","خم ۹۰ درجه (حداقل) یا بریدن"],
+   ["۳","انواع پیچ","خم ۹۰ درجه (حداقل) یا بریدن"],
+   ["۴","پلاک‌های فشار ساده داخلی (DCP, LCP, LC)","خم ۹۰ درجه (حداقل) - پیچش ۹۰ درجه (حداقل)"],
+   ["۵","پلاک‌های زاویه‌دار، کندیلار، DCS و DHS","برش پلاک یا نیل"],
+   ["۶","پلاک کرانیوپلاستی","خم ۹۰ درجه (حداقل)"],
+   ["۷","پلاک‌های خارجی","خم ۹۰ درجه (حداقل) یا برش‌کاری قطعات خارجی"],
+   ["۸","لگن","استم: سوراخ‌کاری مدیولترال یا برش استم | کاپ و اینسرت: سوراخ در مرکز حفره کروی یا برش قطری"],
+   ["۹","زانو","فمورال: سوراخ یا خمش سطوح لترال/مدیال یا برش | اینسرت پلیمری و تیبیال: سوراخ لترال و مدیال | استم: سوراخ یا برش عرضی"],
+   ["۱۰","شانه","هومرال: سوراخ آنتروپوستریور | کلاویکولار: سوراخ در مرکز حفره کروی"],
+   ["۱۱","پروتز (نیل)","سوراخ‌کاری نیل با سایز مته بزرگتر از ۳.۵ یا ۴.۵، یا خمش/پیچش نیل ۹۰ درجه، یا برش عرضی"],
+   ["۱۲","تروما (ارتوپدی)","نیل‌ها و ریمرها: خمش ۹۰ درجه"],
+   ["۱۳","تروما (ماگزیلوفاسیال)","کرانیال تراکشن — پیچ‌ها: خمش ۹۰ درجه یا بریدن | راد: خمش ۱۸۰ درجه"],
+   ["۱۴","ستون فقرات","سیستم‌های فیکسیشن: پس از استخراج و استریل کردن خرد شود (Shredder)"],
+   ["۱۵","سایر","سیمان‌های اکریلیکی: ایجاد دفورمیتی با اولویت سوراخ‌کاری، خمش، پیچش"],
+   ["۱۶","ستون فقرات","کیج‌ها"],
+   ["۱۷","سایر موارد","—"]
+  ]}},
+ {title:"پیوست ۲: فرم خروج و امحای کاشتنی پیرو رویداد ناخواسته",
+  note:"این فرم باید برای کاشتنی‌های موضوع بندهای ۳، ۴، ۶ و ۷ ماده ۷ (رویداد ناخواسته، بررسی علت مرگ، عدم انطباق زیست‌سازگاری، عدم کارآمدی) تکمیل شود.",
+  points:[
+   {t:"مشخصات بیمار",d:"نام و نام خانوادگی، نام پدر، شماره شناسنامه، بیمارستان، بخش، پزشک، شماره پرونده."},
+   {t:"مشخصات کاشتنی",d:"نوع، شماره کاتالوگ، کمپانی سازنده / نمایندگی مرکزی، شماره LOT/SERIAL، تاریخ و محل کاشت در بدن."},
+   {t:"علت خروج ایمپلنت از بدن",d:"واکنش ایمنی، اتمام دوره درمانی، فراخوان محصول یا ناکارآمدی در درمان (با علامت در گزینه مربوطه)."},
+   {t:"تاریخ‌ها و تأییدها",d:"تاریخ خروج از بدن با امضاء پزشک جراح؛ تاریخ شستشو و ضدعفونی اولیه با امضاء مسئول شستشو؛ تاریخ استریل‌شدن با امضاء مسئول استریل."},
+   {t:"تصدیق نهایی",d:"مسئول اتاق عمل ارتوپدی صحت مندرجات را بررسی و تصدیق کرده و کاشتنی را برای بررسی بیشتر به اداره کل تجهیزات پزشکی ارسال می‌کند؛ امضاء مسئول اتاق عمل و رئیس بیمارستان الزامی است."}
+  ]}
+]};
+
+function tableHTML(tb){
+ let h='<div class="tblwrap"><table class="doc"><thead><tr>'+tb.head.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr></thead><tbody>';
+ tb.rows.forEach(r=>{h+='<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>'});
+ return h+'</tbody></table></div>';
+}
+
+function render(){
+ const toc=document.getElementById('toc'),main=document.getElementById('main');
+ toc.innerHTML='<h4>📑 فهرست فصول</h4>';main.innerHTML='';
+ DOC.sections.forEach((s,i)=>{
+  toc.insertAdjacentHTML('beforeend',`<a href="#s${i}" data-i="${i}">${esc(s.title)}</a>`);
+  let h=`<section class="sec reveal" id="s${i}"><h2><b>${fa(i+1)}</b>${esc(s.title)}</h2>`;
+  if(s.note)h+=`<div class="note srch">${esc(s.note)}</div>`;
+  (s.warn||[]).forEach(w=>{h+=`<div class="warn srch">${esc(w)}</div>`});
+  (s.points||[]).forEach(p=>{h+=`<div class="kp srch"><button>${esc(p.t)}</button><div class="d">${esc(p.d||'—')}</div></div>`});
+  if(s.steps&&s.steps.length){h+='<ol class="steps">'+s.steps.map(x=>`<li class="srch">${esc(x)}</li>`).join('')+'</ol>'}
+  if(s.table)h+=`<div class="srch">${tableHTML(s.table)}</div>`;
+  main.insertAdjacentHTML('beforeend',h+'</section>');
+ });
+ bind();
+}
+
+function bind(){
+ document.querySelectorAll('.kp button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.08});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+/* ---- Hero image ---- */
+const img=document.getElementById('heroImg'),fb=document.getElementById('fb'),vis=document.getElementById('vis');
+function showImg(src){
+ if(!src){img.style.display='none';fb.style.display='block';return}
+ img.onload=()=>{img.style.display='block';fb.style.display='none'};
+ img.onerror=()=>{img.style.display='none';fb.style.display='block'};
+ img.src=src;
+}
+let saved=null;try{saved=localStorage.getItem('hero_img')}catch(e){}
+showImg(IMG_URL||saved);
+document.getElementById('file').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{
+  const im=new Image();
+  im.onload=()=>{
+   const m=900,k=Math.min(1,m/Math.max(im.width,im.height));
+   const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   const d=c.toDataURL('image/jpeg',.85);
+   try{localStorage.setItem('hero_img',d)}catch(err){}
+   showImg(d);
+  };
+  im.src=r.result;
+ };
+ r.readAsDataURL(f);
+});
+for(let i=0;i<16;i++){
+ const p=document.createElement('span');p.className='pt';
+ p.style.left=(Math.random()*100)+'%';
+ p.style.animationDuration=(5+Math.random()*6)+'s';
+ p.style.animationDelay=(-Math.random()*8)+'s';
+ p.style.transform='scale('+(.6+Math.random()*1.2)+')';
+ vis.appendChild(p);
+}
+vis.addEventListener('mousemove',e=>{
+ const r=vis.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ vis.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`;
+});
+vis.addEventListener('mouseleave',()=>{vis.style.transform=''});
+
+addEventListener('scroll',()=>{
+ const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+ document.getElementById('bar').style.width=p+'%';
+ document.getElementById('top').classList.toggle('on',h.scrollTop>500);
+ let cur=0;document.querySelectorAll('section.sec').forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i});
+ document.querySelectorAll('#toc a').forEach((a,i)=>a.classList.toggle('on',i===cur));
+});
+document.getElementById('q').addEventListener('input',e=>{
+ const v=e.target.value.trim();
+ document.querySelectorAll('.srch').forEach(el=>{
+  el.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
+  el.normalize();
+  if(!v){el.classList.remove('hide');return}
+  const hit=el.textContent.includes(v);
+  el.classList.toggle('hide',!hit);
+  if(hit){el.classList.contains('kp')&&el.classList.add('open');
+   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+   ns.forEach(n=>{const i=n.nodeValue.indexOf(v);if(i>=0){const r=n.splitText(i);r.splitText(v.length);const m=document.createElement('mark');m.textContent=r.nodeValue;r.replaceWith(m)}});
+  }
+ });
+});
+document.getElementById('openAll').onclick=function(){
+ const all=[...document.querySelectorAll('.kp')],open=all.some(k=>!k.classList.contains('open'));
+ all.forEach(k=>k.classList.toggle('open',open));
+ this.textContent=open?'بستن همه نکات':'باز کردن همه نکات';
+};
+document.getElementById('theme').onclick=function(){
+ document.body.classList.toggle('dark');
+ this.textContent=document.body.classList.contains('dark')?'☀️ حالت روز':'🌙 حالت شب';
+};
+render();
+</script>
+</body>
+</html>
